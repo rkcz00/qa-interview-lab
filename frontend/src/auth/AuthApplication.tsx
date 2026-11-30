@@ -144,11 +144,16 @@ export default function AuthApplication({ route, navigate, registeredEmail, onRe
         </>}
       </section>
   if (route === '/session') return <AppShell navigate={navigate} canLogout={state.kind === 'authenticated'}>{card}</AppShell>
-  return <main className="auth-shell">
-    <nav className="auth-nav" aria-label="Навигация аккаунта">
-      <NavigationLink to="/" navigate={navigate}>{ru.home}</NavigationLink>
-      <span>{ru.brand}</span>
-    </nav>
-    {card}
-  </main>
+  return <div className="auth-page">
+    <header className="auth-brand"><span className="app-brand"><span className="brand-mark" aria-hidden="true">QA</span>{ru.brand}</span></header>
+    <main className="auth-shell">
+      <section className="auth-introduction" aria-label="О приложении">
+        <p className="eyebrow">Подготовка к собеседованию</p>
+        <h2>Подготовка к техническим собеседованиям.</h2>
+        <p>{ru.intro}</p>
+        <ol className="learning-path" aria-label="Маршрут подготовки"><li>Статья</li><li>Тест</li><li>Практика</li></ol>
+      </section>
+      {card}
+    </main>
+  </div>
 }

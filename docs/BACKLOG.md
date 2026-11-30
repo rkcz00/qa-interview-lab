@@ -2,7 +2,7 @@
 
 Статус: план реализации MVP после QIL-001. Новые задачи не запускаются автоматически. Приоритет — небольшой проверяемый результат в каждой задаче.
 
-QIL-033 фиксирует утверждённые 23 ноября 2026 года [правила progress/reset/test flow](PROGRESS_SPEC.md) и [sections](TOPIC_SECTIONS_SPEC.md). Backend QIL-034 и Progress/reset UI QIL-035 реализованы; ручная приёмка QIL-035 подтверждена пользователем 24 ноября. QIL-036 стабилизирует CI. Пользователь назначил текущему Answer/Finish номер QIL-038 и уточнил скрытый Finish до всех подтверждений. Пользователь назначил sections свободный QIL-041. TFL-06/login остаётся отложенным; QIL-037 — TODO. Исторические статусы не переписываются как доказательство нового поведения.
+QIL-033 фиксирует утверждённые 23 ноября 2026 года [правила progress/reset/test flow](PROGRESS_SPEC.md) и [sections](TOPIC_SECTIONS_SPEC.md). Backend QIL-034 и Progress/reset UI QIL-035 реализованы; ручная приёмка QIL-035 подтверждена пользователем 24 ноября. QIL-036 стабилизирует CI. Пользователь назначил текущему Answer/Finish номер QIL-038 и уточнил скрытый Finish до всех подтверждений. Пользователь назначил sections свободный QIL-041. TFL-06/login включён в согласованный Auth preview QIL-048; QIL-037 — TODO. Исторические статусы не переписываются как доказательство нового поведения.
 
 QIL-042 утвердила [section-level reading progress](TOPIC_SECTIONS_SPEC.md). Backend и минимальная совместимость текущего reader реализованы в QIL-043; QIL-044 заменяет длинный reader оглавлением и отдельными страницами, сквозная приёмка QIL-045 остаётся TODO/NOT_IMPLEMENTED. Read/mastery динамические, новый Test/Practice start требует всех Published-разделов, legacy multi-section POST read →403 section_read_required. Исторические проверки QIL-041 не считаются проверками нового контракта.
 
@@ -350,6 +350,27 @@ DAG QIL-042: 041/034 →042; 042/041/034/029 →043; 043/035/041 →044; 043/044
 - Объём: объединить PGR/TFL/SEC с существующими Auth/Learning/Practice сценариями; проверить целый путь sections→Read→полный test→Practice→completion→подтверждённый reset, две вкладки, ownership и исторические snapshot. Новых продуктовых функций нет.
 - Приёмка: полный backend/HTTPX, frontend unit/type-check/build, full Chromium + Firefox/WebKit critical, временная PostgreSQL/cleanup и фактические шесть CI executions после отдельно разрешённой публикации. Secret-safe artifacts сохраняются.
 
+### QIL-046 — Визуальное направление Editorial Study Room
+
+- Статус: направление Editorial Study Room A утверждено пользователем. Временный preview не считается прежней реализацией production UI.
+
+### QIL-047 — Финальный Soft Neutral preview
+
+- Статус: визуальный preview утверждён пользователем; внедрение в production UI — отдельный QIL-048.
+- Выбор: фон #f5f7fa, текст #2d353d, accent #356b78; статья Segoe UI / Arial / sans-serif, heading focus underline, прежние keyboard/reduced-motion/status-инварианты.
+
+### QIL-048 — Внедрение Soft Neutral UI
+
+- Статус: реализован; локальная приёмка PASS: 312 frontend unit, 545 backend/HTTPX и 46 подтестов, Chromium 169, Firefox 87, WebKit 87; миграции/Django/pip/type-check/build и cleanup PASS. CI точного SHA проверяется после единственного разрешённого push и фиксируется в отчёте. Зависимости: QIL-044, утверждённые QIL-046/QIL-047.
+- Результат: [единые tokens и editorial-композиция](SOFT_NEUTRAL_UI.md) Auth/AppShell/Learning/Assessment/Practice/Progress, responsive rail/menu и оглавление; логика API/Read/Answer/Finish/reset не меняется. Отложенный TFL-06 (убрать «На главную» с login) включён в утверждённый Auth preview.
+- Practice: внутренние массивы задач/работ по исходным ID при текущей cardinality 0/1; неоднозначный topic-wide start запрещён. Реальные multi-task модели/API не реализуются.
+- Приёмка: frontend unit/контраст, type-check/build; полный backend/HTTPX regression и Django/pip/миграции на временной PostgreSQL с verified provenance; Chromium E2E и cross-browser Firefox/WebKit, 1280×900/390×844, focus после Answer, оба Practice verdict, reset, hidden/duplicate Read. Без изменения зависимостей, .env и пользовательских helpers.
+
+### PMLT — Список задач Practice: отдельный будущий backend milestone
+
+- Статус: NOT_STARTED, номер QIL и реализация не назначены. Не запускается в QIL-048.
+- Зависимости: отдельное утверждение cardinality, маршрутов выбора задачи, БД/permissions/snapshots и совместимости старого API. Правило первого релиза — одна задача на тему; UI-адаптер не является доказательством backend-поддержки списка.
+
 ## 6. За пределами текущего backlog
 
 Подтверждение email, восстановление пароля, открытые вопросы и повторение сложных тем остаются будущими возможностями без задач реализации MVP. Объективная практика вынесена в отдельный последующий инкремент QIL-028/QIL-029; rubric, исполнение кода, несколько эталонов, SQL-таблицы и автоматический retention остаются за его пределами. Отдельно будет решаться OQ-05 о публичном размещении. Эти направления не запускаются автоматически.
@@ -382,4 +403,4 @@ DAG QIL-042: 041/034 →042; 042/041/034/029 →043; 043/035/041 →044; 043/044
 
 Тесты соответствующих требований предусмотрены в QA-стратегии; QIL-022 и QIL-024 проверяют сквозную готовность, а не откладывают тестирование отдельных функций до конца проекта.
 
-После завершения QIL-044 следующая рекомендуемая отдельная задача — QIL-045: сквозная приёмка section progress. QIL-037 сохраняет прежний scope QIL-041. TFL-06/login остаётся отдельной небольшой правкой. Никакая следующая задача не начинается автоматически.
+QIL-045 остаётся отдельной сквозной приёмкой section progress; QIL-037 сохраняет прежний scope QIL-041. TFL-06/login включён в утверждённый Auth preview QIL-048. После внедрения Soft Neutral рекомендуется ручная оценка его production-экранов; PMLT требует отдельного согласования. Никакая следующая задача не начинается автоматически.

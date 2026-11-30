@@ -1,5 +1,9 @@
 # QA-стратегия QA Interview Lab
 
+## Soft Neutral — QIL-048
+
+Утверждённый preview QIL-047 переносится в production-компоненты по [SOFT_NEUTRAL_UI](SOFT_NEUTRAL_UI.md). Unit проверяют tokens/контраст и адаптер Practice 0/1 без поддельных задач; реальные cross-browser `tests/e2e/test_soft_neutral.py` проверяют Auth/session, каталог/reader RU/EN, underline focus, сохранённый Answer focus, Practice, Progress/reset на 1280×900 и 390×844. Старые visual/focus/section/ownership/reset сценарии не ослабляются; скрытое мобильное меню открывается штатной кнопкой. Backend, формулы, миграции, API и CI-reporting не меняются. Все E2E используют временную PostgreSQL и verified provenance, не dev-БД. Локальные публичные снимки остаются в игнорируемой `.cache/qil048-*`; в CI нет новых media artifacts. Итог локального regression и шести CI executions фиксируется для точного SHA в отчёте задачи, до завершения не считается PASS.
+
 Статус: QA-стратегия MVP и согласованной Practice. QIL-030: полный ручной прогон с временной PostgreSQL — PASS: npm ci, 332 backend/HTTPX-теста и 22 подтеста, 198 frontend unit, 96 Playwright, Django/миграции/pip, type-check/build и cleanup. Совпадение проверенных файлов подтверждено; CI проверяется отдельно для точного SHA. Ограничения Codex не выдаются за PASS. [Backend](PRACTICE_BACKEND.md), [UI и runner](PRACTICE_UI.md).
 
 Основание: [PRD](PRD.md), [архитектура](ARCHITECTURE.md), [backlog](BACKLOG.md), [Practice: требования и QA-план](PRACTICE_SPEC.md).

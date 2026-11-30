@@ -13,6 +13,7 @@ from tests.e2e.test_auth_ui import check, fill, form, identity, post, LOGIN, ME,
 from tests.e2e.test_learning_ui import signed_in, read_article
 from tests.e2e.test_assessment_ui import begin, choose_correct, request_post, result, confirm_answers
 from tests.e2e.test_progress_ui import overall, complete, open_progress
+from tests.e2e.navigation_helpers import open_navigation
 
 
 SUBMITTED_FIELDS = {"attempt_id", "topic_id", "topic_title", "status", "submitted_language", "submitted_at", "result"}
@@ -40,6 +41,7 @@ def login_ui(page, email, password):
     fill(page, email, password)
     page.get_by_label("Пароль", exact=True).press("Enter")
     expect(page).to_have_url(re.compile(r"/$"))
+    open_navigation(page)
     expect(page.get_by_role("button", name="Выйти", exact=True)).to_be_visible()
 
 
@@ -68,6 +70,7 @@ def test_mvp_learner_journey(auth_page, auth_app, learning_topics, article_langu
     page.reload()
     check(page.context.request.get(ME).json()["data"]["email"] == email, "Reload must preserve the session")
 
+    open_navigation(page)
     page.get_by_role("link", name="Темы подготовки", exact=True).click()
     expect(page.locator(".topic-list").get_by_role("link")).to_have_text(["Основы тестирования", "Автоматизация"])
     page.locator(".topic-list").get_by_role("link", name="Основы тестирования", exact=True).click()
@@ -147,6 +150,7 @@ def test_mvp_learner_journey(auth_page, auth_app, learning_topics, article_langu
     check(len(history) == 1 and history[0] == saved["data"], "Repeat or conflict must not change or duplicate history")
 
     saved_result_url = page.url
+    open_navigation(page)
     page.get_by_role("link", name="Мой прогресс", exact=True).click()
     overall(page, '50%', 'Освоено 1 из 2 тем')
     expect(page.locator(".attempt-history-list")).to_have_count(0)
@@ -157,11 +161,14 @@ def test_mvp_learner_journey(auth_page, auth_app, learning_topics, article_langu
     page.reload()
     overall(page, '50%', 'Освоено 1 из 2 тем')
 
+    open_navigation(page)
     page.get_by_role("link", name="Мой аккаунт", exact=True).click()
+    open_navigation(page)
     page.get_by_role("button", name="Выйти", exact=True).click()
     expect(page).to_have_url(re.compile(r"/login$"))
     check(page.context.request.get(ME).status == 403, "Logout must invalidate the learner session")
     login_ui(page, email, password)
+    open_navigation(page)
     page.get_by_role("link", name="Мой прогресс", exact=True).click()
     overall(page, '50%', 'Освоено 1 из 2 тем')
     check(page.context.request.get("/api/v1/attempts/").json()["data"] == history, "History must survive a new session")
@@ -228,16 +235,20 @@ def test_mvp_unpublish_edit_snapshot_and_second_user_isolation(auth_page, auth_a
     confirm_answers(page)
     page.get_by_role("button", name="Завершить тест", exact=True).click()
     result(page)
+    open_navigation(page)
     page.get_by_role("link", name="Мой прогресс", exact=True).click()
     overall(page, '0%', 'Освоено 0 из 1 тем')
     expect(page.locator('.topic-menu a[href="/topics/' + topic_id + '"]')).to_have_count(0)
     check(len(page.context.request.get("/api/v1/attempts/").json()["data"]) == 2, "Completed history must remain stored")
     expect(page.locator(".attempt-history-list")).to_have_count(0)
     check(page.context.request.get("/api/v1/progress/").json() == saved_progress, "Completing the old attempt must preserve the same read mark and mastery")
+    open_navigation(page)
     page.get_by_role("link", name="Мой аккаунт", exact=True).click()
+    open_navigation(page)
     page.get_by_role("button", name="Выйти", exact=True).click()
     expect(page).to_have_url(re.compile(r"/login$"))
     login_ui(page, email, password)
+    open_navigation(page)
     page.get_by_role("link", name="Мой прогресс", exact=True).click()
     overall(page, '0%', 'Освоено 0 из 1 тем')
     check(len(page.context.request.get("/api/v1/attempts/").json()["data"]) == 2, "Completed history must remain stored")

@@ -9,6 +9,7 @@ from playwright.sync_api import expect
 from tests.e2e.test_assessment_ui import begin, request_post
 from tests.e2e.test_auth_ui import check
 from tests.e2e.test_learning_ui import signed_in, topic_page
+from tests.e2e.navigation_helpers import open_navigation
 
 
 @pytest.mark.cross_browser
@@ -43,6 +44,7 @@ def test_reset_rejects_held_read_clears_two_tabs_and_requires_explicit_reopening
         identifier = begin(sibling, topic_id)
         sibling.locator(".question-card input").first.check()
         # Its AppShell has loaded progress and opened the client's signal channel.
+        open_navigation(sibling)
         expect(sibling.locator(".overall-percentage")).to_be_visible()
         reset = request_post(page.context, "/api/v1/progress/reset/", {
             "confirmation": "reset_all_progress", "request_id": str(uuid4()),

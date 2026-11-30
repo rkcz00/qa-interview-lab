@@ -10,6 +10,7 @@ from tests.e2e.test_assessment_ui import request_post
 from tests.e2e.test_auth_ui import check, post, LOGIN
 from tests.e2e.test_learning_ui import signed_in
 from tests.e2e.test_progress_ui import complete, open_progress, overall
+from tests.e2e.navigation_helpers import open_navigation
 
 
 pytestmark = pytest.mark.cross_browser
@@ -352,6 +353,7 @@ def test_other_tab_logout_clears_frozen_private_view_even_after_uncertain_reset(
     sibling = page.context.new_page()
     try:
         sibling.goto("/session")
+        open_navigation(sibling)
         sibling.get_by_role("button", name="Выйти", exact=True).first.click()
         expect(page).to_have_url(re.compile(r"/login$"))
         expect(page.locator(".completion-topic,.overall-progress,dialog[open]")).to_have_count(0)

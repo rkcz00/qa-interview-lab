@@ -9,6 +9,7 @@ from playwright.sync_api import expect
 from tests.e2e.test_auth_ui import check, form
 from tests.e2e.test_learning_ui import signed_in, topic_page
 from tests.e2e.test_assessment_ui import choose_correct, result, confirm_answers, ensure_read
+from tests.e2e.navigation_helpers import open_navigation
 
 
 SIZES = [{"width": 1280, "height": 900}, {"width": 390, "height": 844}]
@@ -96,6 +97,7 @@ def test_shared_styles_on_all_auth_learning_assessment_progress_routes(auth_page
     visual(page, "progress", size)
     for route in ("/session", "/", "/progress"):
         page.goto(route)
+        open_navigation(page)
         expect(page.get_by_role("navigation", name="Основная навигация").locator("a[aria-current]")).to_have_attribute("href", route)
         fits(page)
 

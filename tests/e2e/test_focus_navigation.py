@@ -11,6 +11,7 @@ from playwright.sync_api import expect
 from tests.e2e.test_auth_ui import check, fill, identity, REGISTER, ME, form
 from tests.e2e.test_learning_ui import signed_in, topic_page
 from tests.e2e.test_assessment_ui import result, confirm_answers, ensure_read
+from tests.e2e.navigation_helpers import open_navigation
 
 
 SIZES = [{"width": 1280, "height": 900}, {"width": 390, "height": 844}]
@@ -29,6 +30,7 @@ def visual(page, name, size):
 
 def active_section(page, target):
     target = "/" if target == "/topics" else target
+    open_navigation(page)
     nav = page.get_by_role("navigation", name="Основная навигация", exact=True)
     expect(nav.locator("a[aria-current]")).to_have_count(1)
     expect(nav.locator("a[aria-current]")).to_have_attribute("href", target)
@@ -145,6 +147,7 @@ def test_attempt_keyboard_answers_result_context_navigation_and_logout(auth_page
     article = page.get_by_role("link", name="К статье", exact=True)
     expect(article).to_have_attribute("href", "/topics/" + topic_id + "?language=en")
     visual(page, "result-navigation", size)
+    open_navigation(page)
     topics_link = page.get_by_role("navigation", name="Основная навигация", exact=True).get_by_role("link", name="Темы подготовки", exact=True)
     topics_link.focus()
     page.go_back()
@@ -175,9 +178,11 @@ def test_attempt_keyboard_answers_result_context_navigation_and_logout(auth_page
     expect(page.locator(".section-navigation ol a")).to_have_count(1)
     page.locator(".section-navigation ol a").first.click()
     expect(page.locator(".article-body")).to_have_attribute("lang", "ru")
+    open_navigation(page)
     page.get_by_role("navigation", name="Основная навигация", exact=True).get_by_role("link", name="Мой аккаунт", exact=True).click()
-    active_section(page, "/session")
     expect(page.get_by_role("heading", name="Текущая сессия", exact=True)).to_be_focused()
+    active_section(page, "/session")
+    open_navigation(page)
     page.get_by_role("button", name="Выйти", exact=True).click()
     expect(page).to_have_url(re.compile(r"/login$"))
     check(page.context.request.get(ME).status == 403, "Shared logout must invalidate the real session")

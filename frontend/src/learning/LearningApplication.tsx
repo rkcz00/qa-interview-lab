@@ -21,6 +21,7 @@ import { LoadingState } from '../ui/LoadingState.tsx'
 import { EmptyState } from '../ui/EmptyState.tsx'
 import { useAutomaticRead } from './useAutomaticRead.ts'
 import { PracticeEntry } from '../practice/PracticeEntry.tsx'
+import { SectionNavigation } from './SectionNavigation.tsx'
 
 interface Props {
   location: LearningLocation
@@ -94,21 +95,23 @@ export default function LearningApplication({ location, hash, navigate, requireL
   const notFound = sectionId ? text.sectionNotFound : text.notFound
   const title = matches ? content.article?.section.title ?? content.topic.title :
     content.kind === 'not_found' ? notFound : location.topicId === null ? text.catalog : sectionId ? text.section : text.topic
-  return <AppShell navigate={navigate} canLogout={authentication.kind === 'authenticated'} topicId={location.topicId} materialLanguage={location.language}>
+  const sectionNavigation = matches ? <SectionNavigation sections={sections} location={location} navigate={navigate}
+    phases={Object.fromEntries(sections.map(section => [section.section_id, reads.phase(content.topic.topic_id, section.section_id)]))} compact={sectionId !== null} /> : undefined
+  return <AppShell navigate={navigate} canLogout={authentication.kind === 'authenticated'} topicId={location.topicId} materialLanguage={location.language}
+    sectionNavigation={sectionId ? sectionNavigation : undefined}>
     {location.topicId !== null && <p><NavigationLink to={learningDestination({ topicId: null, language: location.language })} navigate={navigate}>{text.back}</NavigationLink></p>}
     {!authorized && authentication.kind !== 'error' && <LoadingState message={ru.checking} />}
     {authentication.kind === 'error' && <><h1>{text.topic}</h1><Notice>{ru.sessionError}</Notice>
       <Button variant="secondary" onClick={() => { void session.restore() }}>{ru.retry}</Button></>}
     {authorized && <>
       <header className="learning-header">
-        <p className="eyebrow">QA Interview Lab · {location.topicId === null ? text.catalog : sectionId ? text.section : text.contents}</p>
         {matches && sectionId && <p className="topic-context"><NavigationLink to={learningDestination(location, null)} navigate={navigate}>
           <span lang={location.language}>{content.topic.title}</span> — {text.contentsAndTerms}</NavigationLink></p>}
         <h1 ref={heading} id={sectionId ? 'section-' + sectionId : undefined} tabIndex={-1} lang={matches ? location.language : undefined}>{title}</h1>
         {content.kind === 'catalog' && <p>{text.intro}</p>}
         {content.kind !== 'not_found' && <LanguageSelector name="material-language" legend={text.language} language={location.language} disabled={controlsPage !== pageKey}
           choose={language => navigate(learningDestination({ ...location, language }))} />}
-        {matches && <p className="help-text">{text.languageHelp}</p>}
+        {matches && <p className="help-text language-help">{text.languageHelp}</p>}
       </header>
       {!ready && <LoadingState message={text.loading} />}
       {content.kind === 'error' && <div className="learning-card"><Notice>{content.message}</Notice>
@@ -120,20 +123,11 @@ export default function LearningApplication({ location, hash, navigate, requireL
         </li>)}</ul>)}
       {matches && <>
         {invalidAnchor && <Notice>{text.invalidAnchor}</Notice>}
-        <nav className="learning-card section-navigation" aria-label={text.contents}>
-          <h2>{text.contents}</h2>
-          <ol>{sections.map(section => <li key={section.section_id}>
-            <NavigationLink to={learningDestination(location, section.section_id)} navigate={navigate} current={section.section_id === sectionId ? 'page' : undefined}>
-              <span lang={location.language}>{section.title}</span>
-            </NavigationLink>
-            <span className="section-read-state">{reads.phase(content.topic.topic_id, section.section_id) === 'read' ? text.marked :
-              reads.phase(content.topic.topic_id, section.section_id) === 'pending' ? text.marking : text.sectionUnread}</span>
-          </li>)}</ol>
-          {content.article && <div className="section-controls">
-            {content.article.previous_section_id && <NavigationLink to={learningDestination(location, content.article.previous_section_id)} navigate={navigate}>{text.previousSection}</NavigationLink>}
-            {content.article.next_section_id && <NavigationLink to={learningDestination(location, content.article.next_section_id)} navigate={navigate}>{text.nextSection}</NavigationLink>}
-          </div>}
-        </nav>
+        {!sectionId && sectionNavigation}
+        {content.article && <nav className="section-controls" aria-label="Навигация по разделам">
+          {content.article.previous_section_id && <NavigationLink to={learningDestination(location, content.article.previous_section_id)} navigate={navigate}>{text.previousSection}</NavigationLink>}
+          {content.article.next_section_id && <NavigationLink to={learningDestination(location, content.article.next_section_id)} navigate={navigate}>{text.nextSection}</NavigationLink>}
+        </nav>}
         {content.article && <article className="learning-card reader-section" aria-labelledby={'section-' + sectionId} lang={location.language}>
           <div className="article-body" lang={location.language}>{content.article.section.article_body}</div>
           <span ref={marker} className="article-end" data-section-id={sectionId ?? undefined} aria-hidden="true" />

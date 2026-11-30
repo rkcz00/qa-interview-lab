@@ -1,5 +1,13 @@
 # Frontend: API-клиент, Auth, Learning, Assessment и Progress UI
 
+## Soft Neutral / Editorial Study Room — QIL-048
+
+Применён утверждённый preview QIL-047: фон `#f5f7fa`, текст `#2d353d`, accent `#356b78`; article Segoe UI / Arial / sans-serif, 20 px × 1.85 до 57ch, mobile 18 px × 1.8. Editorial-заголовки используют Georgia. Геометрия, spacing и line-height соответствуют preview. Стили раннего QIL-027 ниже описывают историческую синюю версию; текущие значения — в [SOFT_NEUTRAL_UI](../docs/SOFT_NEUTRAL_UI.md).
+
+Auth без ссылки «На главную», AppShell с desktop-rail и кнопкой «Меню» на mobile, одно оглавление reader, previous/next перед текстом, Test/Result, Practice и Progress/reset используют одну палитру. Keyboard focus заголовков подчёркнут, controls сохраняют контур; reduced motion и текстовые status semantics сохранены. Read, API, Answer/Finish, формулы и языки не меняются.
+
+`src/practice/collection.ts` адаптирует текущие preview/submission к внутренним `PracticeTask[]` / `PracticeSubmission[]` из 0/1 реального объекта. Rendering использует исходные ID; start запрещён при неоднозначной cardinality. Это подготовка UI, не реализация нескольких задач: отдельный backend milestone PMLT ещё NOT_IMPLEMENTED. Практика влияет на completion по PROGRESS_SPEC, а не на mastery. Проверки — `tests/practice-collection.test.ts`, `tests/presentation.test.ts`, реальные cross-browser `tests/e2e/test_soft_neutral.py` и прежний regression.
+
 ## Оглавление и отдельный reader — QIL-044
 
 `/topics/{id}?language=ru|en` — оглавление Published-разделов и общий словарь без тел статьи и end-marker. `/topics/{id}/sections/{section_id}?language=ru|en` — один раздел, название темы, оглавление и previous/next. Язык материала сохраняется в URL при переходах, reload и Back/Forward, независимо от теста. Смена языка сохраняет focus на LanguageSelector; новая страница фокусирует h1 раздела один раз. Старый `#section-ID` проверяется по оглавлению и заменяется на внутренний reader URL; чужой/неизвестный якорь не перенаправляет пользователя.

@@ -35,10 +35,22 @@ test('the shared stylesheet resolves all tokens from one imported palette and sc
   for (const match of styles.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(values.has(match[1]), `Undefined token ${match[1]}`)
 })
 
+test('approved Soft Neutral palette and article font have no warm background or external font dependency', () => {
+  assert.equal(values.get('--color-page'), '#f5f7fa')
+  assert.equal(values.get('--color-text'), '#2d353d')
+  assert.equal(values.get('--color-accent'), '#356b78')
+  assert.equal(values.get('--font-article-family'), "'Segoe UI', Arial, sans-serif")
+  assert.equal(values.get('--font-article'), '1.25rem')
+  assert.equal(values.get('--line-reading'), '1.85')
+  assert.equal(values.get('--measure-reading'), '57ch')
+  assert.doesNotMatch(styles + tokens, /https?:|@font-face/)
+})
+
 for (const [foreground, background, minimum] of [
   ['text', 'surface', 4.5], ['text', 'page', 4.5], ['muted', 'surface', 4.5],
   ['muted', 'disabled', 4.5], ['surface', 'accent', 4.5], ['surface', 'accent-hover', 4.5],
   ['accent', 'accent-soft', 4.5], ['error', 'error-bg', 4.5], ['success', 'success-bg', 4.5],
+  ['on-accent', 'accent', 4.5], ['disabled-text', 'disabled', 4.5], ['warning', 'warning-bg', 4.5], ['code-text', 'code', 4.5],
   ['control-border', 'surface', 3], ['focus', 'page', 3], ['focus', 'surface', 3],
 ] as const) {
   test(`contrast: ${foreground} on ${background} reaches ${minimum}:1`, () => {

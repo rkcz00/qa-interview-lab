@@ -9,6 +9,7 @@ from tests.e2e.test_learning_ui import signed_in, topic_page
 from tests.e2e.test_assessment_ui import begin, choose_correct, request_post, result, confirm_answers, read_all_sections
 from tests.e2e.test_progress_ui import complete
 from tests.e2e.reader_helpers import open_reader
+from tests.e2e.navigation_helpers import open_navigation
 
 
 SIZES = [{"width": 1280, "height": 900}, {"width": 390, "height": 844}]
@@ -42,12 +43,12 @@ def test_login_first_home_catalog_sidebar_and_selected_topic(auth_page, learning
     menu = page.get_by_role('navigation', name='Выбор темы', exact=True)
     if size['width'] < 761:
         expect(menu).not_to_be_visible()
-        page.get_by_role('button', name='Темы подготовки', exact=True).click()
+        open_navigation(page)
     expect(menu.get_by_role('link')).to_have_text(['Основы тестирования', 'Автоматизация'])
     menu.get_by_role('link', name='Основы тестирования', exact=True).click()
     expect(page.locator('main h1')).to_have_text('Основы тестирования')
     if size['width'] < 761:
-        page.get_by_role('button', name='Темы подготовки', exact=True).click()
+        open_navigation(page)
     expect(menu.locator('a[aria-current]')).to_have_attribute('href', '/topics/' + learning_topics['first'])
     check(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Shared workspace must fit viewport')
 

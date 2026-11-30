@@ -15,12 +15,14 @@ import type { PracticeLocation } from './routing.ts'
 import { practiceRu as text } from './texts.ts'
 import { useUnsavedPractice } from './useUnsavedPractice.ts'
 import { notifyProgressChanged } from '../ui/OverviewContext.tsx'
+import { canStartPracticeTask, practiceCollection, submissionForRoute } from './collection.ts'
 
 interface Props { location: PracticeLocation; navigate: Navigate; requireLogin: () => void }
 
 function PreviewScreen({ location, navigate, requireLogin }: Props) {
   const [store] = useState(() => new PreviewStore(api.practice, location.id))
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  const { tasks } = practiceCollection(state.preview)
   const heading = usePageHeadingFocus(!['loading', 'authentication'].includes(state.kind))
   useEffect(() => { void store.load(location.language) }, [store, location.language])
   useEffect(() => () => store.invalidate(), [store])
@@ -36,12 +38,15 @@ function PreviewScreen({ location, navigate, requireLogin }: Props) {
     {state.kind === 'loading' && <LoadingState message={text.loading} />}
     {state.kind === 'not_found' && <Notice>{text.notFoundHelp}</Notice>}
     {state.kind === 'error' && <><Notice>{state.message}</Notice><Button onClick={() => { void store.load(location.language) }}>{text.retry}</Button></>}
-    {state.kind === 'ready' && state.preview && <section className="learning-card">
-      <h2 lang={state.language}>{state.preview.title}</h2><p>{text.intro}</p>
-      {state.preview.blocked_by.map(code => <Notice key={code} tone="info">{code === 'article_not_read' ? text.readFirst : text.testFirst}</Notice>)}
-      {state.message && <Notice>{state.message}</Notice>}
-      <Button disabled={!state.preview.can_start} onClick={() => { void store.start() }}>{text.begin}</Button>
-    </section>}
+    {state.kind === 'ready' && <ul className="practice-task-list" aria-label={text.tasks}>{tasks.map(task =>
+      <li key={task.task_id} data-task-id={task.task_id}><section className="learning-card">
+        <h2 lang={task.language}>{task.title}</h2><p>{text.intro}</p>
+        {task.blocked_by.map(code => <Notice key={code} tone="info">{code === 'article_not_read' ? text.readFirst : text.testFirst}</Notice>)}
+        {state.message && <Notice>{state.message}</Notice>}
+        <Button disabled={!canStartPracticeTask(tasks, task.task_id, location.id)} onClick={() => {
+          if (canStartPracticeTask(tasks, task.task_id, location.id)) void store.start()
+        }}>{text.begin}</Button>
+      </section></li>)}</ul>}
     {state.kind === 'creating' && <><LoadingState message={text.creating} /><Button busy>{text.creating}</Button></>}
     {state.kind === 'uncertain' && <><Notice>{state.message}</Notice><Button onClick={() => { void store.start(true) }}>{text.newStart}</Button></>}
   </AppShell>
@@ -50,14 +55,16 @@ function PreviewScreen({ location, navigate, requireLogin }: Props) {
 function SubmissionScreen({ location, navigate, requireLogin }: Props) {
   const [store] = useState(() => new SubmissionStore(api.practice, location.id))
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
+  const collection = practiceCollection(null, state.item)
+  const item = submissionForRoute(collection.submissions, location.id)
   const [confirming, setConfirming] = useState(false)
   const answer = useRef<HTMLTextAreaElement>(null)
   const messageBox = useRef<HTMLDivElement>(null)
   const confirmButton = useRef<HTMLButtonElement>(null)
   const removeButton = useRef<HTMLButtonElement>(null)
   const cancelled = useRef(false)
-  const pending = state.item?.status === 'in_progress' ? state.item : null
-  const result = state.item?.status === 'submitted' ? state.item : null
+  const pending = item?.status === 'in_progress' ? item : null
+  const result = item?.status === 'submitted' ? item : null
   const heading = usePageHeadingFocus(state.kind === 'ready' || state.kind === 'result' || state.kind === 'not_found', state.kind === 'result' ? 'result' : 'practice')
   const dirty = Boolean(pending && (state.answer.length > 0 || ['sending', 'uncertain', 'checking'].includes(state.kind)))
   const confirmLeave = useUnsavedPractice(dirty, practiceDestination(location))
@@ -72,7 +79,7 @@ function SubmissionScreen({ location, navigate, requireLogin }: Props) {
   }, [state.kind, state.deletedTopic, state.nextSubmission, requireLogin, navigate, location.language])
   useEffect(() => {
     if (state.kind === 'result' || state.kind === 'deleted') notifyProgressChanged()
-  }, [state.kind, state.item?.submission_id])
+  }, [state.kind, item?.submission_id])
   useEffect(() => {
     if (['ready', 'result', 'restart_uncertain'].includes(state.kind) && state.message) {
       if (state.fieldError) answer.current?.focus()
@@ -84,19 +91,19 @@ function SubmissionScreen({ location, navigate, requireLogin }: Props) {
     else if (cancelled.current) { cancelled.current = false; removeButton.current?.focus() }
   }, [confirming])
   const back = useCallback(() => {
-    const topicId = state.item?.topic_id
+    const topicId = item?.topic_id
     return topicId ? learningDestination({ topicId, language: location.language }) : '/'
-  }, [state.item?.topic_id, location.language])
-  return <AppShell navigate={navigate} canLogout topicId={state.item?.topic_id} beforeLogout={confirmLeave}>
+  }, [item?.topic_id, location.language])
+  return <AppShell navigate={navigate} canLogout topicId={item?.topic_id} beforeLogout={confirmLeave}>
     <h1 ref={heading} tabIndex={-1}>{state.kind === 'not_found' ? text.notFound : result ? text.result : text.title}</h1>
-    <p><NavigationLink to={back()} navigate={navigate}>{state.item ? text.back : text.catalog}</NavigationLink></p>
+    <p><NavigationLink to={back()} navigate={navigate}>{item ? text.back : text.catalog}</NavigationLink></p>
     {!result && state.kind !== 'not_found' && <LanguageSelector name="practice-language" legend={text.language} language={location.language}
       disabled={!['ready', 'loading', 'error'].includes(state.kind)} choose={language => navigate(practiceDestination({ ...location, language }))} />}
     {['loading', 'authentication'].includes(state.kind) && <LoadingState message={text.loading} />}
     {state.kind === 'not_found' && <Notice>{text.notFoundHelp}</Notice>}
     {state.message && <Notice id="practice-message" ref={messageBox} tabIndex={-1}>{state.message}</Notice>}
     {state.kind === 'error' && <Button variant="secondary" onClick={() => { void store.load(location.language) }}>{text.retry}</Button>}
-    {pending && ['ready', 'loading', 'sending', 'error'].includes(state.kind) && <section className="learning-card practice-task">
+    {pending && ['ready', 'loading', 'sending', 'error'].includes(state.kind) && <section className="learning-card practice-task" data-submission-id={pending.submission_id}>
       <h2 lang={pending.language}>{pending.task.title}</h2>
       <p className="practice-content" lang={pending.language}>{pending.task.prompt}</p>
       <h3>{text.source}</h3><pre className="practice-source"><code>{pending.task.source_text}</code></pre>
@@ -120,7 +127,7 @@ function SubmissionScreen({ location, navigate, requireLogin }: Props) {
       <Button variant="secondary" onClick={() => { void (state.kind === 'delete_uncertain' ? store.checkDelete() : store.check()) }}>{text.check}</Button>
       {state.canRetry && <Button onClick={() => { void (state.kind === 'delete_uncertain' ? store.retryDelete() : store.retrySame()) }}>{state.kind === 'delete_uncertain' ? text.retryDelete : text.retrySame}</Button>}
     </div>}
-    {['result', 'restarting', 'restart_uncertain', 'restarted'].includes(state.kind) && result && <section className="learning-card practice-result" aria-label={text.result}>
+    {['result', 'restarting', 'restart_uncertain', 'restarted'].includes(state.kind) && result && <section className="learning-card practice-result" aria-label={text.result} data-submission-id={result.submission_id}>
       <h2 lang={result.submitted_language}>{result.task_title}</h2>
       <Notice tone={result.result.verdict === 'correct' ? 'success' : 'error'}>{result.result.verdict === 'correct' ? text.correct : text.incorrect}</Notice>
     </section>}
