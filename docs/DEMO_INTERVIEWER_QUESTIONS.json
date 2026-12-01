@@ -1,0 +1,67 @@
+{
+  "source_status": "editorially_approved",
+  "topic": {
+    "title": {
+      "ru": "Тест-дизайн API: классы эквивалентности и границы",
+      "en": "API test design: equivalence partitions and boundaries"
+    }
+  },
+  "questions": [
+    {
+      "position": 10,
+      "translations": {
+        "ru": "Представь, что API принимает для количества целые числа от 1 до 100. Как бы ты объяснил человеку без технического опыта, что такое «класс эквивалентности»?",
+        "en": "Imagine that an API accepts a whole-number quantity from 1 to 100. How would you explain an “equivalence partition” to someone with no technical background?"
+      }
+    },
+    {
+      "position": 20,
+      "translations": {
+        "ru": "Почему тестировщик может выбрать по одному примеру из каждой группы значений, а не проверять все числа подряд?",
+        "en": "Why might a tester choose one example from each group of values instead of checking every number one by one?"
+      }
+    },
+    {
+      "position": 30,
+      "translations": {
+        "ru": "Какие группы значений ты бы выделил для поля `quantity` и почему?",
+        "en": "What groups of values would you identify for the `quantity` field, and why?"
+      }
+    },
+    {
+      "position": 40,
+      "translations": {
+        "ru": "Почему стоит внимательно проверить значения на краю диапазона и сразу за его пределами?",
+        "en": "Why is it useful to check values at the edge of a range and just outside it?"
+      }
+    },
+    {
+      "position": 50,
+      "translations": {
+        "ru": "Что может показать обычное значение 50 внутри диапазона и почему одной такой проверки недостаточно?",
+        "en": "What can a middle value such as 50 show us, and why is one such check not enough?"
+      }
+    },
+    {
+      "position": 60,
+      "translations": {
+        "ru": "Если API принимает или отклоняет значение, на какой источник ты бы опирался, чтобы понять, правильный ли это результат?",
+        "en": "If an API accepts or rejects a value, what source would you use to decide whether that result is correct?"
+      }
+    },
+    {
+      "position": 70,
+      "translations": {
+        "ru": "Если запрос отклонён, что ещё ты бы проверил кроме ответа API?",
+        "en": "If a request is rejected, what else would you check besides the API response?"
+      }
+    },
+    {
+      "position": 80,
+      "translations": {
+        "ru": "Какие вопросы ты задал бы владельцу API о `null`, дробных числах и строках, прежде чем составлять тесты?",
+        "en": "What would you ask the person responsible for the API about `null`, decimal numbers, and text values before writing tests?"
+      }
+    }
+  ]
+}
