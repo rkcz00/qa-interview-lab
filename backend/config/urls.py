@@ -30,6 +30,7 @@ urlpatterns = [
     path("api/v1/topics/<str:topic_id>/sections/<str:section_id>/", assessments_views.section_detail, name="section-detail"),
     path("api/v1/topics/<str:topic_id>/sections/<str:section_id>/read/", assessments_views.mark_section_read, name="section-read"),
     path("api/v1/topics/<str:topic_id>/terms/", learning_views.topic_terms, name="topic-terms"),
+    path("api/v1/topics/<str:topic_id>/interviewer-questions/", learning_views.topic_interviewer_questions, name="topic-interviewer-questions"),
     path("api/v1/topics/<str:topic_id>/read/", assessments_views.mark_article_read, name="topic-read"),
     path("api/v1/topics/<str:topic_id>/attempts/", assessments_views.start_attempt, name="attempt-start"),
     path("api/v1/attempts/", assessments_views.attempt_history, name="attempt-history"),

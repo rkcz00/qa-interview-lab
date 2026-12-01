@@ -11,7 +11,7 @@ def main():
     database, action, *ids = sys.argv[1:]
     if not re.fullmatch(r"test_qil006_[0-9a-f]{32}", database) or os.environ.get("POSTGRES_DB") != database:
         raise RuntimeError("Expected the owning temporary database")
-    if action not in {"create", "cleanup", "draft", "empty", "info"} or any(not re.fullmatch(r"[1-9][0-9]*", value) for value in ids):
+    if action not in {"create", "cleanup", "draft", "empty", "info", "interviewer_questions"} or any(not re.fullmatch(r"[1-9][0-9]*", value) for value in ids):
         raise RuntimeError("Invalid practice fixture action")
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
     import django
@@ -77,6 +77,13 @@ def main():
                         topic.refresh_from_db()
                     topic.delete()
                 result = {"cleanup": "PASS"}
+            elif action == "interviewer_questions":
+                from apps.learning.tests.test_interviewer_questions import seed_interviewer_questions
+                if any(topic.interviewer_questions.exists() for topic in topics):
+                    raise RuntimeError("Oral test content must not overwrite existing questions")
+                for topic in topics:
+                    seed_interviewer_questions(topic)
+                result = {"interviewer_questions": "PASS"}
             elif action == "draft":
                 for topic in topics:
                     topic.status = TopicStatus.DRAFT

@@ -17,7 +17,8 @@ from tests.e2e.test_progress_ui import overall
 
 
 CONTENT = {"topic": "learning", "topictranslation": "learning", "topicsection": "learning", "topicsectiontranslation": "learning", "term": "learning", "termtranslation": "learning",
-    "question": "assessments", "questiontranslation": "assessments", "choice": "assessments", "choicetranslation": "assessments"}
+    "question": "assessments", "questiontranslation": "assessments", "choice": "assessments", "choicetranslation": "assessments",
+    "interviewerquestion": "learning", "interviewerquestiontranslation": "learning"}
 DEMO = Path(__file__).resolve().parents[1] / "fixtures/qa_interview_demo.json"
 
 

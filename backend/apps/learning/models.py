@@ -83,6 +83,9 @@ class Topic(models.Model):
         for question in questions:
             question.validate_for_publication()
 
+        for question in self.interviewer_questions.prefetch_related("translations"):
+            question.validate_for_publication()
+
     def clean(self):
         super().clean()
         if self.status == TopicStatus.PUBLISHED:
@@ -290,4 +293,41 @@ class TopicSectionTranslation(SectionContent):
         constraints = [
             models.UniqueConstraint(fields=("section", "language"), name="learning_section_translation_unique"),
             models.CheckConstraint(condition=models.Q(language__in=Language.values), name="learning_section_translation_language_valid"),
+        ]
+
+
+class InterviewerQuestion(SectionContent):
+    """Optional oral-discussion content; never an assessed Question or activity."""
+
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="interviewer_questions")
+    position = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    parent_field = "topic"
+
+    class Meta:
+        ordering = ("position", "id")
+        verbose_name = "вопрос для интервьюера"
+        verbose_name_plural = "вопросы для интервьюера"
+        constraints = [
+            models.CheckConstraint(condition=models.Q(position__gte=1), name="learning_interviewer_position_positive"),
+        ]
+
+    def validate_for_publication(self):
+        require_translations(self.translations.all(), fields=("text",), label=f"Вопрос для интервьюера {self.pk}")
+
+
+class InterviewerQuestionTranslation(SectionContent):
+    question = models.ForeignKey(InterviewerQuestion, on_delete=models.CASCADE, related_name="translations")
+    language = models.CharField(max_length=2, choices=Language.choices)
+    text = models.TextField(blank=True)
+    parent_field = "question"
+
+    def _topic_id(self, using):
+        return InterviewerQuestion.objects.using(using).values_list("topic_id", flat=True).get(pk=self.question_id)
+
+    class Meta:
+        verbose_name = "перевод вопроса для интервьюера"
+        verbose_name_plural = "переводы вопросов для интервьюера"
+        constraints = [
+            models.UniqueConstraint(fields=("question", "language"), name="learning_interviewer_translation_unique", deferrable=models.Deferrable.DEFERRED),
+            models.CheckConstraint(condition=models.Q(language__in=Language.values), name="learning_interviewer_language_valid"),
         ]

@@ -71,6 +71,17 @@ export interface Term {
   definition: string
 }
 
+export interface InterviewerQuestion {
+  question_id: string
+  position: number
+  text: string
+}
+
+export interface InterviewerQuestions extends TopicSummary {
+  language: Language
+  questions: InterviewerQuestion[]
+}
+
 export interface PublicChoice {
   choice_id: string
   position: number

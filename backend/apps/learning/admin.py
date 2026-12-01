@@ -1,3 +1,5 @@
+from contextlib import ExitStack
+
 from django.contrib import admin
 from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.db.models import Model
@@ -6,7 +8,7 @@ from django.template.response import TemplateResponse
 
 from .changes import ContentWriteError, EditConflict, InvalidRevision, edit_topics
 from .content_admin import RevisionForm, RevisionedContentAdmin, read_revision
-from .models import Term, TermTranslation, Topic, TopicSection, TopicSectionTranslation, TopicStatus, TopicTranslation
+from .models import InterviewerQuestion, InterviewerQuestionTranslation, Term, TermTranslation, Topic, TopicSection, TopicSectionTranslation, TopicStatus, TopicTranslation
 
 
 @admin.register(Topic)
@@ -167,5 +169,67 @@ class TopicSectionTranslationAdmin(SectionContentAdmin):
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
         if db_field.name in {"title", "article_body"}:
+            kwargs["strip"] = False
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+
+class InterviewerTranslationInline(admin.TabularInline):
+    model = InterviewerQuestionTranslation
+    fields = ("language", "text")
+    extra = 2
+    max_num = 2
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == "text":
+            kwargs["strip"] = False
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+
+@admin.register(InterviewerQuestion)
+class InterviewerQuestionAdmin(SectionContentAdmin):
+    form = RevisionForm
+    topic_path = "topic"
+    list_display = ("id", "topic", "position")
+    inlines = (InterviewerTranslationInline,)
+
+    def _changeform_view(self, request, object_id, form_url, extra_context):
+        # Inside ModelAdmin's atomic block: enter the Topic operation only after
+        # every form is valid, then finish it after both translations and logs.
+        with ExitStack() as writes:
+            request._interviewer_writes = writes
+            try:
+                return super()._changeform_view(request, object_id, form_url, extra_context)
+            finally:
+                del request._interviewer_writes
+
+    def save_model(self, request, obj, form, change):
+        topic, expected = form.topic_and_revision()
+        if topic is None or expected is None:
+            raise InvalidRevision()
+        request._interviewer_writes.enter_context(edit_topics({topic.pk: expected}, using=topic._state.db))
+        obj._check_parent(topic._state.db)
+        Model.save(obj, using=topic._state.db)
+
+    def save_formset(self, request, form, formset, change):
+        instances = formset.save(commit=False)
+        using = form.instance._state.db
+        for obj in [*formset.deleted_objects, *instances]:
+            if obj.question_id != form.instance.pk:
+                raise InvalidRevision()
+            obj._check_parent(using)
+        for obj in formset.deleted_objects:
+            Model.delete(obj, using=using)
+        for obj in instances:
+            Model.save(obj, using=using)
+        formset.save_m2m()
+
+
+@admin.register(InterviewerQuestionTranslation)
+class InterviewerQuestionTranslationAdmin(SectionContentAdmin):
+    topic_path = "question__topic"
+    list_display = ("id", "question", "language")
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == "text":
             kwargs["strip"] = False
         return super().formfield_for_dbfield(db_field, request, **kwargs)

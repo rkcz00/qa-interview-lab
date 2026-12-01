@@ -22,7 +22,7 @@ def main():
     from django.db import connection, transaction
     from apps.accounts.models import User
     from apps.assessments.models import Attempt, Choice, ChoiceTranslation, Question, QuestionTranslation, TopicProgress, TopicSectionProgress
-    from apps.learning.models import Term, TermTranslation, Topic, TopicTranslation, TopicSection, TopicSectionTranslation
+    from apps.learning.models import InterviewerQuestion, InterviewerQuestionTranslation, Term, TermTranslation, Topic, TopicTranslation, TopicSection, TopicSectionTranslation
     from apps.practice.models import TopicPractice, PracticeTask, PracticeTaskTranslation
 
     payload = json.load(sys.stdin)
@@ -31,7 +31,7 @@ def main():
         if cursor.fetchone()[0] != database:
             raise RuntimeError("Wrong fixture database")
     content = (Topic, TopicTranslation, Term, TermTranslation, Question, QuestionTranslation, Choice, ChoiceTranslation,
-        TopicPractice, PracticeTask, PracticeTaskTranslation, TopicSection, TopicSectionTranslation)
+        TopicPractice, PracticeTask, PracticeTaskTranslation, TopicSection, TopicSectionTranslation, InterviewerQuestion, InterviewerQuestionTranslation)
     if action == "editor":
         if set(payload) != {"password"} or not isinstance(payload["password"], str) or not payload["password"]:
             raise RuntimeError("Invalid private setup")

@@ -225,6 +225,7 @@ export function createApiClient(options: ApiClientOptions) {
       reading: (topicId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/reading/`, language), 200, decode.topicReading, undefined, undefined, undefined, progressEpoch),
       section: (topicId: string, sectionId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/sections/${pathId(sectionId)}/`, language), 200, decode.sectionArticle, undefined, undefined, undefined, progressEpoch),
       terms: (topicId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/terms/`, language), 200, decode.arrayOf(decode.term)),
+      interviewerQuestions: (topicId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/interviewer-questions/`, language), 200, decode.interviewerQuestions),
     },
     assessment: {
       start: (topicId: string, language: Language) => post(`topics/${pathId(topicId)}/attempts/`, { language }, 201, decode.pendingAttempt, true),

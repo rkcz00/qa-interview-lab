@@ -11,7 +11,7 @@ def main():
     database, action, *ids = sys.argv[1:]
     if not re.fullmatch(r"test_qil006_[0-9a-f]{32}", database) or os.environ.get("POSTGRES_DB") != database:
         raise RuntimeError("Expected the owning disposable database")
-    if action not in {"create", "cleanup", "draft", "revise_draft", "long_article", "three_questions", "sections", "info"} or any(not value.isascii() or not value.isdigit() for value in ids):
+    if action not in {"create", "cleanup", "draft", "revise_draft", "long_article", "three_questions", "sections", "info", "interviewer_one", "interviewer_questions"} or any(not value.isascii() or not value.isdigit() for value in ids):
         raise RuntimeError("Invalid fixture action")
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
     import django
@@ -110,6 +110,14 @@ def main():
                             models.Model.save(translation)
                     models.Model.save(TopicSectionTranslation(section=draft, language="ru", title="Hidden draft section", article_body="Never public"))
             result = {"sections": [str(first.pk), str(second.pk)], "draft_section": str(draft.pk)}
+        elif action in {"interviewer_one", "interviewer_questions"}:
+            from apps.learning.tests.test_interviewer_questions import seed_interviewer_questions
+            topics = list(Topic.objects.filter(pk__in=ids))
+            if not ids or len(topics) != len(set(ids)) or any(topic.interviewer_questions.exists() for topic in topics):
+                raise RuntimeError("Oral questions require owned topics without existing oral content")
+            for topic in topics:
+                seed_interviewer_questions(topic, 1 if action == "interviewer_one" else 3)
+            result = {"interviewer_questions": "PASS"}
         elif action == "long_article":
             topics = list(Topic.objects.filter(pk__in=ids))
             if not ids or len(topics) != len(set(ids)):

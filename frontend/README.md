@@ -1,5 +1,9 @@
 # Frontend: API-клиент, Auth, Learning, Assessment и Progress UI
 
+## Вопросы для интервьюера — QIL-049
+
+`src/interviewer` получает необязательный список через typed `learning.interviewerQuestions()` и strict decoder. Блок в оглавлении/reader находится после Practice, при пустом списке скрыт, изначально свёрнут native details. Собственный RU/EN по умолчанию RU не меняет материал/тест/Practice; при смене языка материала выбор и раскрытие сохраняются в памяти с привязкой к Topic/owner. Copy вызывается только кнопкой, экспортирует название и нумерованные вопросы обычным текстом. Отказ clipboard показывает read-only текст с выделением для ручного копирования, без execCommand или автоматического повтора. Ответы Learner не вводятся, прогресс и attempts не меняются. Точные схемы, модель, ограничения и [проверки](../docs/INTERVIEWER_QUESTIONS.md).
+
 ## Soft Neutral / Editorial Study Room — QIL-048
 
 Применён утверждённый preview QIL-047: фон `#f5f7fa`, текст `#2d353d`, accent `#356b78`; article Segoe UI / Arial / sans-serif, 20 px × 1.85 до 57ch, mobile 18 px × 1.8. Editorial-заголовки используют Georgia. Геометрия, spacing и line-height соответствуют preview. Стили раннего QIL-027 ниже описывают историческую синюю версию; текущие значения — в [SOFT_NEUTRAL_UI](../docs/SOFT_NEUTRAL_UI.md).

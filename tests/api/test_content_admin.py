@@ -11,7 +11,7 @@ from django.urls import reverse
 
 from apps.accounts.models import User
 from apps.assessments.models import Choice, ChoiceTranslation, Question, QuestionTranslation
-from apps.learning.models import Language, Term, TermTranslation, Topic, TopicStatus, TopicTranslation, TopicSection, TopicSectionTranslation
+from apps.learning.models import InterviewerQuestion, InterviewerQuestionTranslation, Language, Term, TermTranslation, Topic, TopicStatus, TopicTranslation, TopicSection, TopicSectionTranslation
 from apps.learning.tests.test_content import bilingual_topic
 from apps.practice.models import PracticeTask, PracticeTaskTranslation, TopicPractice
 
@@ -114,7 +114,7 @@ def test_content_admin_has_only_content_permissions_and_admin_access(editor, bil
     group = Group.objects.get(name="Content Admin")
     expected = {
         (model._meta.app_label, model._meta.model_name, f"{action}_{model._meta.model_name}")
-        for model in (*CONTENT_MODELS, TopicPractice, PracticeTask, PracticeTaskTranslation, TopicSection, TopicSectionTranslation)
+        for model in (*CONTENT_MODELS, TopicPractice, PracticeTask, PracticeTaskTranslation, TopicSection, TopicSectionTranslation, InterviewerQuestion, InterviewerQuestionTranslation)
         for action in ("add", "change", "delete", "view")
     }
     assert set(group.permissions.values_list("content_type__app_label", "content_type__model", "codename")) == expected

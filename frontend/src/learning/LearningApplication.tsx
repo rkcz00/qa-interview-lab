@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { api } from '../api/index.ts'
+import type { Language } from '../api/types.ts'
 import { NavigationLink } from '../auth/NavigationLink.tsx'
 import type { Navigate } from '../auth/NavigationLink.tsx'
 import type { Destination } from '../auth/routing.ts'
@@ -22,6 +23,7 @@ import { EmptyState } from '../ui/EmptyState.tsx'
 import { useAutomaticRead } from './useAutomaticRead.ts'
 import { PracticeEntry } from '../practice/PracticeEntry.tsx'
 import { SectionNavigation } from './SectionNavigation.tsx'
+import { InterviewerQuestionsBlock } from '../interviewer/InterviewerQuestions.tsx'
 
 interface Props {
   location: LearningLocation
@@ -35,7 +37,15 @@ export default function LearningApplication({ location, hash, navigate, requireL
   const [session] = useState(() => new SessionStore(api.auth))
   const [sessionPage, setSessionPage] = useState<string | null>(null)
   const [controlsPage, setControlsPage] = useState<string | null>(null)
+  const [interviewerOptions, setInterviewerOptions] = useState<{ topicId: string; owner: string; language: Language; expanded: boolean } | null>(null)
   const authentication = useSyncExternalStore(session.subscribe, session.getSnapshot)
+  const interviewerOwner = authentication.kind === 'authenticated' ? authentication.user.user_id : null
+  const interviewerUi = interviewerOptions?.topicId === location.topicId && interviewerOptions?.owner === interviewerOwner ?
+    interviewerOptions : { language: 'ru' as Language, expanded: false }
+  const updateInterviewer = (change: { language?: Language; expanded?: boolean }) => {
+    if (location.topicId && interviewerOwner) setInterviewerOptions({ topicId: location.topicId, owner: interviewerOwner,
+      language: interviewerUi.language, expanded: interviewerUi.expanded, ...change })
+  }
   const [store] = useState(() => new LearningStore(api, location, reads))
   const { content, read } = useSyncExternalStore(store.subscribe, store.getSnapshot)
   const sectionId = location.sectionId ?? null
@@ -159,6 +169,9 @@ export default function LearningApplication({ location, hash, navigate, requireL
         </section>
         <PracticeEntry key={content.topic.topic_id} topicId={content.topic.topic_id} language={location.language} navigate={navigate} expired={expired}
           refreshKey={read.kind === 'ready' ? String(read.complete) : read.kind} />
+        <InterviewerQuestionsBlock key={'interviewer-' + content.topic.topic_id} topicId={content.topic.topic_id} language={interviewerUi.language}
+          expanded={interviewerUi.expanded} choose={language => updateInterviewer({ language })}
+          expand={expanded => updateInterviewer({ expanded })} expired={expired} />
       </>}
     </>}
   </AppShell>

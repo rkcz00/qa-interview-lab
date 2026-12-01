@@ -153,8 +153,8 @@ def test_real_content_admin_sections_permissions_and_atomic_publish(editor, bili
         assert editor.get(admin_url(model, "add")).status_code == 200
         assert editor.get(admin_url(model, "change", model.objects.first())).status_code == 200
     group = Group.objects.get(name="Content Admin")
-    assert group.permissions.count() == 13 * 4
-    assert not group.permissions.filter(content_type__model__in=("user", "group", "attempt", "topicprogress", "practicesubmission", "userprogressstate")).exists()
+    assert group.permissions.count() == 15 * 4  # Includes the two QIL-049 content models.
+    assert not group.permissions.filter(content_type__model__in=("user", "group", "attempt", "topicprogress", "topicsectionprogress", "practicesubmission", "userprogressstate")).exists()
     # Create through real Admin, including the revision-bearing parent option.
     response = post(editor, admin_url(TopicSection, "add"), {"topic": f"{topic.pk}:{topic.revision}", "position": 20})
     assert response.status_code == 302

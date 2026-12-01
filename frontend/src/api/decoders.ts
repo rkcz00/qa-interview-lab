@@ -3,7 +3,7 @@ import type {
   Progress, PublicChoice, PublicQuestion, Result, SubmittedAttempt, Term, TopicSummary,
   PracticePreview, PendingPractice, SubmittedPractice, PracticeSubmission, PublicPracticeTask, PracticeNormalization, PracticeBlock,
   ActivityStatus, CompletionProgress, ResetProgress, TopicCompletion,
-  ReadingState, TopicReading, SectionArticle, SectionRead, SectionReadSummary,
+  ReadingState, TopicReading, SectionArticle, SectionRead, SectionReadSummary, InterviewerQuestion, InterviewerQuestions,
 } from './types.ts'
 
 export type Decoder<T> = (value: unknown) => T
@@ -108,6 +108,21 @@ export function term(value: unknown): Term {
     term_id: id(item.term_id), position: integer(item.position), language: language(item.language),
     name: text(item.name), definition: text(item.definition),
   }
+}
+
+export function interviewerQuestions(value: unknown): InterviewerQuestions {
+  const item = object(value, ['topic_id', 'title', 'language', 'questions'])
+  const questions = arrayOf((value): InterviewerQuestion => {
+    const question = object(value, ['question_id', 'position', 'text'])
+    const position = integer(question.position), body = text(question.text)
+    if (!position || !body.trim()) throw new ContractError()
+    return { question_id: sectionId(question.question_id), position, text: body }
+  })(item.questions)
+  const title = text(item.title)
+  if (!title.trim() || new Set(questions.map(q => q.question_id)).size !== questions.length ||
+      questions.some((q, index) => index > 0 && (q.position < questions[index - 1].position ||
+        q.position === questions[index - 1].position && BigInt(q.question_id) <= BigInt(questions[index - 1].question_id)))) throw new ContractError()
+  return { topic_id: sectionId(item.topic_id), title, language: language(item.language), questions }
 }
 
 function sectionId(value: unknown) {

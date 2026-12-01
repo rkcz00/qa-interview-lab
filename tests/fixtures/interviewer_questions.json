@@ -1,0 +1,25 @@
+{
+  "questions": [
+    {
+      "position": 20,
+      "translations": {
+        "ru": "Представьте, что кнопка «Купить» не реагирует на нажатие. Как вы опишете проблему человеку, который не видел экран?",
+        "en": "Imagine that a Buy button does nothing when you press it. How would you describe the problem to someone who has not seen the screen?"
+      }
+    },
+    {
+      "position": 10,
+      "translations": {
+        "ru": "Как бы вы своими словами объяснили, зачем тестировать программу? Приведите простой пример из повседневной жизни.",
+        "en": "In your own words, why do we test software? Give a simple example from everyday life."
+      }
+    },
+    {
+      "position": 20,
+      "translations": {
+        "ru": "Какой вопрос вы бы задали, если требования к новому экрану непонятны? Объясните, что вы хотите уточнить.",
+        "en": "What would you ask if the requirements for a new screen were unclear? Explain what you would like to clarify."
+      }
+    }
+  ]
+}

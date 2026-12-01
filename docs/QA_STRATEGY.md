@@ -1,5 +1,9 @@
 # QA-стратегия QA Interview Lab
 
+## Вопросы для интервьюера — QIL-049
+
+[Контракт и матрица](INTERVIEWER_QUESTIONS.md): optional 0/1/несколько, RU/EN, порядок position/id и точные публичные поля; session/404/400/405 без Read gate и записей progress/attempt. PostgreSQL/реальные Admin HTTPX проверяют полную Published-пару, атомарный inline, revision+1, rollback, concurrent first-write/409, constraints и additive migration с сохранностью старых snapshots/дат. Allowlist Content Admin ровно 15 контентных моделей, без learner data. Frontend unit проверяют strict decoder, независимый канал, exact plain-text copy, single-flight и безопасный clipboard denial. Playwright проверяет native disclosure/Enter/Space, язык/focus, copy/fallback, ошибки/сессию/unpublish и desktop/mobile во всех трёх движках. HTTP критического пути не подменяется; только clipboard boundary изолирован, чтобы не менять буфер пользователя. Демо JSON/loader остаются неизменными. Общие safe JUnit/summary и правила cleanup сохраняются.
+
 ## Soft Neutral — QIL-048
 
 Утверждённый preview QIL-047 переносится в production-компоненты по [SOFT_NEUTRAL_UI](SOFT_NEUTRAL_UI.md). Unit проверяют tokens/контраст и адаптер Practice 0/1 без поддельных задач; реальные cross-browser `tests/e2e/test_soft_neutral.py` проверяют Auth/session, каталог/reader RU/EN, underline focus, сохранённый Answer focus, Practice, Progress/reset на 1280×900 и 390×844. Старые visual/focus/section/ownership/reset сценарии не ослабляются; скрытое мобильное меню открывается штатной кнопкой. Backend, формулы, миграции, API и CI-reporting не меняются. Все E2E используют временную PostgreSQL и verified provenance, не dev-БД. Локальные публичные снимки остаются в игнорируемой `.cache/qil048-*`; в CI нет новых media artifacts. Итог локального regression и шести CI executions фиксируется для точного SHA в отчёте задачи, до завершения не считается PASS.

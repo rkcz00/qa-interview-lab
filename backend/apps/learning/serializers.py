@@ -43,3 +43,14 @@ class TermSerializer(serializers.Serializer):
     language = serializers.CharField(read_only=True)
     name = serializers.CharField(read_only=True)
     definition = serializers.CharField(read_only=True)
+
+
+class InterviewerQuestionSerializer(serializers.Serializer):
+    question_id = serializers.CharField(read_only=True)
+    position = serializers.IntegerField(source="question.position", read_only=True)
+    text = serializers.CharField(read_only=True)
+
+
+class InterviewerQuestionsSerializer(TopicSummarySerializer):
+    language = serializers.CharField(read_only=True)
+    questions = InterviewerQuestionSerializer(many=True, read_only=True)

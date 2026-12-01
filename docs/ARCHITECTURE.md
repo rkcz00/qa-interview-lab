@@ -8,6 +8,8 @@ QIL-042 утвердила [section-level Read/отдельный reader](TOPIC_
 
 Связанные документы: [PRD](PRD.md), [QA-стратегия](QA_STRATEGY.md), [backlog](BACKLOG.md), [правила Codex](../AGENTS.md), [точный контракт Practice](PRACTICE_SPEC.md).
 
+QIL-049 добавляет [устные вопросы для интервьюера](INTERVIEWER_QUESTIONS.md) как необязательный learning-контент, отдельно от Assessment/Practice и пользовательских данных. Существующие lifecycle, snapshots, Read, completion/mastery и reset не расширяются.
+
 ## 1. Архитектурные границы
 
 Используется модульный монолит в одном репозитории. Монолит означает один Django backend и общую PostgreSQL; модульность означает разделение кода по ответственности внутри backend. React — отдельный браузерный клиент этого API.
@@ -99,6 +101,8 @@ QA Interview Lab/
 | TopicSectionTranslation / learning | `id`, `section_id`, `language`, `title`, `article_body` | UNIQUE(section, language); ru/en; Published требует полный RU/EN; родитель неизменяем |
 | Term / learning | `id`, `topic_id`, `position` | Термин относится к одной теме |
 | TermTranslation / learning | `id`, `term_id`, `language`, `name`, `definition` | Уникальна пара `(term_id, language)` |
+| InterviewerQuestion / learning | `id`, `topic_id`, `position` | Необязательный список 0..N, position >=1, порядок position/id, parent immutable |
+| InterviewerQuestionTranslation / learning | `id`, `question_id`, `language`, `text` | Отложенная UNIQUE(question, language), ru/en, полная пара для Published Topic; без правильности/ключей |
 | Question / assessments | `id`, `topic_id`, `question_type`, `position` | Тип `single_choice` или `multiple_choice`; ID общий для переводов |
 | QuestionTranslation / assessments | `id`, `question_id`, `language`, `text` | Уникальна пара `(question_id, language)` |
 | Choice / assessments | `id`, `question_id`, `position`, `is_correct` | Правильность хранится один раз, не зависит от языка; поле только для backend/Admin |
@@ -155,6 +159,7 @@ Content Admin — отдельная Django-группа. У обычной уч
 | `Topic`, `TopicTranslation`, `Question`, `QuestionTranslation`, `Choice`, `ChoiceTranslation`, `Term`, `TermTranslation` | Только стандартные `view`, `add`, `change`, `delete` для этих моделей |
 | `TopicPractice`, `PracticeTask`, `PracticeTaskTranslation` | Контентные permissions QIL-029; без PracticeSubmission |
 | `TopicSection`, `TopicSectionTranslation` | Стандартные контентные permissions в QIL-041, всего 13 моделей |
+| `InterviewerQuestion`, `InterviewerQuestionTranslation` | Стандартные контентные permissions QIL-049, всего 15; inline RU/EN под одним Topic lock |
 | `User`, `Attempt`, `TopicProgress`, `TopicSectionProgress`, `PracticeSubmission`, `UserProgressState` | Нет permissions; запрещены списки, отдельные записи, изменение и административные actions |
 | Группы, permissions, sessions и прочие модели | Нет permissions; роль не может расширить собственные права |
 
@@ -162,11 +167,13 @@ Content Admin — отдельная Django-группа. У обычной уч
 
 После QIL-029 allowlist содержит 11 контентных моделей, после QIL-041 — 13. PracticeSubmission/UserProgressState не регистрируются для Content Admin. Полные ограничения — в [Practice](PRACTICE_SPEC.md#9-content-admin) и спецификации sections; документация сама permissions не меняет.
 
+После QIL-049 allowlist содержит 15 контентных моделей. Пара RU/EN устного вопроса сохраняется в одной Admin-транзакции, включая добавление к Published. Вход в edit_topics происходит после проверки всех форм, выход — после inline-переводов; одна ревизия, общий rollback и прежний 409. Две новые таблицы не меняют старые данные и не создают демо-контент.
+
 ## 7. Языки и публикация
 
 Логические Topic, Question и Choice существуют независимо от перевода. `language` хранится только в таблицах переводов и языке отправки Attempt. У TopicProgress/TopicSectionProgress языкового поля нет.
 
-Языковые переключатели frontend держат два отдельных состояния: язык статьи и язык тестирования. Словарь следует языку статьи. Выбранные варианты хранятся по ID, а не по переведённому тексту. Смена языка текущей попытки запрашивает другой перевод того же снимка и сохраняет ответы.
+Языки материала, тестирования, Practice и вопросов для интервьюера выбираются независимо. Словарь следует языку статьи. Выбранные варианты теста хранятся по ID, а не по переведённому тексту. Смена языка текущей попытки запрашивает другой перевод того же снимка и сохраняет ответы.
 
 В QIL-041 публикация проверяет название темы RU/EN, минимум один Published-раздел и оба его перевода, все вопросы/варианты и полный словарь с хотя бы одним термином. Draft-разделы скрыты и могут быть неполными. FR-11 и прежняя атомарная операция записи сохраняют проверки структуры вопросов и пробельных строк. Published-раздел parent Draft не выдаётся learner API.
 
@@ -263,6 +270,7 @@ Result содержит только три агрегата. Метаданны
 | `GET /topics/` | Пользователь | Query `language` | `200`, массив TopicSummary только Published-тем |
 | `GET /topics/{topic_id}/` | Пользователь | Query `language` | `200`, Article; для Draft — 404 |
 | `GET /topics/{topic_id}/terms/` | Пользователь | Query `language` | `200`, массив Term; для Draft — 404 |
+| `GET /topics/{topic_id}/interviewer-questions/` | Пользователь | Query language=ru/en, default ru | `200`, topic_id/title/language/questions; 0 вопросов → пустой массив, Draft/missing →404; без Read/Test gate |
 | `POST /topics/{topic_id}/read/` | Пользователь | `{}` | QIL-043: N=1 →200 Progress через section Read; N>1 всегда 403 section_read_required; Draft →404 |
 | `POST /topics/{topic_id}/attempts/` | Пользователь | `language` | `201`, PendingAttempt; Draft →404, неполный Read →403 section_read_required, без Attempt |
 | `GET /attempts/{attempt_id}/` | Владелец | Query `language` применяется до submit | `200`, PendingAttempt до submit или SubmittedAttempt после него |
@@ -283,6 +291,8 @@ answers содержит только question_id/choice_ids из snapshot. QIL-
 Для Draft запрещено создание новых попыток и чтение статьи/словаря. Чтение публичных вопросов уже начатой попытки и её submit остаются разрешёнными владельцу по snapshot. Ответы истории и прогресса не раскрывают актуальное Draft-содержимое.
 
 Новый UI: `/topics/{topic_id}` — оглавление; `/topics/{topic_id}/sections/{section_id}` — отдельный reader с language в URL. Старые #section-ID переводятся только в проверенный внутренний путь. Навигация/focus/pending/visibility и точные ответы — [TOPIC_SECTIONS_SPEC](TOPIC_SECTIONS_SPEC.md#3-точные-learner-маршруты).
+
+QIL-049 использует тот же envelope data/error: InterviewerQuestions содержит topic_id/title/language и questions из question_id/position/text. Название и вопросы — на выбранном языке; нет внутренних полей, пагинации или learner POST. Детальная схема и точные ошибки — в [контракте устных вопросов](INTERVIEWER_QUESTIONS.md#learner-api). Frontend имеет отдельный языковой канал, native details, explicit clipboard write и ручной read-only fallback. Прогресс и snapshot не подключаются.
 
 ### 9.4. Ошибки и HTTP-статусы
 

@@ -368,6 +368,15 @@ DAG QIL-042: 041/034 →042; 042/041/034/029 →043; 043/035/041 →044; 043/044
 - Повторная локальная проверка UI-уточнений 1 декабря 2026 года: 315 frontend unit, type-check/build, по 171 полного E2E в Chromium/Firefox/WebKit — PASS, без пропусков и ошибок cleanup. Backend/API и CI не менялись; результат нового точного SHA проверяется после одного разрешённого push.
 - Приёмка: frontend unit/контраст, type-check/build; полный backend/HTTPX regression и Django/pip/миграции на временной PostgreSQL с verified provenance; Chromium E2E и cross-browser Firefox/WebKit, 1280×900/390×844, focus после Answer, оба Practice verdict, reset, hidden/duplicate Read. Без изменения зависимостей, .env и пользовательских helpers.
 
+### QIL-049 — Вопросы для интервьюера
+
+- Статус: реализовано, локальный regression PASS; результат CI точного commit проверяется отдельно после одного разрешённого push.
+- Результат: [необязательные устные вопросы](INTERVIEWER_QUESTIONS.md) Topic с RU/EN, отдельные модели/миграция, Admin inline под revision/rollback и learner GET. Нет ответов, оценивания, snapshot, activity-веса или связи с PracticeTask.
+- UI: сворачиваемый native details после Practice, независимый язык RU/EN, явное копирование plain text с названием/нумерацией, status и read-only fallback при отказе clipboard. 0 вопросов скрыт.
+- Приёмка: backend/HTTPX, модели/миграция/constraints, Admin 15 моделей/конкурентная запись, frontend unit, полный regression и текущая Chromium/Firefox/WebKit matrix. Примеры только в test fixture; демо-контент не дополняется, dev-БД не мигрируется.
+- Локальная проверка 1 декабря 2026 года: 570 backend-тестов + 46 subtests, 340 frontend unit, type-check/build, миграции/Django/pip — PASS. Полный Chromium — 189 E2E; critical Firefox/WebKit — по 107, включая по 16 новых сценариев, без ошибок/пропусков. Старые проверки точного allowlist обновлены с 13 до 15 моделей; повторные полные прогоны PASS. Нативный clipboard и формулировки для демо ожидают ручной/редакторской приёмки.
+- Зависимости: существующий content revision (QIL-011/041), typed client (QIL-016), reader (QIL-044), Soft Neutral (QIL-048). Следующий шаг — отдельная ручная приёмка; вопросы для демо потребуют редакторской вычитки.
+
 ### PMLT — Список задач Practice: отдельный будущий backend milestone
 
 - Статус: NOT_STARTED, номер QIL и реализация не назначены. Не запускается в QIL-048.
@@ -394,6 +403,7 @@ DAG QIL-042: 041/034 →042; 042/041/034/029 →043; 043/035/041 →044; 043/044
 | FR-11 | QIL-011 |
 | FR-12 | QIL-011, QIL-014, QIL-015, QIL-043, QIL-045 |
 | FR-13 | QIL-008, QIL-012, QIL-014, QIL-015, QIL-021 |
+| FR-17 | QIL-049 |
 | Уточнения FR-02/FR-05/FR-06 QIL-033 | QIL-038 (FR-05/06), отложенный TFL-06 (FR-02), QIL-037 |
 | Уточнения FR-03/FR-07/FR-11/FR-12 QIL-033 | QIL-034, QIL-041, QIL-037 |
 | FR-14 | QIL-034, QIL-035, QIL-037, QIL-043, QIL-044, QIL-045 |
