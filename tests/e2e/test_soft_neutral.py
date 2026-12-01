@@ -110,6 +110,42 @@ def test_learning_stages_compact_read_hint_primary_entries_and_disabled_start(au
 
 
 @pytest.mark.parametrize('size', SIZES, ids=['desktop', 'mobile'])
+def test_neutral_glossary_definition_pairs_without_individual_frames(auth_page, learning_topics, size):
+    page = auth_page
+    page.set_viewport_size(size)
+    signed_in(page)
+    topic = learning_topics['first']
+    for language in ('ru', 'en'):
+        response = page.context.request.get('/api/v1/topics/' + topic + '/terms/?language=' + language)
+        check(response.status == 200, 'The public glossary must remain available')
+        terms = response.json()['data']
+        for view, navigate in (('contents', contents), ('reader', open_reader)):
+            navigate(page, topic, language)
+            glossary = page.get_by_role('region', name='Словарь темы', exact=True)
+            expect(glossary.get_by_role('heading', name='Словарь темы', level=3, exact=True)).to_be_visible()
+            definitions = glossary.locator('dl')
+            expect(definitions).to_have_attribute('lang', language)
+            expect(definitions.locator(':scope > div')).to_have_count(len(terms))
+            expect(definitions.get_by_role('term')).to_have_text([term['name'] for term in terms])
+            expect(definitions.get_by_role('definition')).to_have_text([term['definition'] for term in terms])
+            check(definitions.evaluate("""list => [...list.children].every((pair, index, pairs) => {
+                const [term, definition] = pair.children, style = getComputedStyle(pair);
+                if (pair.tagName !== 'DIV' || pair.children.length !== 2 || term.tagName !== 'DT' || definition.tagName !== 'DD') return false;
+                const inside = definition.getBoundingClientRect().top - term.getBoundingClientRect().bottom;
+                if (inside < 4 || inside > 12 || style.boxShadow !== 'none' || style.backgroundColor !== 'rgba(0, 0, 0, 0)') return false;
+                if (['Top', 'Right', 'Bottom', 'Left'].some(side => parseFloat(style['border' + side + 'Width']) !== 0)) return false;
+                if (index + 1 === pairs.length) return true;
+                const between = pairs[index + 1].getBoundingClientRect().top - definition.getBoundingClientRect().bottom;
+                return between >= 16 && between <= 24 && between > inside;
+            })"""), 'Term and definition must stay paired in one unframed, moderately spaced list')
+            check(glossary.evaluate("e => getComputedStyle(e).borderTopWidth === '1px'") and
+                  page.locator('.assessment-entry').evaluate("e => getComputedStyle(e).borderTopWidth === '1px'"),
+                  'The glossary and neighboring learning stages must keep their outer boundaries')
+            fits(page)
+            visual(page, 'glossary-' + view + '-' + language, size)
+
+
+@pytest.mark.parametrize('size', SIZES, ids=['desktop', 'mobile'])
 def test_neutral_auth_reader_keyboard_answer_and_result(auth_page, auth_app, learning_topics, size):
     page = auth_page
     page.set_viewport_size(size)
