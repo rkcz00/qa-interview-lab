@@ -11,6 +11,7 @@ from tests.e2e.test_assessment_ui import choose_correct, confirm_answers, ensure
 from tests.e2e.test_practice_ui import unlock, begin, result as practice_result
 from tests.e2e.test_completion_ui import dialog
 from tests.e2e.navigation_helpers import open_navigation, open_section_navigation
+from tests.e2e.reader_helpers import contents, open_reader, read_current, reading
 
 pytestmark = pytest.mark.cross_browser
 SIZES = [{"width": 1280, "height": 900}, {"width": 390, "height": 844}]
@@ -40,6 +41,72 @@ def heading_focus(page, heading):
     expect(heading).to_be_focused()
     check(heading.evaluate("e => { const s = getComputedStyle(e); return e.matches(':focus-visible') && s.outlineWidth === '0px' && s.textDecorationLine.includes('underline') }"),
           'Heading focus must be underlined without a rectangular outline')
+
+
+@pytest.mark.parametrize('size', SIZES, ids=['desktop', 'mobile'])
+def test_learning_stages_compact_read_hint_primary_entries_and_disabled_start(auth_page, practice_topics, size):
+    page = auth_page
+    page.set_viewport_size(size)
+    signed_in(page)
+    topic = practice_topics['enabled']
+    page.goto('/')
+    expect(page.locator('.topic-list a').first).to_be_visible()
+    expect(page.locator('.learning-stage,.reading-card')).to_have_count(0)
+    contents(page, topic)
+
+    def stages(complete=False):
+        article = page.get_by_role('region', name='Статья', exact=True)
+        test = page.get_by_role('region', name='Тест', exact=True)
+        practice = page.get_by_role('region', name='Практика', exact=True)
+        for region, title in ((article, 'Статья'), (test, 'Тест'), (practice, 'Практика')):
+            expect(region.get_by_role('heading', name=title, level=2, exact=True)).to_be_visible()
+            check(region.evaluate("e => { const s = getComputedStyle(e); return s.borderTopWidth === '1px' && parseFloat(s.marginTop) >= 20 && parseFloat(s.paddingTop) >= 16 }"),
+                  'Learning stages need restrained borders and spacing')
+        expect(article.get_by_role('heading', name='Словарь темы', level=3, exact=True)).to_be_visible()
+        check(article.evaluate("e => e.getBoundingClientRect().bottom") <= test.evaluate("e => e.getBoundingClientRect().top") and
+              test.evaluate("e => e.getBoundingClientRect().bottom") <= practice.evaluate("e => e.getBoundingClientRect().top"),
+              'Article with glossary, test and practice must form separate ordered stages')
+        hint = 'Статья и словарь используют один язык. Язык тестирования выбирается отдельно.'
+        expect(page.get_by_text(hint, exact=True)).to_have_count(1)
+        read = article.get_by_role('region', name='Состояние чтения', exact=True)
+        expect(read.get_by_text(hint, exact=True)).to_be_visible()
+        expect(page.get_by_role('heading', name='Состояние чтения', exact=True)).to_have_count(0)
+        expect(read.get_by_role('status')).to_have_text('Прочитано' if complete else 'Не прочитано')
+        check(read.bounding_box()['height'] <= (140 if size['width'] < 761 else 100), 'Read feedback must stay compact without hiding content')
+        check(test.bounding_box()['height'] <= 240 and practice.bounding_box()['height'] <= 180, 'Activity stages must not become oversized cards')
+        page.mouse.move(0, 0)
+        page.keyboard.press('Tab')
+        for entry in (test.get_by_role('link', name='Пройти тест', exact=True), practice.get_by_role('link', name='Открыть практику', exact=True)):
+            expect(entry).to_have_class('ui-button ui-button--primary')
+            entry.focus()
+            expect(entry).to_be_focused()
+            check(entry.evaluate("e => { const s = getComputedStyle(e); return s.backgroundColor === 'rgb(53, 107, 120)' && s.color === 'rgb(255, 255, 255)' && s.outlineWidth === '3px' && e.getBoundingClientRect().height >= 44 }"),
+                  'Both active entries need the same accent, contrast and keyboard focus')
+        fits(page)
+
+    stages()
+    visual(page, 'learning-stages', size)
+    page.get_by_role('link', name='Открыть практику', exact=True).press('Enter')
+    start = page.get_by_role('button', name='Начать практику', exact=True)
+    expect(start).to_be_disabled()
+    check(start.evaluate("e => { const s = getComputedStyle(e); return s.backgroundColor === 'rgb(225, 231, 236)' && s.color === 'rgb(83, 97, 109)' && s.cursor === 'not-allowed' }"),
+          'A genuinely blocked practice start must remain visibly disabled')
+    metadata = reading(page.context, topic, 'en')
+    section = metadata['sections'][0]['section_id']
+    open_reader(page, topic, 'en', section)
+    expect(page.locator('.article-body')).to_have_attribute('lang', 'en')
+    completed = read_current(page, topic, section)
+    expect(page.locator('.reading-status [role=status]')).to_have_text('Прочитано')
+    expect(page.locator('.reading-counter')).to_have_text('Прочитано разделов: 1 / 1')
+    stages(complete=True)
+    check(completed['reading']['is_read'], 'Compact feedback must still reflect the real aggregate Read')
+    first_date = completed['sections'][0]['read_at']
+    page.get_by_role('radio', name='Русский', exact=True).check()
+    expect(page.locator('.article-body')).to_have_attribute('lang', 'ru')
+    expect(page.get_by_role('radio', name='Русский', exact=True)).to_be_focused()
+    expect(page.locator('.reading-status [role=status]')).to_have_text('Прочитано')
+    check(reading(page.context, topic)['sections'][0]['read_at'] == first_date, 'Language changes must preserve the first shared read date')
+    fits(page)
 
 
 @pytest.mark.parametrize('size', SIZES, ids=['desktop', 'mobile'])

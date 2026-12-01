@@ -111,7 +111,6 @@ export default function LearningApplication({ location, hash, navigate, requireL
         {content.kind === 'catalog' && <p>{text.intro}</p>}
         {content.kind !== 'not_found' && <LanguageSelector name="material-language" legend={text.language} language={location.language} disabled={controlsPage !== pageKey}
           choose={language => navigate(learningDestination({ ...location, language }))} />}
-        {matches && <p className="help-text language-help">{text.languageHelp}</p>}
       </header>
       {!ready && <LoadingState message={text.loading} />}
       {content.kind === 'error' && <div className="learning-card"><Notice>{content.message}</Notice>
@@ -123,35 +122,43 @@ export default function LearningApplication({ location, hash, navigate, requireL
         </li>)}</ul>)}
       {matches && <>
         {invalidAnchor && <Notice>{text.invalidAnchor}</Notice>}
-        {!sectionId && sectionNavigation}
-        {content.article && <nav className="section-controls" aria-label="Навигация по разделам">
-          {content.article.previous_section_id && <NavigationLink to={learningDestination(location, content.article.previous_section_id)} navigate={navigate}>{text.previousSection}</NavigationLink>}
-          {content.article.next_section_id && <NavigationLink to={learningDestination(location, content.article.next_section_id)} navigate={navigate}>{text.nextSection}</NavigationLink>}
-        </nav>}
-        {content.article && <article className="learning-card reader-section" aria-labelledby={'section-' + sectionId} lang={location.language}>
-          <div className="article-body" lang={location.language}>{content.article.section.article_body}</div>
-          <span ref={marker} className="article-end" data-section-id={sectionId ?? undefined} aria-hidden="true" />
-        </article>}
-        <section className="reading-card" aria-labelledby="reading-heading">
-          <h2 id="reading-heading">{text.readHeading}</h2><p className="help-text">{text.readHelp}</p>
-          {read.kind === 'loading' && <LoadingState message={text.readLoading} />}
-          {read.kind === 'error' && <><Notice tabIndex={-1} ref={errorBox}>{read.message}</Notice>
-            <Button variant="secondary" onClick={() => { void store.refreshRead() }}>{text.readRetry}</Button></>}
-          {read.kind === 'ready' && <>
-            <p className="reading-counter">{text.readSections}: {read.reading.read_sections} / {read.reading.total_sections}</p>
-            {read.pending ? <LoadingState message={text.marking} /> :
-              <Notice tone={read.complete ? 'success' : 'info'}>{read.complete ? text.read : text.unread}</Notice>}
-            {read.retryRequired && <><p>{text.checkedUnread}</p><Button variant="secondary" onClick={() => store.allowRetry()}>{text.retrySave}</Button></>}
-          </>}
+        <section className="learning-stage article-stage" aria-labelledby="article-stage-heading">
+          <h2 id="article-stage-heading">{text.article}</h2>
+          {!sectionId && sectionNavigation}
+          {content.article && <nav className="section-controls" aria-label="Навигация по разделам">
+            {content.article.previous_section_id && <NavigationLink to={learningDestination(location, content.article.previous_section_id)} navigate={navigate}>{text.previousSection}</NavigationLink>}
+            {content.article.next_section_id && <NavigationLink to={learningDestination(location, content.article.next_section_id)} navigate={navigate}>{text.nextSection}</NavigationLink>}
+          </nav>}
+          {content.article && <article className="learning-card reader-section" aria-labelledby={'section-' + sectionId} lang={location.language}>
+            <div className="article-body" lang={location.language}>{content.article.section.article_body}</div>
+            <span ref={marker} className="article-end" data-section-id={sectionId ?? undefined} aria-hidden="true" />
+          </article>}
+          <section className="reading-card" aria-label={text.readHeading}>
+            <p className="help-text language-help">{text.languageHelp}</p>
+            {read.kind === 'loading' && <LoadingState message={text.readLoading} />}
+            {read.kind === 'error' && <><Notice tabIndex={-1} ref={errorBox}>{read.message}</Notice>
+              <Button variant="secondary" onClick={() => { void store.refreshRead() }}>{text.readRetry}</Button></>}
+            {read.kind === 'ready' && <>
+              <div className="reading-status">
+                <p className="reading-counter">{text.readSections}: {read.reading.read_sections} / {read.reading.total_sections}</p>
+                {read.pending ? <LoadingState message={text.marking} /> :
+                  <Notice tone={read.complete ? 'success' : 'info'}>{read.complete ? text.read : text.unread}</Notice>}
+              </div>
+              {read.retryRequired && <><p className="help-text">{text.checkedUnread}</p><Button variant="secondary" onClick={() => store.allowRetry()}>{text.retrySave}</Button></>}
+            </>}
+          </section>
+          <section className="learning-card glossary" aria-labelledby="terms-heading">
+            <h3 id="terms-heading">{text.terms}</h3>
+            <dl lang={location.language}>{content.terms.map(term => <div key={term.term_id}><dt>{term.name}</dt><dd>{term.definition}</dd></div>)}</dl>
+          </section>
         </section>
-        {read.kind === 'ready' && !read.complete && <Notice tone="info">{text.sectionReadRequired}</Notice>}
-        <p className="assessment-entry"><NavigationLink to={assessmentDestination({ kind: 'start', id: content.topic.topic_id, language: 'ru' })} navigate={navigate} className="ui-button ui-button--primary">{assessmentRu.entry}</NavigationLink></p>
+        <section className="learning-stage assessment-entry" aria-labelledby="test-stage-heading">
+          <h2 id="test-stage-heading">{text.test}</h2>
+          {read.kind === 'ready' && !read.complete && <Notice tone="info">{text.sectionReadRequired}</Notice>}
+          <NavigationLink to={assessmentDestination({ kind: 'start', id: content.topic.topic_id, language: 'ru' })} navigate={navigate} className="ui-button ui-button--primary">{assessmentRu.entry}</NavigationLink>
+        </section>
         <PracticeEntry key={content.topic.topic_id} topicId={content.topic.topic_id} language={location.language} navigate={navigate} expired={expired}
           refreshKey={read.kind === 'ready' ? String(read.complete) : read.kind} />
-        <section className="learning-card glossary" aria-labelledby="terms-heading">
-          <h2 id="terms-heading">{text.terms}</h2>
-          <dl lang={location.language}>{content.terms.map(term => <div key={term.term_id}><dt>{term.name}</dt><dd>{term.definition}</dd></div>)}</dl>
-        </section>
       </>}
     </>}
   </AppShell>

@@ -63,7 +63,7 @@ def test_reset_rejects_held_read_clears_two_tabs_and_requires_explicit_reopening
         page.bring_to_front()
         topic_page(page, topic_id)
         page.locator(".article-end").scroll_into_view_if_needed()
-        expect(page.locator(".reading-card .ui-notice--success")).to_have_text("Статья отмечена прочитанной.")
+        expect(page.locator(".reading-card .ui-notice--success")).to_have_text("Прочитано")
         check(generations == ["1", "2"], "Only explicit reopening may read under the new generation")
         check(page.context.request.get("/api/v1/progress/").json()["data"][0]["article_read_at"] is not None,
               "New explicit reading must save a new first mark")

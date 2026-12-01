@@ -142,7 +142,7 @@ def test_contents_one_body_partial_read_language_neighbors_focus_and_full_read(a
     expect(page.locator(".article-body")).to_have_attribute("lang", "en")
     completed = read_current(page, topic_id, ids[1])
     check(completed["reading"]["is_read"] and completed["reading"]["read_sections"] == 2, "Last remaining section completes Read")
-    expect(page.locator(".reading-card .ui-notice--success")).to_have_text("Статья отмечена прочитанной.")
+    expect(page.locator(".reading-card .ui-notice--success")).to_have_text("Прочитано")
     expect(page.locator("aside .overall-percentage")).to_have_text("15%")
     before = completed["sections"][0]["read_at"]
     page.get_by_role("link", name="Предыдущий раздел", exact=True).click()

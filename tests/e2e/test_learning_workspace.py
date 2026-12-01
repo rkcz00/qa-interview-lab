@@ -17,7 +17,7 @@ SIZES = [{"width": 1280, "height": 900}, {"width": 390, "height": 844}]
 
 def read_article(page):
     page.locator('.article-end').scroll_into_view_if_needed()
-    expect(page.locator('.reading-card .ui-notice--success')).to_have_text('Статья отмечена прочитанной.')
+    expect(page.locator('.reading-card .ui-notice--success')).to_have_text('Прочитано')
 
 
 def overall(page, percent, count):

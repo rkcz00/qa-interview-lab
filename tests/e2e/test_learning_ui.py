@@ -18,7 +18,7 @@ def topic_page(page, topic_id, language="ru"):
 
 def read_article(page):
     page.locator(".article-end").scroll_into_view_if_needed()
-    expect(page.locator(".reading-card .ui-notice--success")).to_have_text("Статья отмечена прочитанной.")
+    expect(page.locator(".reading-card .ui-notice--success")).to_have_text("Прочитано")
 
 
 def test_guest_returns_to_home_catalog_after_ui_login(auth_page, learning_topics):

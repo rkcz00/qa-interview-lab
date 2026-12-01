@@ -48,6 +48,7 @@ test('approved Soft Neutral palette and article font have no warm background or 
 
 for (const [foreground, background, minimum] of [
   ['text', 'surface', 4.5], ['text', 'page', 4.5], ['muted', 'surface', 4.5],
+  ['muted', 'page', 4.5], ['accent', 'page', 4.5], ['success', 'page', 4.5],
   ['muted', 'disabled', 4.5], ['surface', 'accent', 4.5], ['surface', 'accent-hover', 4.5],
   ['accent', 'accent-soft', 4.5], ['error', 'error-bg', 4.5], ['success', 'success-bg', 4.5],
   ['on-accent', 'accent', 4.5], ['disabled-text', 'disabled', 4.5], ['warning', 'warning-bg', 4.5], ['code-text', 'code', 4.5],

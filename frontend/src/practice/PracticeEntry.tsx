@@ -18,11 +18,11 @@ export function PracticeEntry({ topicId, language, navigate, refreshKey, expired
   useEffect(() => { if (state.kind === 'authentication') expired() }, [state.kind, expired])
   const { tasks } = practiceCollection(state.preview)
   if (state.kind !== 'ready' || tasks.length === 0) return null
-  return <section className="learning-card practice-entry" aria-label={text.title}>
+  return <section className="learning-stage practice-entry" aria-label={text.title}>
     {state.kind === 'ready' && <>
       <h2>{text.title}</h2>
       <ul className="practice-task-list" aria-label={text.tasks}>{tasks.map(task => <li key={task.task_id} data-task-id={task.task_id}>
-        <NavigationLink className="ui-button ui-button--secondary" to={practiceDestination({ kind: 'preview', id: task.topic_id, language })} navigate={navigate}>{text.entry}</NavigationLink>
+        <NavigationLink className="ui-button ui-button--primary" to={practiceDestination({ kind: 'preview', id: task.topic_id, language })} navigate={navigate}>{text.entry}</NavigationLink>
       </li>)}</ul>
     </>}
   </section>

@@ -6,6 +6,8 @@
 
 Auth без ссылки «На главную», AppShell с desktop-rail и кнопкой «Меню» на mobile, одно оглавление reader, previous/next перед текстом, Test/Result, Practice и Progress/reset используют одну палитру. Keyboard focus заголовков подчёркнут, controls сохраняют контур; reduced motion и текстовые status semantics сохранены. Read, API, Answer/Finish, формулы и языки не меняются.
 
+После ручной приёмки оглавление и reader разделены на этапы «Статья» (вместе со словарём), «Тест» и «Практика» с небольшими отступами и границами. Языковая подсказка показана один раз рядом с серверным счётчиком разделов и компактным статусом «Прочитано / Не прочитано»; pending, ошибка и явная повторная проверка сохранены. Активные «Пройти тест» и «Открыть практику» используют одинаковый primary accent. Ссылка Practice открывает preview; настоящий заблокированный start остаётся disabled. В каталоге эти блоки не добавляются.
+
 `src/practice/collection.ts` адаптирует текущие preview/submission к внутренним `PracticeTask[]` / `PracticeSubmission[]` из 0/1 реального объекта. Rendering использует исходные ID; start запрещён при неоднозначной cardinality. Это подготовка UI, не реализация нескольких задач: отдельный backend milestone PMLT ещё NOT_IMPLEMENTED. Практика влияет на completion по PROGRESS_SPEC, а не на mastery. Проверки — `tests/practice-collection.test.ts`, `tests/presentation.test.ts`, реальные cross-browser `tests/e2e/test_soft_neutral.py` и прежний regression.
 
 ## Оглавление и отдельный reader — QIL-044
