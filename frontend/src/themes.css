@@ -1,0 +1,66 @@
+/* QIL-050: color overrides only. The approved neutral palette stays in tokens.css. */
+:root[data-theme='light'] {
+  --color-page: #ffffff;
+  --color-surface: #f5f7fb;
+  --color-text: #2d353d;
+  --color-muted: #526171;
+  --color-accent: #415d91;
+  --color-on-accent: #ffffff;
+  --color-accent-hover: #344d7b;
+  --color-accent-soft: #eaf0fa;
+  --color-link: #415d91;
+  --color-link-hover: #344d7b;
+  --color-focus: #365f9a;
+  --color-border: #d1d9e3;
+  --color-control-border: #74869a;
+  --color-disabled: #e7ebf2;
+  --color-disabled-text: #526171;
+  --color-disabled-border: #8895a6;
+  --color-error: #983d4a;
+  --color-error-bg: #fff0f3;
+  --color-error-border: #b56b7a;
+  --color-success: #30664f;
+  --color-success-bg: #edf6f1;
+  --color-success-border: #648e78;
+  --color-warning: #704e83;
+  --color-warning-bg: #f2eef9;
+  --color-warning-border: #927aa4;
+  --color-progress-track: #dde5f0;
+  --color-code: #edf1f7;
+  --color-code-text: #263946;
+  --color-backdrop: #1a263b80;
+  --theme-color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-page: #18212b;
+  --color-surface: #222e3b;
+  --color-text: #e5ecf2;
+  --color-muted: #b2c0ce;
+  --color-accent: #91c6d6;
+  --color-on-accent: #16232d;
+  --color-accent-hover: #b2ddeb;
+  --color-accent-soft: #2c4150;
+  --color-link: #91c6d6;
+  --color-link-hover: #c2e6f4;
+  --color-focus: #c2e6f4;
+  --color-border: #43576b;
+  --color-control-border: #8195a9;
+  --color-disabled: #2b3745;
+  --color-disabled-text: #b2bdc9;
+  --color-disabled-border: #65788b;
+  --color-error: #ffb6c1;
+  --color-error-bg: #462b37;
+  --color-error-border: #d68a9c;
+  --color-success: #a9dec4;
+  --color-success-bg: #263e36;
+  --color-success-border: #76b595;
+  --color-warning: #e1c4ef;
+  --color-warning-bg: #3a3047;
+  --color-warning-border: #b394c8;
+  --color-progress-track: #394a5d;
+  --color-code: #202d3b;
+  --color-code-text: #d6e5f1;
+  --color-backdrop: #09111bd9;
+  --theme-color-scheme: dark;
+}

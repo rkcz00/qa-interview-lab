@@ -13,6 +13,7 @@ import { usePageHeadingFocus } from '../ui/usePageHeadingFocus.ts'
 import { Button } from '../ui/Button.tsx'
 import { Notice } from '../ui/Notice.tsx'
 import { LoadingState } from '../ui/LoadingState.tsx'
+import { ThemeSelector } from '../ui/ThemeSelector.tsx'
 
 interface Props {
   route: AuthRoute
@@ -145,7 +146,9 @@ export default function AuthApplication({ route, navigate, registeredEmail, onRe
       </section>
   if (route === '/session') return <AppShell navigate={navigate} canLogout={state.kind === 'authenticated'}>{card}</AppShell>
   return <div className="auth-page">
-    <header className="auth-brand"><span className="app-brand"><span className="brand-mark" aria-hidden="true">QA</span>{ru.brand}</span></header>
+    <header className="auth-brand"><span className="app-brand"><span className="brand-mark" aria-hidden="true">QA</span>{ru.brand}</span>
+      <ThemeSelector id="auth-theme" className="auth-theme-selector" />
+    </header>
     <main className="auth-shell">
       <section className="auth-introduction" aria-label="О приложении">
         <p className="eyebrow">Подготовка к собеседованию</p>

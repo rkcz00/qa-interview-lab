@@ -1,5 +1,9 @@
 # PRD — QA Interview Lab
 
+### FR-18 — Темы оформления QIL-050
+
+На утверждённой композиции Editorial Study Room доступны «Нейтральная» (прежняя Soft Neutral), «Светлая» и «Тёмная». Подписанный выбор находится в шапке AppShell, на mobile — в раскрытом меню; login/register имеют такой же control. Default neutral, немедленное применение, сохранение только ID в браузере после reload; недоступный storage даёт neutral и не блокирует приложение. Оформление независимо от RU/EN и аккаунта, не меняет доступ/ответы/проценты. Все экраны и состояния используют общие tokens, читаемую типографику, keyboard focus, reduced motion и desktop/mobile без overflow. [Точный UI-контракт](APPEARANCE_THEMES.md).
+
 Статус: требования MVP с уточнениями ручной приёмки QIL-027 от 18 ноября 2026 года и согласованным инкрементом Practice. Backend принят в QIL-029; UI реализован в QIL-030, полная локальная приёмка подтверждена ручным прогоном. [Backend](PRACTICE_BACKEND.md), [UI и runner](PRACTICE_UI.md). Существующие API и серверное хранение истории сохранены.
 
 QIL-033: 23 ноября 2026 года утверждены [правила progress/reset/test flow](PROGRESS_SPEC.md) и [разделов Topic](TOPIC_SECTIONS_SPEC.md). Backend completion/reset реализован в QIL-034, UI — в QIL-035 с [отдельной приёмкой](COMPLETION_UI.md). Answer/Finish и строгий первый submit реализуются в QIL-038; [проверки](ANSWER_FINISH.md). Пользователь уточнил: Finish показывается только после всех подтверждений. Разделы реализуются в QIL-041; отдельная правка /login остаётся NOT_IMPLEMENTED. QIL-036 относится к CI, а не к sections. [Границы backend](COMPLETION_BACKEND.md).

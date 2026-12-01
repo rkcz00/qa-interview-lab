@@ -1,5 +1,7 @@
 # Архитектура QA Interview Lab
 
+QIL-050: [оформление](APPEARANCE_THEMES.md) — чисто frontend preference. ThemeStore, общий ThemeSelector и html data-theme; default neutral восстанавливается перед React mount. localStorage `qil-ui-theme` содержит только neutral/light/dark, не credentials или учебное состояние. При исключении чтения/записи применяется neutral с безопасным пояснением. `tokens.css` сохраняет прежнюю neutral/геометрию, `themes.css` переопределяет цвета/color-scheme. Переключение не перемонтирует route, не отправляет HTTP, не меняет RU/EN, API, БД или бизнес-правила. Новые зависимости не нужны.
+
 Статус: архитектура MVP; пользовательский сценарий уточнён в QIL-027. Контракт Practice согласован в QIL-028, backend принят в QIL-029; UI реализован в QIL-030, полный ручной PostgreSQL/Playwright-прогон — PASS. Существующие API и архитектурные решения сохранены. [Backend](PRACTICE_BACKEND.md), [UI и runner](PRACTICE_UI.md).
 
 QIL-033 фиксирует [архитектуру progress/reset/test flow](PROGRESS_SPEC.md) и [sections](TOPIC_SECTIONS_SPEC.md). Backend completion/reset и UserProgressState реализованы в QIL-034, UI — в QIL-035 с [отдельной приёмкой](COMPLETION_UI.md). QIL-038 добавляет локальные подтверждения и проверку полноты первого submit; [реализация и приёмка](ANSWER_FINISH.md). QIL-041 добавляет единый reader разделов и сохраняет форму legacy Article GET; TFL-06/login остаётся NOT_IMPLEMENTED. QIL-036 относится только к CI. [Границы backend](COMPLETION_BACKEND.md).

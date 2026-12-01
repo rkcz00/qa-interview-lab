@@ -1,5 +1,9 @@
 # Frontend: API-клиент, Auth, Learning, Assessment и Progress UI
 
+## Темы оформления — QIL-050
+
+`ui/theme.ts` хранит только ID neutral/light/dark; `themeRuntime.ts` применяет настройку к html перед React mount, `ThemeSelector` использует подписанный native select. Мобильный select находится внутри раскрываемого меню, login/register имеют свой control в шапке. `tokens.css` сохраняет neutral и геометрию, `themes.css` меняет только цвета/color-scheme. Единственный localStorage key — `qil-ui-theme`; неизвестное значение или ошибка storage дают neutral, без записи credentials, языка или прогресса. Ошибка чтения/записи безопасно объясняется, остальной UI работает. Точный [контракт и QA](../docs/APPEARANCE_THEMES.md).
+
 ## Вопросы для интервьюера — QIL-049
 
 `src/interviewer` получает необязательный список через typed `learning.interviewerQuestions()` и strict decoder. Блок в оглавлении/reader находится после Practice, при пустом списке скрыт, изначально свёрнут native details. Собственный RU/EN по умолчанию RU не меняет материал/тест/Practice; при смене языка материала выбор и раскрытие сохраняются в памяти с привязкой к Topic/owner. Copy вызывается только кнопкой, экспортирует название и нумерованные вопросы обычным текстом. Отказ clipboard показывает read-only текст с выделением для ручного копирования, без execCommand или автоматического повтора. Ответы Learner не вводятся, прогресс и attempts не меняются. Точные схемы, модель, ограничения и [проверки](../docs/INTERVIEWER_QUESTIONS.md).

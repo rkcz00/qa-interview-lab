@@ -13,6 +13,7 @@ import { LoadingState } from './LoadingState.tsx'
 import { OverviewContext } from './OverviewContext.tsx'
 import { TopicSidebar } from './TopicSidebar.tsx'
 import type { Language } from '../api/types.ts'
+import { ThemeSelector } from './ThemeSelector.tsx'
 
 interface Props {
   navigate: Navigate
@@ -59,8 +60,10 @@ export function AppShell({ navigate, canLogout, className = '', topicId, materia
       <aside className={`app-rail ${menuOpen ? 'is-expanded' : ''}`} aria-label="Навигация и темы">
         <header className="app-header">
           <NavigationLink to="/" navigate={navigate} className="app-brand"><span className="brand-mark" aria-hidden="true">QA</span>{ru.brand}</NavigationLink>
-          {canLogout && <Button variant="secondary" className="shell-menu-toggle" aria-expanded={menuOpen} aria-controls="learner-navigation topic-menu"
-            onClick={() => setMenuOpen(!menuOpen)}>Меню</Button>}
+          <Button variant="secondary" className="shell-menu-toggle" aria-expanded={menuOpen}
+            aria-controls={'learner-navigation app-theme-selector' + (canLogout ? ' topic-menu' : '')}
+            onClick={() => setMenuOpen(!menuOpen)}>Меню</Button>
+          <ThemeSelector id="app-theme" className="shell-theme-selector" />
         </header>
         <nav id="learner-navigation" className="app-nav" aria-label="Основная навигация">
           {learnerNavigation(window.location.pathname).map(item =>

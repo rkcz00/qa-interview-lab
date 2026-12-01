@@ -25,6 +25,10 @@
   --color-progress-track: #d8e2e8;
   --color-code: #eaf0f4;
   --color-code-text: #263946;
+  --color-link: #356b78;
+  --color-link-hover: #2d5d69;
+  --color-backdrop: #1a263b80;
+  --theme-color-scheme: light;
   --font-family: 'Segoe UI', Arial, sans-serif;
   --font-heading: Georgia, 'Times New Roman', serif;
   --font-article-family: 'Segoe UI', Arial, sans-serif;

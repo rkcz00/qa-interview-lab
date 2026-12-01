@@ -1,5 +1,9 @@
 # QA-стратегия QA Interview Lab
 
+## Темы оформления — QIL-050
+
+[Контракт и матрица](APPEARANCE_THEMES.md): neutral по умолчанию, три точных ID/названия, header/mobile-menu/Auth, persistence/reload, invalid ID и отказ storage/getItem/setItem с neutral fallback. Unit проверяют единственную сохраняемую строку, контраст 4.5:1/3:1 и неизменную типографику. Реальные Chromium/Firefox/WebKit на 1280×900/390×844 проверяют все route families, длинную статью, независимые RU/EN, selected/confirmed answers, focus после Answer, keyboard select, busy submit, поля/статусы, устные вопросы, Progress/reset dialog и отсутствие overflow. Переключение не создаёт POST и не меняет серверный progress. Faults ограничены browser storage/clipboard boundary или удержанием реального запроса; успешные API не подменяются. Снимки синтетического контента только локальные, без паролей/сессий; CI artifacts не расширяются.
+
 ## Вопросы для интервьюера — QIL-049
 
 [Контракт и матрица](INTERVIEWER_QUESTIONS.md): optional 0/1/несколько, RU/EN, порядок position/id и точные публичные поля; session/404/400/405 без Read gate и записей progress/attempt. PostgreSQL/реальные Admin HTTPX проверяют полную Published-пару, атомарный inline, revision+1, rollback, concurrent first-write/409, constraints и additive migration с сохранностью старых snapshots/дат. Allowlist Content Admin ровно 15 контентных моделей, без learner data. Frontend unit проверяют strict decoder, независимый канал, exact plain-text copy, single-flight и безопасный clipboard denial. Playwright проверяет native disclosure/Enter/Space, язык/focus, copy/fallback, ошибки/сессию/unpublish и desktop/mobile во всех трёх движках. HTTP критического пути не подменяется; только clipboard boundary изолирован, чтобы не менять буфер пользователя. Демо JSON/loader остаются неизменными. Общие safe JUnit/summary и правила cleanup сохраняются.
