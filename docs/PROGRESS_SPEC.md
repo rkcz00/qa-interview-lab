@@ -6,6 +6,8 @@ QIL-042, 27 ноября 2026: утверждён отдельный reader и s
 
 Источники: [PRD](PRD.md), [архитектура](ARCHITECTURE.md), [QA-стратегия](QA_STRATEGY.md), [backlog](BACKLOG.md), [Practice](PRACTICE_SPEC.md), [разделы Topic](TOPIC_SECTIONS_SPEC.md).
 
+QIL-054: для согласованной dev-БД допускается отдельный явный [переход без backfill](SECTION_PROGRESS_TRANSITION.md). Пять legacy-отметок трёх тем сохраняются исторически; без доказанного provenance SectionProgress остаётся пустым. Это не меняет формулы: до настоящего section Read вклад статьи равен 0, mastery=false, новые Test/Practice start закрыты; сохранённые activity-результаты продолжают учитываться. Обычная миграция по-прежнему требует provenance.
+
 ## 1. Термины и статусы
 
 В Topic один тест: весь упорядоченный набор Question. Question — вопрос, Choice — вариант; PracticeTask — отдельная activity, не часть Assessment Attempt. Несколько тестов/практик и тест на каждый раздел не добавляются.

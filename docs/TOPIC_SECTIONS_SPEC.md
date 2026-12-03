@@ -170,6 +170,8 @@ Additive/data migration assessments.0005_topic_section_progress добавляе
 
 QIL-043 проверяет миграцию только на временных PostgreSQL. Dev-БД не мигрируется автоматически: read-only preflight `check_section_provenance`, проверенный оператором экспорт перехода и его SHA256 описаны в [инструкции](SECTION_PROGRESS_BACKEND.md#происхождение-старого-read). Checksum фиксирует входной файл, но не заменяет доказательство происхождения; неподтверждённое сопоставление блокирует перенос. Learning 0003 не изменена.
 
+QIL-054 добавляет согласованный альтернативный операторский [переход preserve legacy without backfill](SECTION_PROGRESS_TRANSITION.md): при отсутствии исторического provenance пять старых отметок трёх тем сохраняются без переноса; разделы читаются заново. Нужны привязанный к исходной БД/fingerprint файл решения, явный флаг, проверенная копия и отсутствие других подключений. Это не origin-manifest, не автоматический fallback и не изменение обычного guard. Attempts/snapshots/generation и legacy-даты сохраняются; текущие Read/mastery используют только TopicSectionProgress.
+
 ## 6. Приёмка и зависимости
 
 Матрица SRP-01–SRP-12 в [QA-стратегии](QA_STRATEGY.md#416-section-level-reading-progress--qil-042) — проверки backend QIL-043 и UI QIL-044; сквозная приёмка QIL-045 остаётся отдельной задачей. Старые SEC-05–SEC-07 описывают историческую QIL-041; они не разрешают topic-level обход после перехода.

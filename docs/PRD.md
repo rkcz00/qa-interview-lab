@@ -1,5 +1,7 @@
 # PRD — QA Interview Lab
 
+QIL-054: отдельно утверждён [локальный переход без переноса недоказанного Read](SECTION_PROGRESS_TRANSITION.md). Пять legacy TopicProgress трёх тем и их даты остаются историей; TopicSectionProgress начинается пустым. Аккаунты, контент, Attempt/PracticeSubmission/snapshots/generation сохраняются. Новое чтение, article contribution и mastery требуют реальных section marks; прежние activity-результаты не удаляются. Обычный guard с provenance не ослабляется, автоматического перехода нет.
+
 ### FR-18 — Темы оформления QIL-050
 
 На утверждённой композиции Editorial Study Room доступны «Нейтральная» (прежняя Soft Neutral), «Светлая» и «Тёмная». Подписанный выбор находится в шапке AppShell, на mobile — в раскрытом меню; login/register имеют такой же control. Default neutral, немедленное применение, сохранение только ID в браузере после reload; недоступный storage даёт neutral и не блокирует приложение. Оформление независимо от RU/EN и аккаунта, не меняет доступ/ответы/проценты. Все экраны и состояния используют общие tokens, читаемую типографику, keyboard focus, reduced motion и desktop/mobile без overflow. [Точный UI-контракт](APPEARANCE_THEMES.md).

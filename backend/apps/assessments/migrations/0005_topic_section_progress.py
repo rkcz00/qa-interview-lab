@@ -3,7 +3,7 @@ import django.utils.timezone
 from django.conf import settings
 from django.db import migrations, models
 
-from apps.assessments.section_provenance_v1 import backfill_section_progress
+from apps.assessments.section_transition_v1 import backfill_or_preserve
 
 
 class Migration(migrations.Migration):
@@ -26,5 +26,5 @@ class Migration(migrations.Migration):
             ],
             options={"constraints": [models.UniqueConstraint(fields=("user", "section"), name="section_progress_owner_unique")]},
         ),
-        migrations.RunPython(backfill_section_progress, migrations.RunPython.noop),
+        migrations.RunPython(backfill_or_preserve, migrations.RunPython.noop),
     ]
