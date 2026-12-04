@@ -386,6 +386,14 @@ DAG QIL-042: 041/034 →042; 042/041/034/029 →043; 043/035/041 →044; 043/044
 - Локально 1 декабря 2026 года: 426 unit, type-check/build и по 35 E2E во всех трёх движках — PASS без ошибок/пропусков. 69 исходных neutral tokens сохранены. Проверка сетевого отказа дополнительно закрыла ThemeSelector в ProtectedGate; auth gate не менялся. Скриншоты всех route families подготовлены на 1280×900/390×844; raw private reports не публикуются.
 - Зависимости: утверждённые QIL-046/047/048, текущие AppShell/reader/Answer/Practice/Progress/QIL-049. Следующий шаг — ручная оценка трёх палитр; новые функции не запускаются автоматически.
 
+### QIL-052 — Явный импорт утверждённых вопросов для интервьюера
+
+- Статус: локальный PASS; [явный dev-импорт](INTERVIEWER_IMPORT.md) завершён, ожидает независимого ревью перед отдельным решением о commit. CLI читает только утверждённый DEMO_INTERVIEWER_QUESTIONS.json, `--source` запрещён, test fixture QIL-049 источником не является.
+- Объём: только добавление полного набора в единственную существующую Published-тему; строгие RU/EN/позиции/идентичность, Topic-lock/edit_topics/revision, атомарность, точный no-op, отказ на частичный/отличающийся набор. Нет нового API, автоматического seed, изменений статьи/Assessment/Practice или learner data.
+- Приёмка: отдельная PostgreSQL, первый импорт/повтор/conflict/rollback/concurrency/CLI и pending-migration guard; реальные HTTPX RU/EN/common IDs/public fields/неизменный progress, релевантная регрессия и cleanup.
+- Dev: первоначальный provenance preflight был BLOCKED. Согласованный QIL-054 отдельно применил `preserve_legacy_without_backfill`: пять старых отметок остались историей, секционные отметки не выдумывались; это не доказательство provenance и не обход обычного guard. После QIL-054 `assessments.0005`/`learning.0004` применены и `migrate --check` PASS. Новая копия текущей dev-БД проверена восстановлением; явный CLI создал 8 вопросов/16 переводов у одной Published-темы, revision 3→4. Повтор — полный no-op; статья, Assessment, Practice, пользовательские данные и миграции сохранены.
+- Проверки 4 декабря: после исправления CLI для неопределённого исхода COMMIT — 69 адресных backend/HTTPX тестов PASS на временной PostgreSQL; принятая запись с потерей подтверждения и отказ до фиксации дают один безопасный код без ложного обещания отката. Реальный learner HTTPX/TCP на изолированной копии импортированной dev-БД подтвердил RU/EN, порядок, общие ID, только публичные поля и неизменный progress. Копии БД проверки удалены. Прежние 620 backend + 46 subtests, 426 frontend unit/type-check/build и Interviewer E2E по 16 Chromium/Firefox/WebKit относятся к 2 декабря и не выдаются за новый прогон. CI для незакоммиченного QIL-052 NOT_RUN; commit/push требуют отдельного разрешения.
+
 ### PMLT — Список задач Practice: отдельный будущий backend milestone
 
 - Статус: NOT_STARTED, номер QIL и реализация не назначены. Не запускается в QIL-048.
