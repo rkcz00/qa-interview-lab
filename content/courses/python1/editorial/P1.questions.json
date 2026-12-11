@@ -1,0 +1,757 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P1",
+  "questions": [
+    {
+      "id": "P1-Q01",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "4.1"
+      ],
+      "stem": {
+        "ru": "Проверка принимает код, если 200 <= status < 300. Какая пара целиком состоит из допустимых граничных значений?",
+        "en": "A check accepts a status when 200 <= status < 300. Which pair consists entirely of accepted boundary values?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "199 и 200",
+          "en": "199 and 200"
+        },
+        {
+          "id": "B",
+          "ru": "200 и 299",
+          "en": "200 and 299"
+        },
+        {
+          "id": "C",
+          "ru": "299 и 300",
+          "en": "299 and 300"
+        },
+        {
+          "id": "D",
+          "ru": "199 и 300",
+          "en": "199 and 300"
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: 200 включён, 299 — последнее целое перед исключённым 300. A содержит недопустимое 199, C — недопустимое 300, D — оба значения за границами.",
+        "en": "B: 200 is inclusive and 299 is the last integer before exclusive 300. A includes rejected 199, C includes rejected 300, and D includes both out-of-range values."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-comparisons"
+        ],
+        "en": [
+          "P1.md#en-comparisons"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q02",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "4.2"
+      ],
+      "stem": {
+        "ru": "Какие строки таблицы истинности записаны верно? Выберите все подходящие варианты.",
+        "en": "Which truth-table statements are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "True and False даёт False.",
+          "en": "True and False gives False."
+        },
+        {
+          "id": "B",
+          "ru": "False or True даёт True.",
+          "en": "False or True gives True."
+        },
+        {
+          "id": "C",
+          "ru": "not True даёт False.",
+          "en": "not True gives False."
+        },
+        {
+          "id": "D",
+          "ru": "True or False даёт False.",
+          "en": "True or False gives False."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A: and требует обе истинные части. B: для or достаточно одной истинной. C: not меняет истинность. D неверен: True or False даёт True, поскольку одна часть истинна.",
+        "en": "A: and requires both sides to be true. B: one true side suffices for or. C: not negates truth. D is wrong because True or False gives True when one side is true."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-logic"
+        ],
+        "en": [
+          "P1.md#en-logic"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q03",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "4.2"
+      ],
+      "stem": {
+        "ru": "Допустимая длина строго больше 3 и меньше 20. Почему length > 3 or length < 20 ошибочно принимает length = 30?",
+        "en": "A permitted length is strictly greater than 3 and less than 20. Why does length > 3 or length < 20 incorrectly accept length = 30?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "or автоматически меняет 30 на 20.",
+          "en": "or automatically changes 30 to 20."
+        },
+        {
+          "id": "B",
+          "ru": "Обе границы истинны для 30.",
+          "en": "Both bounds are true for 30."
+        },
+        {
+          "id": "C",
+          "ru": "Достаточно истинной нижней границы; для совместного выполнения границ нужен and.",
+          "en": "The true lower-bound check suffices; both bounds must be combined with and."
+        },
+        {
+          "id": "D",
+          "ru": "Сравнение с верхней границей вызывает исключение.",
+          "en": "Comparing with the upper bound raises an exception."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C: 30 > 3 истинно, чего хватает or; 30 < 20 ложно и было бы причиной отказа при and. A неверен: значения не меняются. B неверен из-за верхней границы. D неверен: сравнение целых допустимо.",
+        "en": "C: 30 > 3 is true, which suffices for or; 30 < 20 is false and would reject the value with and. A is wrong because no value changes. B is wrong because the upper bound fails. D is wrong because integer comparison is valid."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-logic"
+        ],
+        "en": [
+          "P1.md#en-logic"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q04",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "4.1",
+        "4.2"
+      ],
+      "stem": {
+        "ru": "При first = 201, second = 404, third = 201 что означает истинный результат first != second != third?",
+        "en": "With first = 201, second = 404, third = 201, what does a true result from first != second != third mean?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Все три значения обязательно различны.",
+          "en": "All three values must be distinct."
+        },
+        {
+          "id": "B",
+          "ru": "Различны соседние пары; равенство first и third этой цепочкой не проверено.",
+          "en": "Adjacent pairs differ; this chain does not check equality between first and third."
+        },
+        {
+          "id": "C",
+          "ru": "Сравниваются только first и third.",
+          "en": "Only first and third are compared."
+        },
+        {
+          "id": "D",
+          "ru": "Python изменяет third, чтобы значения различались.",
+          "en": "Python changes third to make the values distinct."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: цепочка проверяет first != second и second != third, обе части истинны. A требует ещё first != third, здесь ложного. C пропускает реальные соседние сравнения. D неверен: сравнения не присваивают значения.",
+        "en": "B: the chain checks first != second and second != third, both true. A additionally requires first != third, which is false here. C ignores the actual adjacent comparisons. D is wrong because comparisons do not assign values."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-comparisons",
+          "P1.md#ru-logic"
+        ],
+        "en": [
+          "P1.md#en-comparisons",
+          "P1.md#en-logic"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q05",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "4.3"
+      ],
+      "stem": {
+        "ru": "Во вложенном примере статьи внешний if проверяет authenticated, внутренний — can_edit. Что произойдёт при authenticated = False и can_edit = True?",
+        "en": "In the article's nested example, the outer if checks authenticated and the inner if checks can_edit. What happens when authenticated = False and can_edit = True?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Печатается sign in; внутреннее условие не проверяется.",
+          "en": "It prints sign in; the inner condition is not tested."
+        },
+        {
+          "id": "B",
+          "ru": "Печатается edit allowed, потому что can_edit истинно.",
+          "en": "It prints edit allowed because can_edit is true."
+        },
+        {
+          "id": "C",
+          "ru": "Печатаются sign in и edit allowed.",
+          "en": "It prints both sign in and edit allowed."
+        },
+        {
+          "id": "D",
+          "ru": "Печатается read only.",
+          "en": "It prints read only."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "rationale": {
+        "ru": "A: ложное внешнее условие ведёт во внешний else. B и C ошибочно выполняют внутреннюю ветку без прохождения внешней. D требует истинного authenticated и ложного can_edit.",
+        "en": "A: the false outer condition selects the outer else. B and C incorrectly execute an inner branch without passing the outer check. D requires true authenticated and false can_edit."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-branching"
+        ],
+        "en": [
+          "P1.md#en-branching"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q06",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "4.1",
+        "4.3"
+      ],
+      "stem": {
+        "ru": "Какие замечания о выборе веток корректны? Выберите все подходящие варианты.",
+        "en": "Which observations about branch selection are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Каскад выбирает первую ветку с истинным условием.",
+          "en": "A chain selects the first branch with a true condition."
+        },
+        {
+          "id": "B",
+          "ru": "Несколько отдельных if всегда взаимоисключающие.",
+          "en": "Separate if statements are always mutually exclusive."
+        },
+        {
+          "id": "C",
+          "ru": "else необязателен: без него при отсутствии подходящей ветки блоки каскада пропускаются.",
+          "en": "else is optional: without it, no chain block runs when none of the conditions match."
+        },
+        {
+          "id": "D",
+          "ru": "После выбранной ветки все остальные elif всё равно вычисляются.",
+          "en": "After selecting a branch, all remaining elif conditions are still evaluated."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A описывает последовательный выбор, C — каскад без else. B неверен: независимые if могут сработать вместе. D неверен: оставшаяся часть каскада после выбранной ветки пропускается.",
+        "en": "A describes sequential selection and C a chain without else. B is wrong because independent if statements can both run. D is wrong because the remainder of the chain is skipped after selection."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-condition",
+          "P1.md#ru-branching"
+        ],
+        "en": [
+          "P1.md#en-condition",
+          "P1.md#en-branching"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q07",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "6.1"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о числовой записи и типах верны? Выберите все подходящие варианты.",
+        "en": "Which statements about numeric notation and types are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "1_500 и 1500 задают одно целое значение.",
+          "en": "1_500 and 1500 denote the same integer value."
+        },
+        {
+          "id": "B",
+          "ru": "1.5e3 задаёт int.",
+          "en": "1.5e3 denotes an int."
+        },
+        {
+          "id": "C",
+          "ru": "6 / 3 даёт float 2.0, а 2 + 0.5 — float 2.5.",
+          "en": "6 / 3 gives float 2.0, and 2 + 0.5 gives float 2.5."
+        },
+        {
+          "id": "D",
+          "ru": "Любой int обязательно успешно преобразуется во float без потерь.",
+          "en": "Every int must convert successfully to float without loss."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A: подчёркивания между цифрами служат читаемости. C: обычное деление двух целых и показанная смешанная арифметика дают float. B неверен: экспоненциальная запись задаёт float 1500.0. D неверен: возможны потеря точности и OverflowError для слишком большого целого.",
+        "en": "A: underscores between digits improve readability. C: ordinary division of two integers and the shown mixed arithmetic yield float. B is wrong because exponent notation denotes float 1500.0. D is wrong because precision can be lost and an excessively large integer can raise OverflowError."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-numbers",
+          "P1.md#ru-conversions"
+        ],
+        "en": [
+          "P1.md#en-numbers",
+          "P1.md#en-conversions"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q08",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "6.1",
+        "6.2"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о преобразованиях верны? Выберите все подходящие варианты.",
+        "en": "Which statements about conversions are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "int(\"007\") возвращает 7.",
+          "en": "int(\"007\") returns 7."
+        },
+        {
+          "id": "B",
+          "ru": "int(-2.9) возвращает -2.",
+          "en": "int(-2.9) returns -2."
+        },
+        {
+          "id": "C",
+          "ru": "int(\"2.5\") возвращает 2.",
+          "en": "int(\"2.5\") returns 2."
+        },
+        {
+          "id": "D",
+          "ru": "str(7) восстанавливает строку \"007\".",
+          "en": "str(7) reconstructs the string \"007\"."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "rationale": {
+        "ru": "A: целое значение не сохраняет ведущие нули. B: конечный float усекается к нулю. C неверен: строковая дробь не является целой записью и вызывает ValueError. D неверен: str(7) даёт \"7\", исходная ширина утрачена.",
+        "en": "A: an integer value does not preserve leading zeros. B: a finite float is truncated toward zero. C is wrong because a fractional string is not an integer representation and raises ValueError. D is wrong because str(7) gives \"7\"; the original width is lost."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-conversions",
+          "P1.md#ru-strings"
+        ],
+        "en": [
+          "P1.md#en-conversions",
+          "P1.md#en-strings"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q09",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "6.1",
+        "6.3"
+      ],
+      "stem": {
+        "ru": "Есть 13 проверок, в группе помещается 4. Как получить число необходимых групп с учётом неполной последней группы?",
+        "en": "There are 13 checks and each group holds 4. How do you obtain the number of required groups, including a partial final group?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "13 // 4, результат 3",
+          "en": "13 // 4, result 3"
+        },
+        {
+          "id": "B",
+          "ru": "13 % 4, результат 1",
+          "en": "13 % 4, result 1"
+        },
+        {
+          "id": "C",
+          "ru": "math.ceil(13 / 4), результат 4",
+          "en": "math.ceil(13 / 4), result 4"
+        },
+        {
+          "id": "D",
+          "ru": "int(13 / 4), результат 3",
+          "en": "int(13 / 4), result 3"
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C округляет положительное дробное число групп вверх: три группы вместят только 12 проверок, нужна четвёртая. A и D считают только полные группы. B считает оставшийся элемент, а не количество необходимых групп.",
+        "en": "C rounds the positive fractional group count upward: three groups hold only 12 checks, so a fourth is required. A and D count only complete groups. B counts the remaining item rather than the required groups."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-numbers",
+          "P1.md#ru-math"
+        ],
+        "en": [
+          "P1.md#en-numbers",
+          "P1.md#en-math"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q10",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "6.1"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о min, max и abs верны? Выберите все подходящие варианты.",
+        "en": "Which statements about min, max and abs are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "abs(actual - expected) позволяет проверить размер отклонения в обоих направлениях.",
+          "en": "abs(actual - expected) allows checking deviation size in either direction."
+        },
+        {
+          "id": "B",
+          "ru": "min(120, 142, 158) возвращает позицию 0.",
+          "en": "min(120, 142, 158) returns position 0."
+        },
+        {
+          "id": "C",
+          "ru": "max(120, 142, 158) возвращает значение 158.",
+          "en": "max(120, 142, 158) returns value 158."
+        },
+        {
+          "id": "D",
+          "ru": "min(actual, limit) само по себе сообщает, нарушен ли лимит.",
+          "en": "min(actual, limit) by itself reports whether the limit is violated."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A: модуль убирает знак разности. C: max выбирает наибольшее значение. B неверен: min возвращает 120, не индекс. D неверен: выбирается меньшее значение; сведения о нарушении так не возвращаются.",
+        "en": "A: absolute value removes the difference's sign. C: max selects the largest value. B is wrong because min returns 120 rather than an index. D is wrong because the smaller value is selected; no violation indicator is returned."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-numeric-checks"
+        ],
+        "en": [
+          "P1.md#en-numeric-checks"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q11",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "4.2",
+        "6.2"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о пустом и односимвольном поле верны? Выберите все подходящие варианты.",
+        "en": "Which statements about empty and single-character fields are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Пустая строка имеет длину 0 и ложна.",
+          "en": "An empty string has length 0 and is false."
+        },
+        {
+          "id": "B",
+          "ru": "Строка из одного пробела ложна.",
+          "en": "A one-space string is false."
+        },
+        {
+          "id": "C",
+          "ru": "len(\"OK\") == 1 истинно.",
+          "en": "len(\"OK\") == 1 is true."
+        },
+        {
+          "id": "D",
+          "ru": "Сам тип str не гарантирует, что поле содержит ровно один символ.",
+          "en": "The str type itself does not guarantee that a field contains exactly one character."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A — правило длины и истинности пустой строки. D: str допускает разную длину, отдельного типа одного символа нет. B неверен: пробел образует непустую истинную строку. C неверен: длина \"OK\" равна 2.",
+        "en": "A states the length and truth of an empty string. D: str allows different lengths and has no separate single-character type. B is wrong because a space makes a nonempty true string. C is wrong because \"OK\" has length 2."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-strings",
+          "P1.md#ru-logic"
+        ],
+        "en": [
+          "P1.md#en-strings",
+          "P1.md#en-logic"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q12",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "6.2"
+      ],
+      "stem": {
+        "ru": "Идентификатор должен буквально сохранять \"007\". Как проверить ведущие нули?",
+        "en": "An identifier must preserve the literal \"007\". How should leading zeros be checked?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Сравнить полученную строку с \"007\" без преобразования в int.",
+          "en": "Compare the received string with \"007\" without converting to int."
+        },
+        {
+          "id": "B",
+          "ru": "Преобразовать обе стороны в int и сравнить только числа.",
+          "en": "Convert both sides to int and compare only numbers."
+        },
+        {
+          "id": "C",
+          "ru": "Проверить только bool полученной строки.",
+          "en": "Check only bool of the received string."
+        },
+        {
+          "id": "D",
+          "ru": "Проверить только наличие подстроки \"7\".",
+          "en": "Check only for the substring \"7\"."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "rationale": {
+        "ru": "A проверяет точный текст. B считает \"007\" и \"7\" одним числом. C принимает любую непустую строку. D принимает обе записи и множество других, поэтому формат не проверяется.",
+        "en": "A checks exact text. B treats \"007\" and \"7\" as one number. C accepts any nonempty string. D accepts both representations and many others, so it does not check format."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-strings",
+          "P1.md#ru-conversions"
+        ],
+        "en": [
+          "P1.md#en-strings",
+          "P1.md#en-conversions"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q13",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "6.2"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о строковых операциях верны? Выберите все подходящие варианты.",
+        "en": "Which statements about string operations are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "\"Error\" in \"field error\" даёт False.",
+          "en": "\"Error\" in \"field error\" gives False."
+        },
+        {
+          "id": "B",
+          "ru": "\"fr\" in \"field error\" даёт True, поскольку обе буквы есть в сообщении.",
+          "en": "\"fr\" in \"field error\" gives True because both letters occur in the message."
+        },
+        {
+          "id": "C",
+          "ru": "(\"QA\" + \"-\") * 2 даёт \"QA-QA-\".",
+          "en": "(\"QA\" + \"-\") * 2 gives \"QA-QA-\"."
+        },
+        {
+          "id": "D",
+          "ru": "\"x\" * 0 даёт \"x\".",
+          "en": "\"x\" * 0 gives \"x\"."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A: in учитывает регистр. C: скобки соединяют QA и дефис до повторения. B неверен: требуется непрерывная подстрока, а f и r не соседние. D неверен: нулевое повторение даёт пустую строку.",
+        "en": "A: in is case-sensitive. C: parentheses combine QA and the hyphen before repetition. B is wrong because a contiguous substring is required and f and r are not adjacent. D is wrong because zero repetitions produce an empty string."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-strings"
+        ],
+        "en": [
+          "P1.md#en-strings"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q14",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "6.3"
+      ],
+      "stem": {
+        "ru": "Какие утверждения об импорте и функциях math верны? Выберите все подходящие варианты.",
+        "en": "Which statements about imports and math functions are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "После from math import sqrt доступен вызов sqrt(49), дающий 7.0.",
+          "en": "After from math import sqrt, sqrt(49) is available and gives 7.0."
+        },
+        {
+          "id": "B",
+          "ru": "math.factorial принимает 4.0 как неотрицательное целое значение.",
+          "en": "math.factorial accepts 4.0 as a nonnegative integral value."
+        },
+        {
+          "id": "C",
+          "ru": "math.cos принимает угол в градусах.",
+          "en": "math.cos takes an angle in degrees."
+        },
+        {
+          "id": "D",
+          "ru": "math.pow преобразует аргументы во float; для точной целой степени можно использовать **.",
+          "en": "math.pow converts arguments to float; ** can be used for an exact integer power."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A: точечный импорт вводит имя sqrt. D различает math.pow и целую арифметику **. B неверен: factorial требует целый аргумент и не принимает float 4.0. C неверен: тригонометрические функции принимают радианы.",
+        "en": "A: a specific import introduces the name sqrt. D distinguishes math.pow from integer arithmetic with **. B is wrong because factorial requires an integer argument and rejects float 4.0. C is wrong because trigonometric functions take radians."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-math",
+          "P1.md#ru-math-reference"
+        ],
+        "en": [
+          "P1.md#en-math",
+          "P1.md#en-math-reference"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q15",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "6.1",
+        "6.3"
+      ],
+      "stem": {
+        "ru": "Какое правило проверки дробных измерений обосновано статьёй?",
+        "en": "Which rule for checking fractional measurements is supported by the article?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Успешный float гарантирует конечность результата.",
+          "en": "Successful float conversion guarantees a finite result."
+        },
+        {
+          "id": "B",
+          "ru": "Точное == всегда соответствует требованию к дробному измерению.",
+          "en": "Exact == always matches a fractional measurement requirement."
+        },
+        {
+          "id": "C",
+          "ru": "Допуск нужно увеличивать, пока проверка не пройдёт.",
+          "en": "Tolerance should be increased until the check passes."
+        },
+        {
+          "id": "D",
+          "ru": "Допуск берут из требования; округление для отображения само по себе не задаёт правило сравнения.",
+          "en": "Tolerance comes from the requirement; display rounding does not itself define a comparison rule."
+        }
+      ],
+      "correct_option_ids": [
+        "D"
+      ],
+      "rationale": {
+        "ru": "D связывает сравнение с требованием. A неверен: строки inf и nan преобразуются, но результаты неконечны. B неверен: двоичное приближение может требовать допуска. C подгоняет проверку под наблюдаемый результат.",
+        "en": "D ties the comparison to its requirement. A is wrong because inf and nan strings convert but produce nonfinite results. B is wrong because binary approximation can require a tolerance. C fits the check to an observed result."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-float"
+        ],
+        "en": [
+          "P1.md#en-float"
+        ]
+      }
+    }
+  ]
+}

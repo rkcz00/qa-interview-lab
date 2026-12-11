@@ -49,7 +49,9 @@ class Command(BaseCommand):
                         executor.loader.check_consistent_history(connection)
                         executor.migrate([TARGET])
                     # Both migrations and post_migrate metadata share this savepoint.
-                    call_command("migrate", database=options["database"], interactive=False, verbosity=0)
+                    # This historical transition validates exactly 0005 + learning.0004.
+                    # Later additive course migrations require a separate ordinary migrate.
+                    call_command("migrate", "learning", "0004_interviewer_questions", database=options["database"], interactive=False, verbosity=0)
                     assert_preserved(connection, before)
                     require_quiet(connection)
                 commit_attempted = True

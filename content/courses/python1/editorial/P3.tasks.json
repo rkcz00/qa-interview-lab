@@ -1,0 +1,209 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P3",
+  "python_version": "3.14",
+  "tasks": [
+    {
+      "id": "P3-T01",
+      "coverage_ids": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5",
+        "9.6"
+      ],
+      "prompt": {
+        "ru": "Что напечатает код? Сохраните точное число пробелов внутри квадратных скобок.",
+        "en": "What does the code print? Preserve the exact number of spaces inside square brackets."
+      },
+      "code": "raw = \"  ERROR:503  \"\nclean = raw.strip().lower()\nprint(raw == clean)\nprint(clean[:5], clean[-3:], clean[0], clean[-1])\nprint(clean.find(\"error\"), clean.find(\"missing\"))\nprint(clean[-3:].isdigit(), clean[:5].islower())\nprint(clean.replace(\"error\", \"status\", 1))\nprint(f\"[{clean[:5]:>7}]\")\n",
+      "expected_stdout": "False\nerror 503 e 3\n0 -1\nTrue True\nstatus:503\n[  error]\n",
+      "expected_answer": "False\nerror 503 e 3\n0 -1\nTrue True\nstatus:503\n[  error]",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "raw сохраняется и отличается от очищенного текста. Срезы дают error и 503, одиночные индексы — e и 3. Поиск возвращает 0 для начала и -1 для отсутствия. В 503 только цифры, а в error все буквы строчные, поэтому обе проверки дают True. replace создаёт status:503. Поле ширины 7 перед пятибуквенным error добавляет два пробела.",
+        "en": "raw is unchanged and differs from the cleaned text. Slices produce error and 503; single indices produce e and 3. Search returns 0 for the beginning and -1 for absence. 503 contains only digits and all letters in error are lowercase, so both checks return True. replace produces status:503. A width-seven field adds two spaces before the five-letter error."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-index",
+          "P3.md#ru-slices",
+          "P3.md#ru-string-transform",
+          "P3.md#ru-string-search",
+          "P3.md#ru-string-checks",
+          "P3.md#ru-formatting"
+        ],
+        "en": [
+          "P3.md#en-index",
+          "P3.md#en-slices",
+          "P3.md#en-string-transform",
+          "P3.md#en-string-search",
+          "P3.md#en-string-checks",
+          "P3.md#en-formatting"
+        ]
+      }
+    },
+    {
+      "id": "P3-T02",
+      "coverage_ids": [
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4",
+        "11.6",
+        "13.2",
+        "13.4"
+      ],
+      "prompt": {
+        "ru": "Что напечатает код после вызова remove_one и работы с копией списка? Проследите, какие имена обозначают один объект.",
+        "en": "What does the code print after calling remove_one and working with a list copy? Track which names refer to the same object."
+      },
+      "code": "def remove_one(values):\n    values.remove(404)\n    values = [999]\n    return values\n\ncodes = [200, 404, 404]\nalias = codes\nsnapshot = codes.copy()\nlocal = remove_one(alias)\nresult = snapshot.append(500)\nlast = codes.pop()\nprint(codes, snapshot, last)\nprint(result)\nprint(alias, local)\ncodes.extend([201, 204])\nprint(*codes, sep=\"|\")\n",
+      "expected_stdout": "[200] [200, 404, 404, 500] 404\nNone\n[200] [999]\n200|201|204\n",
+      "expected_answer": "[200] [200, 404, 404, 500] 404\nNone\n[200] [999]\n200|201|204",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Параметр values сначала обозначает тот же список, что alias и codes: remove удаляет первый 404 из общего списка. Затем values связывается с новым [999], который возвращается в local; привязки alias и codes сохраняются. Независимый snapshot содержит оба 404 и получает 500; append возвращает None. pop возвращает последний оставшийся 404, оставляя [200]. alias видит [200], local — [999]. extend добавляет два числа, а print с распаковкой выводит их через |.",
+        "en": "Parameter values initially refers to the same list as alias and codes: remove deletes the first 404 from that shared list. Then values is rebound to a new [999], returned into local; alias and codes keep their bindings. Independent snapshot retains both 404 values and receives 500; append returns None. pop returns the remaining final 404, leaving [200]. alias sees [200], while local sees [999]. extend adds two numbers and unpacking into print displays them separated by |."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-lists",
+          "P3.md#ru-list-copy",
+          "P3.md#ru-list-methods",
+          "P3.md#ru-function-arguments",
+          "P3.md#ru-return",
+          "P3.md#ru-split-join"
+        ],
+        "en": [
+          "P3.md#en-lists",
+          "P3.md#en-list-copy",
+          "P3.md#en-list-methods",
+          "P3.md#en-function-arguments",
+          "P3.md#en-return",
+          "P3.md#en-split-join"
+        ]
+      }
+    },
+    {
+      "id": "P3-T03",
+      "coverage_ids": [
+        "11.5",
+        "11.7",
+        "11.8",
+        "13.2",
+        "13.4"
+      ],
+      "prompt": {
+        "ru": "Определите вывод разбора и сортировки кодов. В этой задаче пустые поля явно разрешено игнорировать.",
+        "en": "Determine the output of parsing and sorting statuses. This task explicitly permits ignoring empty fields."
+      },
+      "code": "def parse_codes(raw):\n    tokens = raw.split(\",\")\n    values = [int(token) for token in tokens if token.strip()]\n    return sorted(values)\n\ndef report_codes(codes):\n    return \"|\".join([str(code) for code in codes])\n\nraw = \"503, 200,,201,404\"\ncodes = parse_codes(raw)\naccepted = [code for code in codes if 200 <= code < 300]\nprint(codes)\nprint(report_codes(accepted))\nprint(raw)\n",
+      "expected_stdout": "[200, 201, 404, 503]\n200|201\n503, 200,,201,404\n",
+      "expected_answer": "[200, 201, 404, 503]\n200|201\n503, 200,,201,404",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Пустое поле отбрасывается до int, остальные превращаются в числа и сортируются по числовому значению. Фильтр оставляет 200 и 201. report_codes получает этот список, str создаёт строки для join, а return передаёт соединённую строку в print. Исходный raw сохраняет пробел после первой запятой и двойную запятую.",
+        "en": "The empty field is removed before int; the others become numbers and are sorted numerically. The filter keeps 200 and 201. report_codes receives this list, str creates strings for join, and return supplies the joined string to print. Original raw retains the space after the first comma and the double comma."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-split-join",
+          "P3.md#ru-comprehensions",
+          "P3.md#ru-sorting",
+          "P3.md#ru-functions",
+          "P3.md#ru-return",
+          "P3.md#ru-function-composition"
+        ],
+        "en": [
+          "P3.md#en-split-join",
+          "P3.md#en-comprehensions",
+          "P3.md#en-sorting",
+          "P3.md#en-functions",
+          "P3.md#en-return",
+          "P3.md#en-function-composition"
+        ]
+      }
+    },
+    {
+      "id": "P3-T04",
+      "coverage_ids": [
+        "13.1",
+        "13.2",
+        "13.3",
+        "13.4"
+      ],
+      "prompt": {
+        "ru": "Что напечатает код с локальными именами, global и путём без явного return?",
+        "en": "What does the code using local names, global and a path without explicit return print?"
+      },
+      "code": "limit = 2\n\ndef report(value):\n    limit = value\n    if limit > 2:\n        return \"high\"\n\ndef bump():\n    global limit\n    limit += 1\n    return limit\n\nprint(report(2))\nprint(limit)\nprint(bump())\nprint(report(limit))\nprint(limit)\n",
+      "expected_stdout": "None\n2\n3\nhigh\n3\n",
+      "expected_answer": "None\n2\n3\nhigh\n3",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "report(2) создаёт локальное limit и достигает конца без return, давая None; глобальное значение остаётся 2. bump явно увеличивает глобальное limit до 3 и возвращает 3. report(3) возвращает high, не меняя глобальную тройку.",
+        "en": "report(2) creates a local limit and reaches the end without return, yielding None; the global remains 2. bump explicitly increments the global limit to 3 and returns 3. report(3) returns high without changing the global three."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-functions",
+          "P3.md#ru-scope",
+          "P3.md#ru-return"
+        ],
+        "en": [
+          "P3.md#en-functions",
+          "P3.md#en-scope",
+          "P3.md#en-return"
+        ]
+      }
+    },
+    {
+      "id": "P3-T05",
+      "coverage_ids": [
+        "9.6",
+        "9.7",
+        "9.8",
+        "11.5",
+        "11.7",
+        "11.8",
+        "13.2",
+        "13.4",
+        "13.6"
+      ],
+      "prompt": {
+        "ru": "Определите вывод нормализации, сортировки и функции с двумя результатами. Сравнение нормализованных сообщений здесь явно разрешено; запись \\u0301 задаёт комбинируемое ударение.",
+        "en": "Determine the output of normalization, sorting and a function with two results. Comparing normalized messages is explicitly permitted here; \\u0301 denotes a combining acute accent."
+      },
+      "code": "import unicodedata\n\ndef summarize(values):\n    return len(values), \"|\".join(values)\n\nmessages = [\"OK\", \"É\", \"e\\u0301\"]\nnormalized = [unicodedata.normalize(\"NFC\", message).casefold() for message in messages]\nordered = sorted(normalized, key=len)\ncount, line = summarize(ordered)\nprint(f\"{count:02d}: {line}\")\nprint([len(message) for message in messages])\nprint(messages[1] == messages[2])\nprint(normalized[1] == normalized[2])\n",
+      "expected_stdout": "03: é|é|ok\n[2, 1, 2]\nFalse\nTrue\n",
+      "expected_answer": "03: é|é|ok\n[2, 1, 2]\nFalse\nTrue",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "NFC и casefold дают ['ok', 'é', 'é']; по длине сначала идут две строки длины 1, затем ok длины 2. Функция возвращает кортеж из количества и соединённой строки, который распаковывается. Формат 02d даёт 03. Исходные сообщения не меняются: длины 2, 1, 2; исходные разные записи не равны, нормализованные равны.",
+        "en": "NFC and casefold produce ['ok', 'é', 'é']; length sorting places the two length-one strings before length-two ok. The function returns a tuple containing the count and joined string, which is unpacked. Format 02d gives 03. Original messages are unchanged, with lengths 2, 1, 2; the original representations differ, while the normalized ones are equal."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-formatting",
+          "P3.md#ru-unicode",
+          "P3.md#ru-comparison",
+          "P3.md#ru-split-join",
+          "P3.md#ru-comprehensions",
+          "P3.md#ru-sorting",
+          "P3.md#ru-return"
+        ],
+        "en": [
+          "P3.md#en-formatting",
+          "P3.md#en-unicode",
+          "P3.md#en-comparison",
+          "P3.md#en-split-join",
+          "P3.md#en-comprehensions",
+          "P3.md#en-sorting",
+          "P3.md#en-return"
+        ]
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
-from apps.learning.models import Language, Topic, TopicSection, require_translations
+from apps.learning.models import AssessmentMode, Language, Topic, TopicSection, require_translations
 
 
 class QuestionType(models.TextChoices):
@@ -13,17 +13,26 @@ class QuestionType(models.TextChoices):
 
 class Question(models.Model):
     topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="questions")
+    section = models.ForeignKey(TopicSection, null=True, blank=True, on_delete=models.PROTECT, related_name="questions")
     question_type = models.CharField(max_length=15, choices=QuestionType.choices)
     position = models.PositiveIntegerField()
 
     class Meta:
         ordering = ("position", "id")
         constraints = [
+            models.UniqueConstraint(fields=("section", "position"), condition=models.Q(section__isnull=False), name="assessment_section_question_order"),
             models.CheckConstraint(
                 condition=models.Q(question_type__in=QuestionType.values),
                 name="assessments_question_type_valid",
             ),
         ]
+
+    def clean(self):
+        super().clean()
+        if self.section_id and (self.section.topic_id != self.topic_id or self.topic.assessment_mode != AssessmentMode.SECTIONED):
+            raise ValidationError("Раздел вопроса должен принадлежать этой sectioned-теме.", code="invalid_section")
+        if self.topic_id and self.topic.assessment_mode == AssessmentMode.SECTIONED and not self.section_id:
+            raise ValidationError("Для вопроса новой темы нужен раздел.", code="section_required")
 
     def validate_for_publication(self):
         label = f"Вопрос {self.pk}"
@@ -85,6 +94,7 @@ class AttemptStatus(models.TextChoices):
 class Attempt(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="attempts", editable=False)
     topic = models.ForeignKey(Topic, on_delete=models.PROTECT, related_name="attempts", editable=False)
+    section = models.ForeignKey(TopicSection, null=True, on_delete=models.PROTECT, related_name="attempts", editable=False)
     status = models.CharField(max_length=11, choices=AttemptStatus.choices, default=AttemptStatus.IN_PROGRESS)
     created_at = models.DateTimeField(auto_now_add=True)
     submitted_at = models.DateTimeField(null=True, editable=False)

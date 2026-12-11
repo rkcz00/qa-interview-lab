@@ -1,0 +1,755 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P3",
+  "questions": [
+    {
+      "id": "P3-Q01",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "9.1"
+      ],
+      "stem": {
+        "ru": "Какие утверждения об индексации строк верны? Выберите все подходящие варианты.",
+        "en": "Which statements about string indexing are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Для непустой строки индекс -1 выбирает последний элемент.",
+          "en": "For a nonempty string, index -1 selects the last element."
+        },
+        {
+          "id": "B",
+          "ru": "Индекс len(text) выбирает последний элемент.",
+          "en": "Index len(text) selects the last element."
+        },
+        {
+          "id": "C",
+          "ru": "Обращение к индексу 0 пустой строки вызывает IndexError.",
+          "en": "Accessing index 0 of an empty string raises IndexError."
+        },
+        {
+          "id": "D",
+          "ru": "Присваивание text[0] = \"q\" меняет первый символ непустой строки.",
+          "en": "Assigning text[0] = \"q\" changes the first character of a nonempty string."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A использует отсчёт с конца. C верен: у пустой строки нет допустимых индексов. B неверен: последний неотрицательный индекс равен len(text) - 1. D неверен: строки неизменяемы, присваивание вызывает TypeError.",
+        "en": "A counts from the end. C is correct because an empty string has no valid indices. B is wrong: the last nonnegative index is len(text) - 1. D is wrong because strings are immutable and assignment raises TypeError."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-index"
+        ],
+        "en": [
+          "P3.md#en-index"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q02",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "9.2"
+      ],
+      "stem": {
+        "ru": "Поле text равно \"QA\". Что доказывает получение text[:5] без исключения?",
+        "en": "The field text equals \"QA\". What does obtaining text[:5] without an exception prove?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Поле содержит минимум пять символов.",
+          "en": "The field contains at least five characters."
+        },
+        {
+          "id": "B",
+          "ru": "Python дополнил строку тремя пробелами.",
+          "en": "Python padded the string with three spaces."
+        },
+        {
+          "id": "C",
+          "ru": "Исходная строка была расширена до длины пять.",
+          "en": "The original string was extended to length five."
+        },
+        {
+          "id": "D",
+          "ru": "Срез вернул доступное начало \"QA\"; корректность требуемой длины отдельно не проверена.",
+          "en": "The slice returned the available prefix \"QA\"; the required length has not been separately validated."
+        }
+      ],
+      "correct_option_ids": [
+        "D"
+      ],
+      "rationale": {
+        "ru": "D: граница среза обрезается по доступной длине. A делает неподтверждённый вывод. B неверен: срез не дополняет данные. C неверен: исходная строка не меняется.",
+        "en": "D: the slice bound is clipped to the available length. A draws an unsupported conclusion. B is wrong because slicing does not pad data. C is wrong because the source string is unchanged."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-slices"
+        ],
+        "en": [
+          "P3.md#en-slices"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q03",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "9.3",
+        "9.4"
+      ],
+      "stem": {
+        "ru": "Какие замечания о преобразовании сообщений верны? Выберите все подходящие варианты.",
+        "en": "Which observations about message transformation are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "strip(\"er\") удаляет только буквальную подстроку er.",
+          "en": "strip(\"er\") removes only the literal substring er."
+        },
+        {
+          "id": "B",
+          "ru": "removeprefix(\"err\") удаляет именно заданный префикс, если он присутствует.",
+          "en": "removeprefix(\"err\") removes that exact prefix if present."
+        },
+        {
+          "id": "C",
+          "ru": "strip().lower() возвращает преобразованный текст, не изменяя исходную строку.",
+          "en": "strip().lower() returns transformed text without mutating the source string."
+        },
+        {
+          "id": "D",
+          "ru": "Очистка обеих строк всегда безопасна для проверки точного сообщения.",
+          "en": "Cleaning both strings is always safe when checking an exact message."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "B отличает префикс от набора символов, C следует из неизменяемости строк. A неверен: strip удаляет крайние символы из набора e и r. D неверен: очистка может скрыть нарушение точного формата.",
+        "en": "B distinguishes a prefix from a character set, and C follows from string immutability. A is wrong because strip removes edge characters from the set e and r. D is wrong because cleanup can conceal an exact-format violation."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-string-transform"
+        ],
+        "en": [
+          "P3.md#en-string-transform"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q04",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "9.4",
+        "9.5"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о поиске и классификации строк верны? Выберите все подходящие варианты.",
+        "en": "Which statements about string search and classification are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "find может вернуть 0 при успешной находке.",
+          "en": "find can return 0 for a successful match."
+        },
+        {
+          "id": "B",
+          "ru": "True от isdigit всегда гарантирует успешный int.",
+          "en": "True from isdigit always guarantees successful int conversion."
+        },
+        {
+          "id": "C",
+          "ru": "count считает все перекрывающиеся вхождения.",
+          "en": "count counts every overlapping occurrence."
+        },
+        {
+          "id": "D",
+          "ru": "find и rfind возвращают -1 при отсутствии подстроки, а index и rindex вызывают ValueError.",
+          "en": "find and rfind return -1 for an absent substring, while index and rindex raise ValueError."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A соответствует находке в начале, D различает два контракта поиска. B неверен: \"²\" проходит isdigit, но не int. C неверен: count считает неперекрывающиеся вхождения.",
+        "en": "A describes a match at the beginning, and D distinguishes two search contracts. B is wrong: \"²\" passes isdigit but not int. C is wrong because count counts nonoverlapping occurrences."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-string-search",
+          "P3.md#ru-string-checks"
+        ],
+        "en": [
+          "P3.md#en-string-search",
+          "P3.md#en-string-checks"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q05",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "9.6"
+      ],
+      "stem": {
+        "ru": "Что верно о f\"{201:04d}\" и \"{:04d}\".format(201)?",
+        "en": "What is correct about f\"{201:04d}\" and \"{:04d}\".format(201)?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Первая запись возвращает число, вторая — строку.",
+          "en": "The first expression returns a number and the second returns a string."
+        },
+        {
+          "id": "B",
+          "ru": "Обе создают строку \"0201\", исходное число не меняется.",
+          "en": "Both create the string \"0201\" without changing the original number."
+        },
+        {
+          "id": "C",
+          "ru": "Обе создают строку с одним пробелом перед 201.",
+          "en": "Both create a string with one space before 201."
+        },
+        {
+          "id": "D",
+          "ru": "Число из пяти цифр в таком поле обрезалось бы до четырёх цифр.",
+          "en": "A five-digit number in such a field would be truncated to four digits."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: оба способа форматирования создают строку. d задаёт целое представление, 4 — минимальную ширину, 0 — заполнение нулями. A неверен: f-строка тоже возвращает строку. C неверен: заполнение здесь нулевое, а не пробельное. D неверен: ширина минимальная, не максимальная.",
+        "en": "B: both formatting forms create a string. d requests integer formatting, 4 is minimum width, and 0 requests zero padding. A is wrong because an f-string also returns a string. C is wrong because the padding is zeros, not spaces. D is wrong because width is a minimum, not a maximum."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-formatting"
+        ],
+        "en": [
+          "P3.md#en-formatting"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q06",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "9.7"
+      ],
+      "stem": {
+        "ru": "Какие выводы о Unicode поддерживает статья? Выберите все подходящие варианты.",
+        "en": "Which conclusions about Unicode are supported by the article? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "len строки считает кодовые точки и может отличаться от числа видимых символов.",
+          "en": "String len counts code points and may differ from the visible character count."
+        },
+        {
+          "id": "B",
+          "ru": "Обычное == автоматически выполняет нормализацию NFC.",
+          "en": "Ordinary == automatically performs NFC normalization."
+        },
+        {
+          "id": "C",
+          "ru": "Для любой строки len(text) равно len(text.encode(\"utf-8\")).",
+          "en": "For every string, len(text) equals len(text.encode(\"utf-8\"))."
+        },
+        {
+          "id": "D",
+          "ru": "NFC может привести é и e с комбинируемым ударением к равным строкам.",
+          "en": "NFC can turn é and e with a combining acute accent into equal strings."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A отделяет кодовые точки от видимых единиц. D описывает канонически эквивалентные записи примера. B неверен: NFC вызывается явно. C неверен: у Ж длина строки 1, а длина UTF-8 записи 2 байта.",
+        "en": "A distinguishes code points from visible units. D describes the example’s canonically equivalent representations. B is wrong because NFC is called explicitly. C is wrong because Ж has string length 1 but a UTF-8 representation of 2 bytes."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-unicode"
+        ],
+        "en": [
+          "P3.md#en-unicode"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q07",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "9.8"
+      ],
+      "stem": {
+        "ru": "Почему \"10\" < \"2\" истинно, а int(\"10\") < int(\"2\") ложно?",
+        "en": "Why is \"10\" < \"2\" true while int(\"10\") < int(\"2\") is false?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Строки сравниваются только по длине.",
+          "en": "Strings are compared only by length."
+        },
+        {
+          "id": "B",
+          "ru": "Python автоматически сравнивает строки из цифр как числа.",
+          "en": "Python automatically compares digit strings as numbers."
+        },
+        {
+          "id": "C",
+          "ru": "Строки сравниваются по первой различающейся кодовой точке, числа — по числовому значению.",
+          "en": "Strings compare at the first differing code point; numbers compare by numeric value."
+        },
+        {
+          "id": "D",
+          "ru": "int сохраняет лексикографический порядок исходных строк.",
+          "en": "int preserves the lexicographic order of the original strings."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C: код цифры 1 меньше кода 2, но число 10 больше 2. A неверен: длина решает только при точном префиксе после совпадения общих элементов. B неверен: числового преобразования при сравнении строк нет. D неверен: int создаёт числовые значения, для которых порядок может отличаться от строкового.",
+        "en": "C: digit 1 has a smaller code than digit 2, but the number 10 is greater than 2. A is wrong: length decides only after a common prefix when one string ends. B is wrong because string comparison performs no numeric conversion. D is wrong because int produces numeric values whose order may differ from string order."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-comparison"
+        ],
+        "en": [
+          "P3.md#en-comparison"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q08",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "11.1",
+        "11.2"
+      ],
+      "stem": {
+        "ru": "Какие утверждения об общих ссылках и копировании списков верны? Выберите все подходящие варианты.",
+        "en": "Which statements about shared references and copying lists are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "После alias = values оба имени указывают на один список.",
+          "en": "After alias = values, both names refer to one list."
+        },
+        {
+          "id": "B",
+          "ru": "values.copy() создаёт отдельный внешний список.",
+          "en": "values.copy() creates a separate outer list."
+        },
+        {
+          "id": "C",
+          "ru": "Вложенный изменяемый элемент может оставаться общим после copy().",
+          "en": "A nested mutable element can remain shared after copy()."
+        },
+        {
+          "id": "D",
+          "ru": "После rows = [[]] * 2 добавление в rows[0] не меняет содержимое rows[1].",
+          "en": "After rows = [[]] * 2, appending to rows[0] does not change the contents seen in rows[1]."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A описывает два имени одного списка, B — новый внешний список, C — общий вложенный объект после поверхностной копии. D неверен: повторение списка повторяет ссылки; обе позиции rows обозначают один внутренний список, поэтому добавление видно через обе.",
+        "en": "A describes two names for one list, B a new outer list, and C a shared inner object after a shallow copy. D is wrong because list repetition repeats references: both positions in rows refer to one inner list, so an append is visible through both."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-lists",
+          "P3.md#ru-list-copy"
+        ],
+        "en": [
+          "P3.md#en-lists",
+          "P3.md#en-list-copy"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q09",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "11.3",
+        "11.6"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о методах списка верны? Выберите все подходящие варианты.",
+        "en": "Which statements about list methods are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "pop() удаляет и возвращает последний элемент непустого списка.",
+          "en": "pop() removes and returns the last element of a nonempty list."
+        },
+        {
+          "id": "B",
+          "ru": "remove(x) удаляет все вхождения x.",
+          "en": "remove(x) removes every occurrence of x."
+        },
+        {
+          "id": "C",
+          "ru": "extend([201, 204]) добавляет один вложенный список.",
+          "en": "extend([201, 204]) adds one nested list."
+        },
+        {
+          "id": "D",
+          "ru": "append(x) изменяет список и возвращает None.",
+          "en": "append(x) mutates the list and returns None."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A описывает pop без индекса, D — возвращаемое значение append. B неверен: remove удаляет только первое совпадение. C неверен: extend добавляет элементы по одному; вложенный список добавил бы append.",
+        "en": "A describes pop without an index, and D states append's return value. B is wrong because remove deletes only the first match. C is wrong because extend adds elements individually; append would add a nested list."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-list-methods"
+        ],
+        "en": [
+          "P3.md#en-list-methods"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q10",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "11.4",
+        "11.5"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о разбиении, соединении и выводе верны? Выберите все подходящие варианты.",
+        "en": "Which statements about splitting, joining and output are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "\"200,,404\".split(\",\") сохраняет пустое среднее поле.",
+          "en": "\"200,,404\".split(\",\") preserves the empty middle field."
+        },
+        {
+          "id": "B",
+          "ru": "\"|\".join([200, 404]) автоматически преобразует числа в строки.",
+          "en": "\"|\".join([200, 404]) automatically converts the numbers to strings."
+        },
+        {
+          "id": "C",
+          "ru": "print(*[200, 404], sep=\"|\") выводит 200|404 без скобок списка.",
+          "en": "print(*[200, 404], sep=\"|\") prints 200|404 without list brackets."
+        },
+        {
+          "id": "D",
+          "ru": "split() без аргумента сохраняет пустые поля от каждого пробела на краях.",
+          "en": "split() without an argument preserves an empty field for each edge space."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A — правило явного разделителя. C распаковывает элементы в аргументы print. B неверен: join требует строк и иначе вызывает TypeError. D неверен: split без аргумента группирует пробельные разделители и не создаёт пустых крайних элементов.",
+        "en": "A follows the explicit-separator rule. C unpacks elements into print arguments. B is wrong because join requires strings and otherwise raises TypeError. D is wrong because split without an argument groups whitespace separators and produces no empty edge elements."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-split-join"
+        ],
+        "en": [
+          "P3.md#en-split-join"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q11",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "11.7"
+      ],
+      "stem": {
+        "ru": "Чем [\"ok\" if x < 400 else \"review\" for x in statuses] отличается от [x for x in statuses if x < 400]?",
+        "en": "How does [\"ok\" if x < 400 else \"review\" for x in statuses] differ from [x for x in statuses if x < 400]?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Оба выражения обязательно имеют одинаковую длину.",
+          "en": "Both expressions must have the same length."
+        },
+        {
+          "id": "B",
+          "ru": "Первое удаляет все коды от 400.",
+          "en": "The first removes all statuses from 400 upward."
+        },
+        {
+          "id": "C",
+          "ru": "Второе изменяет исходный statuses.",
+          "en": "The second mutates the original statuses."
+        },
+        {
+          "id": "D",
+          "ru": "Первое создаёт метку для каждого входа; второе фильтрует входы и сохраняет сами коды.",
+          "en": "The first creates a label for every input; the second filters inputs and retains status values."
+        }
+      ],
+      "correct_option_ids": [
+        "D"
+      ],
+      "rationale": {
+        "ru": "D различает условное выражение перед for и фильтр после него. A неверен при наличии отклонённых кодов. B неверен: первая конструкция выбирает одну из двух меток. C неверен: списочное включение создаёт новый список.",
+        "en": "D distinguishes a conditional expression before for from a filter after it. A is wrong when some statuses are rejected. B is wrong because the first construct chooses one of two labels. C is wrong because a comprehension creates a new list."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-comprehensions"
+        ],
+        "en": [
+          "P3.md#en-comprehensions"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q12",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "11.8"
+      ],
+      "stem": {
+        "ru": "Какие замечания о сортировке верны? Выберите все подходящие варианты.",
+        "en": "Which observations about sorting are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "При key=len строки одинаковой длины сохраняют взаимный порядок.",
+          "en": "With key=len, equal-length strings retain their relative order."
+        },
+        {
+          "id": "B",
+          "ru": "list.sort() изменяет список и возвращает None.",
+          "en": "list.sort() mutates the list and returns None."
+        },
+        {
+          "id": "C",
+          "ru": "sorted(values) обязательно изменяет исходный список.",
+          "en": "sorted(values) necessarily mutates the source list."
+        },
+        {
+          "id": "D",
+          "ru": "reverse=True обязательно переворачивает взаимный порядок элементов с равным ключом.",
+          "en": "reverse=True necessarily reverses the relative order of equal-key elements."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "rationale": {
+        "ru": "A описывает стабильность, B отличает изменение от возвращаемого результата. C неверен: sorted возвращает новый список. D неверен: стабильность сохраняется и при обратном порядке.",
+        "en": "A describes stability, and B distinguishes mutation from a returned result. C is wrong because sorted returns a new list. D is wrong because stability also holds for reverse ordering."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-sorting"
+        ],
+        "en": [
+          "P3.md#en-sorting"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q13",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "13.1",
+        "13.2"
+      ],
+      "stem": {
+        "ru": "Какие утверждения об определении и вызове обычной функции верны? Выберите все подходящие варианты.",
+        "en": "Which statements about defining and calling an ordinary function are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Тело выполняется при вызове, а не при выполнении def.",
+          "en": "The body runs when called, not when def executes."
+        },
+        {
+          "id": "B",
+          "ru": "Функция, тело которой состоит только из pass, при вызове возвращает None.",
+          "en": "A function whose body consists only of pass returns None when called."
+        },
+        {
+          "id": "C",
+          "ru": "Default вычисляется один раз при определении: [] может накопить изменения; при default=None новый список можно создавать в теле каждого вызова без списка.",
+          "en": "A default is evaluated once at definition: [] can retain changes; with default=None, a new list can be created inside each call that omits a list."
+        },
+        {
+          "id": "D",
+          "ru": "Обязательный аргумент можно пропустить: Python всегда подставит None.",
+          "en": "A required argument can be omitted: Python always supplies None."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A различает определение и исполнение тела. B: pass ничего не делает, выполнение достигает конца и даёт None. C: один список по умолчанию сохраняется между вызовами; None с созданием нового списка в теле разделяет такие вызовы. Явно переданный общий список всё ещё может изменяться. D неверен: пропуск обязательного аргумента вызывает TypeError.",
+        "en": "A distinguishes definition from executing the body. B: pass does nothing, so execution reaches the end and returns None. C: one default list persists across calls; None with a new list created in the body separates those calls. An explicitly supplied shared list can still be mutated. D is wrong because omitting a required argument raises TypeError."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-functions",
+          "P3.md#ru-mutable-defaults"
+        ],
+        "en": [
+          "P3.md#en-functions",
+          "P3.md#en-mutable-defaults"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q14",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "13.3"
+      ],
+      "stem": {
+        "ru": "Есть глобальное attempt = 2. В функции без global первая работа с этим именем — attempt += 1. Почему возникает UnboundLocalError?",
+        "en": "There is a global attempt = 2. In a function without global, the first use of this name is attempt += 1. Why does UnboundLocalError occur?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Целые числа нельзя увеличивать через +=.",
+          "en": "Integers cannot be incremented with +=."
+        },
+        {
+          "id": "B",
+          "ru": "Любое чтение глобального имени запрещено.",
+          "en": "Reading any global name is prohibited."
+        },
+        {
+          "id": "C",
+          "ru": "Функция автоматически удаляет глобальное attempt.",
+          "en": "The function automatically deletes the global attempt."
+        },
+        {
+          "id": "D",
+          "ru": "Присваивание делает имя локальным, а += пытается прочитать его до локальной инициализации.",
+          "en": "Assignment makes the name local, and += tries to read it before local initialization."
+        }
+      ],
+      "correct_option_ids": [
+        "D"
+      ],
+      "rationale": {
+        "ru": "D описывает область имён и чтение перед обновлением. A неверен: числовое += допустимо. B неверен: глобальное чтение возможно без локального присваивания. C неверен: глобальная двойка сохраняется, что показано в статье.",
+        "en": "D explains scope and the read before update. A is wrong because numeric += is valid. B is wrong because global reads are possible without local assignment. C is wrong because the global two remains, as the article shows."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-scope"
+        ],
+        "en": [
+          "P3.md#en-scope"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q15",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "13.4",
+        "13.5",
+        "13.6"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о результате функции верны? Выберите все подходящие варианты.",
+        "en": "Which statements about a function's result are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "return True, \"accepted\" возвращает один кортеж из двух элементов.",
+          "en": "return True, \"accepted\" returns one two-element tuple."
+        },
+        {
+          "id": "B",
+          "ru": "Булева функция может вернуть само сравнение; её результат можно использовать в if.",
+          "en": "A Boolean function can return a comparison directly, and its result can be used in if."
+        },
+        {
+          "id": "C",
+          "ru": "Путь, достигший конца функции без return, возвращает None.",
+          "en": "A path that reaches the function's end without return returns None."
+        },
+        {
+          "id": "D",
+          "ru": "return завершает только ближайший цикл, оставляя текущий вызов функции активным.",
+          "en": "return exits only the nearest loop while keeping the current function call active."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A: выражения через запятую образуют один кортеж. B: сравнение возвращает bool, как в is_success, и подходит для условия. C описывает неявный результат None. D неверен: return завершает весь текущий вызов функции, в отличие от break ближайшего цикла.",
+        "en": "A: comma-separated expressions form one tuple. B: a comparison returns bool, as in is_success, and can be used as a condition. C describes the implicit None result. D is wrong because return ends the entire current function call, unlike break exiting the nearest loop."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-return",
+          "P3.md#ru-boolean-functions"
+        ],
+        "en": [
+          "P3.md#en-return",
+          "P3.md#en-boolean-functions"
+        ]
+      }
+    }
+  ]
+}

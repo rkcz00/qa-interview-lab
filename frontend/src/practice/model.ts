@@ -35,6 +35,20 @@ class Observable<T> {
   protected publish(state: T) { this.#state = state; for (const listener of this.#listeners) listener() }
 }
 type Api = ApiClient['practice']
+export function sectionPracticeApi(api: Api, sectionId: string, taskId: string): Api {
+  return { ...api,
+    preview: async (topicId, language) => {
+      const item = await api.previewTask(topicId, sectionId, taskId, language)
+      if (item.section_id !== sectionId || item.task_id !== taskId) throw new Error('Unexpected section task')
+      return item
+    },
+    start: async (topicId, language) => {
+      const item = await api.startTask(topicId, sectionId, taskId, language)
+      if (item.section_id !== sectionId || item.task_id !== taskId) throw new Error('Unexpected section submission')
+      return item
+    },
+  }
+}
 export interface PreviewState {
   kind: 'loading' | 'ready' | 'creating' | 'started' | 'uncertain' | 'error' | 'not_found' | 'authentication'
   language: Language
@@ -90,6 +104,8 @@ export interface SubmissionState {
   message?: string
   canRetry?: boolean
   deletedTopic?: string | null
+  deletedSection?: string
+  deletedTask?: string
   fieldError?: boolean
   nextSubmission?: { id: string; language: Language }
   restartBlocked?: boolean
@@ -104,12 +120,15 @@ export class SubmissionStore extends Observable<SubmissionState> {
   #writing = false
   #deletePending = false
   #topic: string | null = null
+  #task: string | null = null
+  #section: string | undefined
   constructor(api: Api, id: string) { super({ kind: 'loading', item: null, answer: '' }); this.#api = api; this.#id = id }
   invalidate = () => { this.#generation++; this.#frozen = null; this.publish({ kind: 'loading', item: null, answer: '' }) }
   #terminal(kind: 'authentication' | 'not_found') { this.#generation++; this.#frozen = null; this.#writing = false; this.#deletePending = false; this.publish({ kind, item: null, answer: '' }) }
   #identity(item: PracticeSubmission) {
-    if (item.submission_id !== this.#id || (this.#topic && this.#topic !== item.topic_id)) throw new Error('Unexpected practice identity')
+    if (item.submission_id !== this.#id || (this.#topic && (this.#topic !== item.topic_id || this.#task !== item.task_id || this.#section !== item.section_id))) throw new Error('Unexpected practice identity')
     this.#topic = item.topic_id
+    this.#task = item.task_id; this.#section = item.section_id
   }
   #finish(item: SubmittedPractice) {
     this.#identity(item); this.#frozen = null; this.#writing = false
@@ -198,9 +217,9 @@ export class SubmissionStore extends Observable<SubmissionState> {
     this.#writing = true
     this.publish({ ...state, kind: 'restarting', message: undefined })
     try {
-      const pending = await this.#api.start(state.item.topic_id, language)
+      const pending = state.item.section_id ? await this.#api.startTask(state.item.topic_id, state.item.section_id, state.item.task_id, language) : await this.#api.start(state.item.topic_id, language)
       if (generation !== this.#generation) return
-      if (pending.submission_id === this.#id || pending.topic_id !== state.item.topic_id || pending.language !== language) {
+      if (pending.submission_id === this.#id || pending.topic_id !== state.item.topic_id || pending.language !== language || pending.task_id !== state.item.task_id || pending.section_id !== state.item.section_id) {
         throw new Error('Unexpected new practice identity')
       }
       this.publish({ ...state, kind: 'restarted', message: undefined, nextSubmission: { id: pending.submission_id, language } })
@@ -242,11 +261,15 @@ export class SubmissionStore extends Observable<SubmissionState> {
     this.#frozen = null
     this.publish({ kind: 'deleting', item: null, answer: '' })
     let available: string | null = null
-    try { if (this.#topic) { await this.#api.preview(this.#topic, this.#language); available = this.#topic } }
+    try { if (this.#topic) {
+      if (this.#section && this.#task) await this.#api.previewTask(this.#topic, this.#section, this.#task, this.#language)
+      else await this.#api.preview(this.#topic, this.#language)
+      available = this.#topic
+    } }
     catch (error) { if (practiceFailure(error) === 'authentication') { this.#terminal('authentication'); return } }
     if (generation !== this.#generation) return
     this.#deletePending = false; this.#writing = false
-    this.publish({ kind: 'deleted', item: null, answer: '', deletedTopic: available })
+    this.publish({ kind: 'deleted', item: null, answer: '', deletedTopic: available, ...(this.#section ? { deletedSection: this.#section, deletedTask: this.#task! } : {}) })
   }
   async checkDelete() {
     if (this.#writing || this.getSnapshot().kind === 'checking') return

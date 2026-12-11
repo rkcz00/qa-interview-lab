@@ -1,0 +1,167 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P2",
+  "python_version": "3.14",
+  "tasks": [
+    {
+      "id": "P2-T01",
+      "coverage_ids": [
+        "7.1",
+        "7.2",
+        "7.3"
+      ],
+      "prompt": {
+        "ru": "Определите вывод цикла с range и накоплением суммы. Учитывайте исключённую правую границу.",
+        "en": "Determine the output of the range loop and running total. Account for the exclusive stop."
+      },
+      "code": "total = 0\nfor attempt in range(2, 7, 2):\n    print(\"attempt\", attempt)\n    total += attempt\nprint(\"total\", total)\n",
+      "expected_stdout": "attempt 2\nattempt 4\nattempt 6\ntotal 12\n",
+      "expected_answer": "attempt 2\nattempt 4\nattempt 6\ntotal 12",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Диапазон даёт 2, 4, 6 и исключает 7. Сумма последовательно равна 2, 6, 12. Итоговый print расположен после цикла.",
+        "en": "The range produces 2, 4, 6 and excludes 7. The running sum becomes 2, 6, 12. The final print is after the loop."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-for",
+          "P2.md#ru-range",
+          "P2.md#ru-accumulators"
+        ],
+        "en": [
+          "P2.md#en-for",
+          "P2.md#en-range",
+          "P2.md#en-accumulators"
+        ]
+      }
+    },
+    {
+      "id": "P2-T02",
+      "coverage_ids": [
+        "7.3",
+        "7.5",
+        "7.7"
+      ],
+      "prompt": {
+        "ru": "Что напечатает обработка замеров до END? Пустые поля разрешено пропускать, ноль является замером.",
+        "en": "What does processing measurements up to END print? Empty fields may be skipped and zero is a measurement."
+      },
+      "code": "fields = [\"40\", \"\", \"0\", \"60\", \"END\", \"500\"]\nindex = 0\ntotal = 0\ncount = 0\nwhile index < len(fields):\n    field = fields[index]\n    index += 1\n    if field == \"END\":\n        break\n    if field == \"\":\n        continue\n    total += int(field)\n    count += 1\nelse:\n    print(\"no marker\")\nprint(total, count, index)\n",
+      "expected_stdout": "100 3 5\n",
+      "expected_answer": "100 3 5",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Замеры 40, 0 и 60 дают сумму 100 и количество 3. Пустое поле пропускается после увеличения индекса. END прочитан пятым и вызывает break до преобразования; 500 не обрабатывается, else этого while пропускается.",
+        "en": "Measurements 40, 0 and 60 give sum 100 and count 3. The empty field is skipped after incrementing the index. END is read fifth and triggers break before conversion; 500 is not processed and this while's else is skipped."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-sentinel",
+          "P2.md#ru-while",
+          "P2.md#ru-loop-control",
+          "P2.md#ru-accumulators"
+        ],
+        "en": [
+          "P2.md#en-sentinel",
+          "P2.md#en-while",
+          "P2.md#en-loop-control",
+          "P2.md#en-accumulators"
+        ]
+      }
+    },
+    {
+      "id": "P2-T03",
+      "coverage_ids": [
+        "7.1",
+        "7.3",
+        "7.5",
+        "7.6"
+      ],
+      "prompt": {
+        "ru": "Определите вывод арифметического разбора числа и обработки его строковой записи. Учтите направление обхода и ведущие нули.",
+        "en": "Determine the output of arithmetic digit extraction and processing the text representation. Account for traversal direction and leading zeros."
+      },
+      "code": "number = -1005\nn = abs(number)\nwhile n > 0:\n    print(n % 10)\n    n //= 10\nraw = \"001005\"\ndigit_sum = 0\nfor digit in raw:\n    digit_sum += int(digit)\nprint(digit_sum, len(raw))\nprint(number, n)\n",
+      "expected_stdout": "5\n0\n0\n1\n6 6\n-1005 0\n",
+      "expected_answer": "5\n0\n0\n1\n6 6\n-1005 0",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Рабочее n проходит 1005, 100, 10, 1, 0, выдавая цифры 5, 0, 0, 1 справа налево. В строке шесть позиций, включая ведущие нули; сумма равна 6. Исходное number сохраняется, рабочее n становится нулём.",
+        "en": "Working n passes through 1005, 100, 10, 1, 0, yielding digits 5, 0, 0, 1 from right to left. The string has six positions including leading zeros and a digit sum of 6. Original number is preserved while working n becomes zero."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-digits",
+          "P2.md#ru-digits-text",
+          "P2.md#ru-accumulators"
+        ],
+        "en": [
+          "P2.md#en-digits",
+          "P2.md#en-digits-text",
+          "P2.md#en-accumulators"
+        ]
+      }
+    },
+    {
+      "id": "P2-T04",
+      "coverage_ids": [
+        "7.3",
+        "7.4"
+      ],
+      "prompt": {
+        "ru": "Что выведут обмен кодов и поиск двух наибольших замеров? Повторяющиеся замеры учитываются отдельно.",
+        "en": "What do swapping statuses and finding the two largest measurements print? Repeated measurements count separately."
+      },
+      "code": "previous = 503\ncurrent = 200\nprevious, current = current, previous\nprint(previous, current)\nlargest = None\nsecond = None\nfor duration in [90, 140, 110, 140]:\n    if largest is None or duration > largest:\n        second, largest = largest, duration\n    elif second is None or duration > second:\n        second = duration\nprint(largest, second)\n",
+      "expected_stdout": "200 503\n140 140\n",
+      "expected_answer": "200 503\n140 140",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Обмен получает старые правые значения 200 и 503 до присваивания. Для замеров состояния largest/second идут 90/None, 140/90, 140/110, 140/140. Последний 140 допустим как второе наблюдение того же значения.",
+        "en": "The swap obtains old right-side values 200 and 503 before assignment. For the measurements, largest/second becomes 90/None, 140/90, 140/110, 140/140. The final 140 is valid as a second observation of the same value."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-state-updates",
+          "P2.md#ru-search"
+        ],
+        "en": [
+          "P2.md#en-state-updates",
+          "P2.md#en-search"
+        ]
+      }
+    },
+    {
+      "id": "P2-T05",
+      "coverage_ids": [
+        "7.7",
+        "7.9",
+        "7.10"
+      ],
+      "prompt": {
+        "ru": "Что напечатает поиск первого подходящего правого элемента для каждой позиции? Учтите зависимый диапазон, break и отдельный счётчик каждой строки.",
+        "en": "What does searching for the first matching right-side element for each position print? Account for the dependent range, break and a separate counter for each row."
+      },
+      "code": "statuses = [200, 500, 404, 503]\ntotal = 0\nfor left in range(len(statuses)):\n    checked = 0\n    for right in range(left + 1, len(statuses)):\n        checked += 1\n        total += 1\n        if statuses[right] >= 500:\n            print(\"found\", left, right)\n            break\n    else:\n        print(\"none\", left)\n    print(\"checked\", checked)\nprint(\"total\", total)\n",
+      "expected_stdout": "found 0 1\nchecked 1\nfound 1 3\nchecked 2\nfound 2 3\nchecked 1\nnone 3\nchecked 0\ntotal 4\n",
+      "expected_answer": "found 0 1\nchecked 1\nfound 1 3\nchecked 2\nfound 2 3\nchecked 1\nnone 3\nchecked 0\ntotal 4",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Для левой позиции 0 подходит правая 1 сразу; для 1 сначала проверяется 2, затем подходит 3; для 2 подходит 3. break подавляет внутренний else только в этих строках. У позиции 3 внутренний диапазон пуст, поэтому печатается none 3 и checked 0. Отдельные счётчики равны 1, 2, 1, 0, общий — 4.",
+        "en": "For left position 0, right position 1 matches immediately; for 1, position 2 is checked before 3 matches; for 2, position 3 matches. break suppresses the inner else only in those rows. Position 3 has an empty inner range, so none 3 and checked 0 print. Separate counts are 1, 2, 1, 0 and the overall count is 4."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-dependent-ranges",
+          "P2.md#ru-nested",
+          "P2.md#ru-loop-control"
+        ],
+        "en": [
+          "P2.md#en-dependent-ranges",
+          "P2.md#en-nested",
+          "P2.md#en-loop-control"
+        ]
+      }
+    }
+  ]
+}

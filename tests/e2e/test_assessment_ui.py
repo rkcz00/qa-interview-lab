@@ -25,6 +25,7 @@ def begin(page, topic_id, language="ru"):
     ensure_read(page, topic_id)
     page.goto("/topics/" + topic_id + "/test" + ("?language=en" if language == "en" else ""))
     expect(page.get_by_role("button", name="Начать тест", exact=True)).to_be_enabled()
+    expect(page.get_by_role("heading", name="Начало теста", exact=True)).to_be_focused()
     page.get_by_role("button", name="Начать тест", exact=True).click()
     expect(page).to_have_url(re.compile(r"/attempts/[^/?]+(?:\?language=en)?$"))
     expect(page.locator(".question-card")).to_be_visible()

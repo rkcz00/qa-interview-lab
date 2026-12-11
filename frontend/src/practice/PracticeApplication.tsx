@@ -9,7 +9,7 @@ import { LoadingState } from '../ui/LoadingState.tsx'
 import { Notice } from '../ui/Notice.tsx'
 import { usePageHeadingFocus } from '../ui/usePageHeadingFocus.ts'
 import { learningDestination } from '../learning/routing.ts'
-import { PreviewStore, SubmissionStore, answerError, answerLength } from './model.ts'
+import { PreviewStore, SubmissionStore, answerError, answerLength, sectionPracticeApi } from './model.ts'
 import { practiceDestination } from './routing.ts'
 import type { PracticeLocation } from './routing.ts'
 import { practiceRu as text } from './texts.ts'
@@ -20,7 +20,7 @@ import { canStartPracticeTask, practiceCollection, submissionForRoute } from './
 interface Props { location: PracticeLocation; navigate: Navigate; requireLogin: () => void }
 
 function PreviewScreen({ location, navigate, requireLogin }: Props) {
-  const [store] = useState(() => new PreviewStore(api.practice, location.id))
+  const [store] = useState(() => new PreviewStore(location.sectionId && location.taskId ? sectionPracticeApi(api.practice, location.sectionId, location.taskId) : api.practice, location.id))
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
   const { tasks } = practiceCollection(state.preview)
   const heading = usePageHeadingFocus(!['loading', 'authentication'].includes(state.kind))
@@ -32,7 +32,7 @@ function PreviewScreen({ location, navigate, requireLogin }: Props) {
   }, [state.kind, state.submissionId, state.language, navigate, requireLogin])
   return <AppShell navigate={navigate} canLogout topicId={location.id}>
     <h1 ref={heading} tabIndex={-1}>{state.kind === 'not_found' ? text.notFound : text.title}</h1>
-    <p><NavigationLink to={learningDestination({ topicId: location.id, language: location.language })} navigate={navigate}>{text.back}</NavigationLink></p>
+    <p><NavigationLink to={learningDestination({ topicId: location.id, sectionId: location.sectionId, language: location.language })} navigate={navigate}>{text.back}</NavigationLink></p>
     {state.kind !== 'not_found' && <LanguageSelector name="practice-language" legend={text.language} language={location.language}
       disabled={['creating', 'uncertain', 'started'].includes(state.kind)} choose={language => navigate(practiceDestination({ ...location, language }))} />}
     {state.kind === 'loading' && <LoadingState message={text.loading} />}
@@ -41,7 +41,7 @@ function PreviewScreen({ location, navigate, requireLogin }: Props) {
     {state.kind === 'ready' && <ul className="practice-task-list" aria-label={text.tasks}>{tasks.map(task =>
       <li key={task.task_id} data-task-id={task.task_id}><section className="learning-card">
         <h2 lang={task.language}>{task.title}</h2><p>{text.intro}</p>
-        {task.blocked_by.map(code => <Notice key={code} tone="info">{code === 'article_not_read' ? text.readFirst : text.testFirst}</Notice>)}
+        {task.blocked_by.map(code => <Notice key={code} tone="info">{task.section_id ? code === 'article_not_read' ? 'Сначала прочитайте этот раздел до конца.' : 'Сначала отправьте тест этого раздела.' : code === 'article_not_read' ? text.readFirst : text.testFirst}</Notice>)}
         {state.message && <Notice>{state.message}</Notice>}
         <Button disabled={!canStartPracticeTask(tasks, task.task_id, location.id)} onClick={() => {
           if (canStartPracticeTask(tasks, task.task_id, location.id)) void store.start()
@@ -74,7 +74,7 @@ function SubmissionScreen({ location, navigate, requireLogin }: Props) {
   useEffect(() => () => store.invalidate(), [store])
   useEffect(() => {
     if (state.kind === 'authentication') requireLogin()
-    if (state.kind === 'deleted') navigate(state.deletedTopic ? practiceDestination({ kind: 'preview', id: state.deletedTopic, language: location.language }) : '/', true)
+    if (state.kind === 'deleted') navigate(state.deletedTopic ? practiceDestination({ kind: 'preview', id: state.deletedTopic, language: location.language, sectionId: state.deletedSection, taskId: state.deletedTask }) : '/', true)
     if (state.kind === 'restarted' && state.nextSubmission) navigate(practiceDestination({ kind: 'submission', ...state.nextSubmission }))
   }, [state.kind, state.deletedTopic, state.nextSubmission, requireLogin, navigate, location.language])
   useEffect(() => {
@@ -92,8 +92,8 @@ function SubmissionScreen({ location, navigate, requireLogin }: Props) {
   }, [confirming])
   const back = useCallback(() => {
     const topicId = item?.topic_id
-    return topicId ? learningDestination({ topicId, language: location.language }) : '/'
-  }, [item?.topic_id, location.language])
+    return topicId ? learningDestination({ topicId, sectionId: item?.section_id, language: location.language }) : '/'
+  }, [item?.topic_id, item?.section_id, location.language])
   return <AppShell navigate={navigate} canLogout topicId={item?.topic_id} beforeLogout={confirmLeave}>
     <h1 ref={heading} tabIndex={-1}>{state.kind === 'not_found' ? text.notFound : result ? text.result : text.title}</h1>
     <p><NavigationLink to={back()} navigate={navigate}>{item ? text.back : text.catalog}</NavigationLink></p>

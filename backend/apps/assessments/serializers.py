@@ -77,6 +77,7 @@ class SectionSummarySerializer(serializers.Serializer):
 
 
 class TopicReadingSerializer(serializers.Serializer):
+    assessment_mode = serializers.CharField(read_only=True, required=False)
     topic_id = serializers.CharField(read_only=True)
     title = serializers.CharField(read_only=True)
     language = serializers.CharField(read_only=True)
@@ -90,6 +91,7 @@ class SectionBodySerializer(SectionSummarySerializer):
 
 
 class SectionArticleSerializer(serializers.Serializer):
+    assessment_mode = serializers.CharField(read_only=True, required=False)
     topic_id = serializers.CharField(read_only=True)
     topic_title = serializers.CharField(read_only=True)
     language = serializers.CharField(read_only=True)
@@ -118,7 +120,16 @@ class PracticeCompletionSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=("unattempted", "failed", "passed"), read_only=True)
 
 
+class SectionCompletionSerializer(serializers.Serializer):
+    section_id = serializers.CharField(read_only=True)
+    article_read_at = serializers.DateTimeField(format="iso-8601", allow_null=True, read_only=True)
+    test = TestCompletionSerializer(read_only=True)
+    practice = PracticeCompletionSerializer(many=True, read_only=True)
+
+
 class TopicCompletionSerializer(serializers.Serializer):
+    assessment_mode = serializers.CharField(read_only=True, required=False)
+    sections = SectionCompletionSerializer(many=True, read_only=True, required=False)
     topic_id = serializers.CharField(read_only=True)
     article_read_at = serializers.DateTimeField(format="iso-8601", allow_null=True, read_only=True)
     test = TestCompletionSerializer(read_only=True)
@@ -151,7 +162,17 @@ class PublicQuestionSerializer(_LocalizedItemSerializer):
     choices = PublicChoiceSerializer(many=True, read_only=True)
 
 
-class PendingAttemptSerializer(serializers.Serializer):
+class SectionAttemptSerializer(serializers.Serializer):
+    def to_representation(self, instance):
+        payload = super().to_representation(instance)
+        snapshot = instance.content_snapshot
+        if "section_id" in snapshot:
+            language = self.context.get("language") or instance.submitted_language
+            payload.update(section_id=snapshot["section_id"], section_title=snapshot["section_titles"][language])
+        return payload
+
+
+class PendingAttemptSerializer(SectionAttemptSerializer):
     attempt_id = serializers.CharField(source="pk", read_only=True)
     topic_id = serializers.CharField(read_only=True)
     status = serializers.CharField(read_only=True)
@@ -162,7 +183,7 @@ class PendingAttemptSerializer(serializers.Serializer):
         return self.context["language"]
 
 
-class SubmittedAttemptSerializer(serializers.Serializer):
+class SubmittedAttemptSerializer(SectionAttemptSerializer):
     attempt_id = serializers.CharField(source="pk", read_only=True)
     topic_id = serializers.CharField(read_only=True)
     topic_title = serializers.SerializerMethodField()

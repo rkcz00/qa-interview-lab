@@ -1,5 +1,7 @@
 # Frontend: API-клиент, Auth, Learning, Assessment и Progress UI
 
+Python 1 расширяет [контракт разделового обучения](../docs/SECTIONED_COURSE.md). Новые маршруты: `/topics/{tid}/sections/{sid}/test` и `/topics/{tid}/sections/{sid}/practice/{task_id}`; Attempt/Submission URL сохраняются. Reader использует безопасный React Markdown, отдельный RU/EN, scoped test/Practice и серверные детали completion. Старые темы сохраняют прежний UI/доступ. Frontend не импортирует `content/`, ключи и эталоны не включаются в assets. Зависимости не добавлены.
+
 ## Темы оформления — QIL-050
 
 `ui/theme.ts` хранит только ID neutral/light/dark; `themeRuntime.ts` применяет настройку к html перед React mount, `ThemeSelector` использует подписанный native select. Мобильный select находится внутри раскрываемого меню, login/register имеют свой control в шапке. `tokens.css` сохраняет neutral и геометрию, `themes.css` меняет только цвета/color-scheme. Единственный localStorage key — `qil-ui-theme`; неизвестное значение или ошибка storage дают neutral, без записи credentials, языка или прогресса. Ошибка чтения/записи безопасно объясняется, остальной UI работает. Точный [контракт и QA](../docs/APPEARANCE_THEMES.md).

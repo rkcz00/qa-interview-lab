@@ -1,0 +1,162 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P1",
+  "python_version": "3.14",
+  "tasks": [
+    {
+      "id": "P1-T01",
+      "coverage_ids": [
+        "4.1",
+        "4.3"
+      ],
+      "prompt": {
+        "ru": "Что напечатает проверка кода ответа? Проследите выбор ветки и выполнение строки после условия.",
+        "en": "What does the status check print? Trace branch selection and the statement after the condition."
+      },
+      "code": "status = 300\nif 200 <= status < 300:\n    print(\"accepted\")\nelif status >= 500:\n    print(\"server issue\")\nelse:\n    print(\"review\")\nprint(\"checked\", status)\n",
+      "expected_stdout": "review\nchecked 300\n",
+      "expected_answer": "review\nchecked 300",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "300 исключён из первого интервала и меньше 500, поэтому выбирается else. Последний print находится вне каскада и печатает checked 300 через один пробел.",
+        "en": "300 is excluded from the first interval and is below 500, so else is selected. The last print is outside the chain and prints checked 300 with one separating space."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-condition",
+          "P1.md#ru-comparisons",
+          "P1.md#ru-branching"
+        ],
+        "en": [
+          "P1.md#en-condition",
+          "P1.md#en-comparisons",
+          "P1.md#en-branching"
+        ]
+      }
+    },
+    {
+      "id": "P1-T02",
+      "coverage_ids": [
+        "4.2",
+        "6.2"
+      ],
+      "prompt": {
+        "ru": "Что напечатает код? Учтите пропуск деления, пробельное поле и выражение с or.",
+        "en": "What does the code print? Account for the skipped division, the whitespace field and the expression using or."
+      },
+      "code": "count = 0\nprint(count != 0 and 9 / count > 1)\nfield = \" \"\nprint(len(field), bool(field))\nprint(repr(field or \"missing\"))\nstatus = 404\nprint(status == 200 or 201)\nprint(\"error\" in \"field error\", \"Error\" in \"field error\")\n",
+      "expected_stdout": "False\n1 True\n' '\n201\nTrue False\n",
+      "expected_answer": "False\n1 True\n' '\n201\nTrue False",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Ложное count != 0 пропускает деление. Пробел имеет длину 1 и истинность True, поэтому or возвращает само поле, а repr показывает его в кавычках. Ложное сравнение с 200 заставляет or вернуть число 201. Поиск подстроки учитывает регистр.",
+        "en": "False count != 0 skips the division. A space has length 1 and truth True, so or returns the field itself and repr shows it in quotes. The false comparison with 200 makes or return the number 201. Substring search is case-sensitive."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-logic",
+          "P1.md#ru-strings"
+        ],
+        "en": [
+          "P1.md#en-logic",
+          "P1.md#en-strings"
+        ]
+      }
+    },
+    {
+      "id": "P1-T03",
+      "coverage_ids": [
+        "6.1",
+        "6.2"
+      ],
+      "prompt": {
+        "ru": "Определите вывод обработки замера: преобразование строки, минимум и максимум, отклонение и исходный текст.",
+        "en": "Determine the output of processing a measurement: string conversion, minimum and maximum, deviation and original text."
+      },
+      "code": "raw = \"0142\"\nactual = int(raw)\nexpected = 150\nprint(min(actual, 158), max(actual, 158))\nprint(actual - expected, abs(actual - expected))\nprint(abs(actual - expected) <= 10)\nprint(\"code=\" + raw)\n",
+      "expected_stdout": "142 158\n-8 8\nTrue\ncode=0142\n",
+      "expected_answer": "142 158\n-8 8\nTrue\ncode=0142",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Преобразование даёт 142. Из 142 и 158 выбираются 142 и 158; разность с 150 равна -8, её модуль 8 проходит порог 10. Исходная строка raw сохраняет ведущий ноль.",
+        "en": "Conversion gives 142. The selected minimum and maximum of 142 and 158 are 142 and 158; the difference from 150 is -8 and its magnitude 8 passes threshold 10. Original raw retains its leading zero."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-conversions",
+          "P1.md#ru-numeric-checks",
+          "P1.md#ru-strings"
+        ],
+        "en": [
+          "P1.md#en-conversions",
+          "P1.md#en-numeric-checks",
+          "P1.md#en-strings"
+        ]
+      }
+    },
+    {
+      "id": "P1-T04",
+      "coverage_ids": [
+        "6.1",
+        "6.3"
+      ],
+      "prompt": {
+        "ru": "Что выведут разные способы округления и функции math? Проследите каждую строку.",
+        "en": "What do the different rounding operations and math functions print? Trace each line."
+      },
+      "code": "from math import floor, ceil, sqrt, factorial\n\nvalue = -2.7\nprint(int(value), round(value), floor(value), ceil(value))\nprint(ceil(13 / 4), 13 % 4)\nprint(sqrt(49), factorial(4))\n",
+      "expected_stdout": "-2 -3 -3 -2\n4 1\n7.0 24\n",
+      "expected_answer": "-2 -3 -3 -2\n4 1\n7.0 24",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "int усекает к -2, ближайшее целое и floor дают -3, ceil даёт -2. Для 13 проверок нужны 4 группы, остаток равен 1. sqrt возвращает float 7.0, factorial от целого 4 возвращает 24.",
+        "en": "int truncates to -2, nearest rounding and floor give -3, and ceil gives -2. Thirteen checks need 4 groups with remainder 1. sqrt returns float 7.0 and factorial of integer 4 returns 24."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-conversions",
+          "P1.md#ru-math",
+          "P1.md#ru-math-reference"
+        ],
+        "en": [
+          "P1.md#en-conversions",
+          "P1.md#en-math",
+          "P1.md#en-math-reference"
+        ]
+      }
+    },
+    {
+      "id": "P1-T05",
+      "coverage_ids": [
+        "4.3",
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "prompt": {
+        "ru": "Что напечатает проверка измерений? Проследите вложенность условий, сравнение с допуском и обработанную ошибку.",
+        "en": "What does measurement validation print? Trace the nested conditions, the tolerance comparison and the handled error."
+      },
+      "code": "import math\n\nvalue = float(\"inf\")\nif math.isfinite(value):\n    if value >= 0:\n        print(\"accepted\")\n    else:\n        print(\"negative\")\nelse:\n    print(\"nonfinite\")\nactual = 0.1 + 0.2\nprint(math.isclose(actual, 0.3, rel_tol=0.0, abs_tol=1e-12))\ntry:\n    int(\"2.5\")\nexcept ValueError:\n    print(\"ValueError\")\n",
+      "expected_stdout": "nonfinite\nTrue\nValueError\n",
+      "expected_answer": "nonfinite\nTrue\nValueError",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Бесконечность не проходит isfinite: внешний else печатает nonfinite, внутренняя проверка пропускается. Разность суммы и 0.3 меньше 1e-12, поэтому isclose даёт True. Строковая дробь вызывает перехваченную ValueError в int.",
+        "en": "Infinity fails isfinite: the outer else prints nonfinite and the inner check is skipped. The sum differs from 0.3 by less than 1e-12, so isclose gives True. The fractional string raises a caught ValueError in int."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-branching",
+          "P1.md#ru-conversions",
+          "P1.md#ru-float"
+        ],
+        "en": [
+          "P1.md#en-branching",
+          "P1.md#en-conversions",
+          "P1.md#en-float"
+        ]
+      }
+    }
+  ]
+}

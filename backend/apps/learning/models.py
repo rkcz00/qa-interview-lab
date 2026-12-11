@@ -13,6 +13,11 @@ class TopicStatus(models.TextChoices):
     PUBLISHED = "published", "Published"
 
 
+class AssessmentMode(models.TextChoices):
+    LEGACY_TOPIC = "legacy_topic", "Тест темы"
+    SECTIONED = "sectioned", "Тесты разделов"
+
+
 def require_translations(translations, *, fields, label):
     by_language = {translation.language: translation for translation in translations}
     for language in Language.values:
@@ -29,7 +34,7 @@ def require_translations(translations, *, fields, label):
 
 class TopicQuerySet(models.QuerySet):
     def update(self, **kwargs):
-        if {"status", "revision"}.intersection(kwargs):
+        if {"status", "revision", "assessment_mode", "curriculum_code"}.intersection(kwargs):
             raise ValidationError("Статус и ревизия меняются через операцию записи темы.", code="bulk_status")
         return super().update(**kwargs)
 
@@ -37,13 +42,15 @@ class TopicQuerySet(models.QuerySet):
         topics = list(objs)
         if any(topic.status != TopicStatus.DRAFT or topic.revision != 1 for topic in topics):
             raise ValidationError("Новые темы создаются в Draft с ревизией 1.", code="draft_required")
-        if {"status", "revision"}.intersection(kwargs.get("update_fields") or ()):
+        if {"status", "revision", "assessment_mode", "curriculum_code"}.intersection(kwargs.get("update_fields") or ()):
             raise ValidationError("Статус и ревизия меняются через операцию записи темы.", code="bulk_status")
         return super().bulk_create(topics, **kwargs)
 
 
 class Topic(models.Model):
     status = models.CharField(max_length=9, choices=TopicStatus.choices, default=TopicStatus.DRAFT)
+    assessment_mode = models.CharField(max_length=12, choices=AssessmentMode.choices, default=AssessmentMode.LEGACY_TOPIC)
+    curriculum_code = models.CharField(max_length=64, unique=True, null=True, blank=True)
     revision = models.PositiveBigIntegerField(default=1, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -52,6 +59,7 @@ class Topic(models.Model):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(condition=models.Q(assessment_mode__in=AssessmentMode.values), name="learning_assessment_mode_valid"),
             models.CheckConstraint(
                 condition=models.Q(status__in=TopicStatus.values), name="learning_topic_status_valid"
             ),
@@ -78,10 +86,26 @@ class Topic(models.Model):
             require_translations(term.translations.all(), fields=("name", "definition"), label=f"Термин {term.pk}")
 
         questions = list(self.questions.prefetch_related("translations", "choices__translations"))
+        if self.assessment_mode == AssessmentMode.SECTIONED:
+            published_ids = {section.pk for section in sections}
+            for question in questions:
+                question.clean()
+            if any(question.section_id is None for question in questions):
+                raise ValidationError("Каждый вопрос новой темы должен принадлежать разделу.", code="section_required")
+            questions = [question for question in questions if question.section_id in published_ids]
         if not questions:
             raise ValidationError("В теме нужен хотя бы один вопрос.", code="missing_questions")
         for question in questions:
+            question.clean()
             question.validate_for_publication()
+        if self.assessment_mode == AssessmentMode.SECTIONED:
+            if any(question.section_id is None for question in questions):
+                raise ValidationError("Каждый вопрос новой темы должен принадлежать разделу.", code="section_required")
+            for section in sections:
+                if sum(question.section_id == section.pk for question in questions) < 10:
+                    raise ValidationError("Каждому Published-разделу нужны минимум 10 вопросов.", code="insufficient_section_questions")
+        elif any(question.section_id is not None for question in questions):
+            raise ValidationError("Историческая тема использует общий тест.", code="legacy_questions_required")
 
         for question in self.interviewer_questions.prefetch_related("translations"):
             question.validate_for_publication()
@@ -102,6 +126,10 @@ class Topic(models.Model):
                 force_insert=force_insert or not force_update, force_update=force_update,
                 using=using, update_fields=update_fields,
             )
+
+        identity = type(self).objects.using(using or self._state.db).values("assessment_mode", "curriculum_code").get(pk=self.pk)
+        if identity != {"assessment_mode": self.assessment_mode, "curriculum_code": self.curriculum_code}:
+            raise ValidationError("Режим и код существующей темы неизменяемы.", code="immutable_topic_identity")
 
         if update_fields is not None:
             update_fields = tuple(update_fields)
@@ -127,10 +155,10 @@ class Topic(models.Model):
         # Practice may remain Draft independently. Published practice must stay complete
         # even while its parent Topic is Draft; all writers hold this Topic's lock.
         try:
-            task = self.practice.task
+            tasks = self.practice.tasks.filter(status=TopicStatus.PUBLISHED)
         except ObjectDoesNotExist:
-            task = None
-        if task is not None and task.status == TopicStatus.PUBLISHED:
+            tasks = ()
+        for task in tasks:
             task.validate_for_publication()
         self.revision += 1
         super().save(using=using, update_fields=("status", "revision", "updated_at"))

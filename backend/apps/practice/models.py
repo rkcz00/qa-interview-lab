@@ -102,6 +102,11 @@ class TopicPractice(PracticeContent):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    @property
+    def task(self):
+        """The historical one-task interface; never selects a section task implicitly."""
+        return self.tasks.get(section__isnull=True)
+
     class Meta:
         constraints = [models.CheckConstraint(
             condition=models.Q(practice_kind__in=PracticeKind.values), name="practice_kind_valid",
@@ -111,7 +116,9 @@ class TopicPractice(PracticeContent):
 class PracticeTask(PracticeContent):
     parent_field = "topic_practice"
     topic_path = "topic_practice__topic"
-    topic_practice = models.OneToOneField(TopicPractice, on_delete=models.PROTECT, related_name="task")
+    topic_practice = models.ForeignKey(TopicPractice, on_delete=models.PROTECT, related_name="tasks")
+    section = models.ForeignKey("learning.TopicSection", null=True, blank=True, on_delete=models.PROTECT, related_name="practice_tasks")
+    position = models.PositiveIntegerField(default=10)
     status = models.CharField(max_length=9, choices=TopicStatus.choices, default=TopicStatus.DRAFT)
     source_type = models.CharField(max_length=6, choices=SourceType.choices, default=SourceType.OTHER)
     source_text = models.TextField(blank=True)
@@ -125,8 +132,17 @@ class PracticeTask(PracticeContent):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def _check_parent(self, using):
+        super()._check_parent(using)
+        if not self._state.adding and type(self).objects.using(using).values_list("section_id", flat=True).get(pk=self.pk) != self.section_id:
+            raise ValidationError("Раздел существующей задачи неизменяем.", code="immutable_parent")
+
     class Meta:
+        ordering = ("position", "id")
         constraints = [
+            models.UniqueConstraint(fields=("topic_practice",), condition=models.Q(section__isnull=True), name="practice_one_legacy_task"),
+            models.UniqueConstraint(fields=("section", "position"), condition=models.Q(section__isnull=False), name="practice_section_task_order"),
+            models.CheckConstraint(condition=models.Q(position__gte=1), name="practice_task_position_positive"),
             models.CheckConstraint(condition=models.Q(status__in=TopicStatus.values), name="practice_task_status_valid"),
             models.CheckConstraint(condition=models.Q(source_type__in=SourceType.values), name="practice_source_valid"),
             models.CheckConstraint(
@@ -140,6 +156,13 @@ class PracticeTask(PracticeContent):
 
     def clean(self):
         super().clean()
+        from apps.learning.models import AssessmentMode
+        if self.topic_practice_id:
+            topic = self.topic_practice.topic
+            if self.section_id and (self.section.topic_id != topic.pk or topic.assessment_mode != AssessmentMode.SECTIONED):
+                raise ValidationError("Задача должна принадлежать разделу этой sectioned-темы.", code="invalid_section")
+            if topic.assessment_mode == AssessmentMode.SECTIONED and not self.section_id:
+                raise ValidationError("Для задачи новой темы нужен раздел.", code="section_required")
         try:
             normalize_answer(self.expected_answer, self.normalization_mode)
         except (InvalidAnswer, ValueError):

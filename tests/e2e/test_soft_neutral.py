@@ -180,7 +180,8 @@ def test_neutral_auth_reader_keyboard_answer_and_result(auth_page, auth_app, lea
     topic_page(page, topic_id)
     article = page.locator('.article-body')
     # WebKit rounds fractional line boxes to 1/64 px; the CSS tokens remain exact.
-    check(article.evaluate("(e, mobile) => { const s = getComputedStyle(e); return s.fontFamily.includes('Segoe UI') && s.fontFamily.includes('Arial') && s.fontSize === (mobile ? '18px' : '20px') && Math.abs(parseFloat(s.lineHeight) - (mobile ? 32.4 : 37)) < .02 }", size['width'] < 761), 'Approved article font and reading metrics must remain intact')
+    page.evaluate('document.fonts.ready')
+    check(article.evaluate("e => { const s = getComputedStyle(e); return s.fontFamily.includes('Roboto') && document.fonts.check('16px Roboto', 'Пример example') && s.fontSize === '16px' && Math.abs(parseFloat(s.lineHeight) - 25.6) < .02 }"), 'Approved local Roboto and reading metrics must remain intact')
     open_section_navigation(page)
     if size['width'] >= 761:
         expect(page.locator('.section-menu-toggle')).not_to_be_visible()

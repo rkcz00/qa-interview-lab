@@ -1,0 +1,14 @@
+# Preserve exact approved bytes across Windows and Linux checkouts.
+content/courses/python1/editorial/** -text
+frontend/public/fonts/roboto/OFL.txt -text
+# These hash-pinned originals retain their approved line endings/whitespace.
+content/courses/python1/editorial/coverage.json whitespace=cr-at-eol
+content/courses/python1/editorial/verification.json whitespace=cr-at-eol
+content/courses/python1/editorial/COURSE_READING.md whitespace=-blank-at-eol
+content/courses/python1/editorial/INTERVIEW_AUDIT_SOURCES.md whitespace=-blank-at-eof
+content/courses/python1/editorial/INTERVIEW_QUESTION_AUDIT.md whitespace=-blank-at-eof
+content/courses/python1/editorial/POST_EDIT_COVERAGE.md whitespace=-blank-at-eof
+content/courses/python1/editorial/interview_question_matrix.json whitespace=-blank-at-eof
+frontend/public/fonts/roboto/OFL.txt whitespace=-blank-at-eol
+# The generated pack has a reproducible LF representation.
+content/courses/python1/course.json text eol=lf

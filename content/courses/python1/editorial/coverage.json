@@ -1,0 +1,595 @@
+{
+  "status": "ready_for_local_import",
+  "source": "https://stepik.org/course/58852/syllabus",
+  "purpose": "Повторение перед QA-собеседованием по прочитанной теории выбранных уроков. Тексты, код, вопросы и задачи созданы самостоятельно.",
+  "parts": [
+    {
+      "id": "P1",
+      "title": "Условия и типы данных",
+      "topics": [
+        {
+          "id": "4.1",
+          "title": "Выбор из двух",
+          "article_anchors": [
+            "condition",
+            "comparisons"
+          ],
+          "source_url": "https://stepik.org/lesson/265081/step/1?unit=246029",
+          "theory_steps_read": [
+            1,
+            2,
+            3,
+            21
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Логические операции",
+          "article_anchors": [
+            "logic",
+            "bool-int"
+          ],
+          "source_url": "https://stepik.org/lesson/265083/step/1?unit=246031",
+          "theory_steps_read": [
+            1,
+            2,
+            3,
+            23
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Вложенные и каскадные условия",
+          "article_anchors": [
+            "branching"
+          ],
+          "source_url": "https://stepik.org/lesson/265082/step/1?unit=246030",
+          "theory_steps_read": [
+            1,
+            2,
+            23
+          ]
+        },
+        {
+          "id": "6.1",
+          "title": "Числовые типы данных: int, float",
+          "article_anchors": [
+            "numbers",
+            "conversions",
+            "numeric-checks",
+            "float"
+          ],
+          "source_url": "https://stepik.org/lesson/265105/step/1?unit=246053",
+          "theory_steps_read": [
+            1,
+            22,
+            32
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Строковый тип данных",
+          "article_anchors": [
+            "strings"
+          ],
+          "source_url": "https://stepik.org/lesson/265115/step/1?unit=246063",
+          "theory_steps_read": [
+            1,
+            17,
+            24
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Модуль math",
+          "article_anchors": [
+            "math",
+            "math-reference",
+            "float"
+          ],
+          "source_url": "https://stepik.org/lesson/265110/step/1?unit=246058",
+          "theory_steps_read": [
+            1,
+            11
+          ]
+        }
+      ],
+      "questions": 15,
+      "tasks": 5
+    },
+    {
+      "id": "P2",
+      "title": "Циклы и разбор кода",
+      "topics": [
+        {
+          "id": "7.1",
+          "title": "Цикл for",
+          "article_anchors": [
+            "for"
+          ],
+          "source_url": "https://stepik.org/lesson/265118/step/1?unit=246067",
+          "theory_steps_read": [
+            1,
+            11,
+            22
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "Цикл for: функция range",
+          "article_anchors": [
+            "range"
+          ],
+          "source_url": "https://stepik.org/lesson/265120/step/1?unit=246069",
+          "theory_steps_read": [
+            1,
+            19
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "Частые сценарии. Часть 1",
+          "article_anchors": [
+            "accumulators",
+            "search"
+          ],
+          "source_url": "https://stepik.org/lesson/1987893/step/1?unit=2029448",
+          "theory_steps_read": [
+            1,
+            11,
+            23
+          ]
+        },
+        {
+          "id": "7.4",
+          "title": "Частые сценарии. Часть 2",
+          "article_anchors": [
+            "accumulators",
+            "search",
+            "state-updates"
+          ],
+          "source_url": "https://stepik.org/lesson/294243/step/1?unit=275922",
+          "theory_steps_read": [],
+          "practice_statements_read": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "7.5",
+          "title": "Цикл while",
+          "article_anchors": [
+            "while",
+            "sentinel"
+          ],
+          "source_url": "https://stepik.org/lesson/265121/step/1?unit=246070",
+          "theory_steps_read": [
+            1,
+            26
+          ]
+        },
+        {
+          "id": "7.6",
+          "title": "Обработка цифр числа",
+          "article_anchors": [
+            "digits",
+            "digits-text"
+          ],
+          "source_url": "https://stepik.org/lesson/265122/step/1?unit=246071",
+          "theory_steps_read": [
+            1,
+            20
+          ]
+        },
+        {
+          "id": "7.7",
+          "title": "break, continue и else",
+          "article_anchors": [
+            "loop-control"
+          ],
+          "source_url": "https://stepik.org/lesson/298794/step/1?unit=280621",
+          "theory_steps_read": [
+            1,
+            14,
+            21
+          ]
+        },
+        {
+          "id": "7.8",
+          "title": "Поиск ошибок и ревью кода",
+          "article_anchors": [
+            "review"
+          ],
+          "source_url": "https://stepik.org/lesson/311433/step/1?unit=293861",
+          "theory_steps_read": [
+            1,
+            2,
+            15
+          ]
+        },
+        {
+          "id": "7.9",
+          "title": "Вложенные циклы. Часть 1",
+          "article_anchors": [
+            "nested"
+          ],
+          "source_url": "https://stepik.org/lesson/298795/step/1?unit=280622",
+          "theory_steps_read": [
+            1,
+            15,
+            19
+          ]
+        },
+        {
+          "id": "7.10",
+          "title": "Вложенные циклы. Часть 2",
+          "article_anchors": [
+            "nested",
+            "dependent-ranges"
+          ],
+          "source_url": "https://stepik.org/lesson/298796/step/1?unit=280623",
+          "theory_steps_read": [],
+          "practice_statements_read": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "questions": 15,
+      "tasks": 5
+    },
+    {
+      "id": "P3",
+      "title": "Строки, списки и функции",
+      "topics": [
+        {
+          "id": "9.1",
+          "title": "Индексация",
+          "article_anchors": [
+            "index"
+          ],
+          "source_url": "https://stepik.org/lesson/284101/step/1?unit=265440",
+          "theory_steps_read": [
+            1,
+            17
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "Срезы",
+          "article_anchors": [
+            "slices"
+          ],
+          "source_url": "https://stepik.org/lesson/302627/step/1?unit=284520",
+          "theory_steps_read": [
+            1,
+            15
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "Методы строк. Часть 1",
+          "article_anchors": [
+            "string-transform"
+          ],
+          "source_url": "https://stepik.org/lesson/296416/step/1?unit=278136",
+          "theory_steps_read": [
+            1,
+            14
+          ]
+        },
+        {
+          "id": "9.4",
+          "title": "Методы строк. Часть 2",
+          "article_anchors": [
+            "string-transform",
+            "string-search"
+          ],
+          "source_url": "https://stepik.org/lesson/303083/step/1?unit=284990",
+          "theory_steps_read": [
+            1,
+            16
+          ]
+        },
+        {
+          "id": "9.5",
+          "title": "Методы строк. Часть 3",
+          "article_anchors": [
+            "string-checks"
+          ],
+          "source_url": "https://stepik.org/lesson/303084/step/1?unit=284991",
+          "theory_steps_read": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "9.6",
+          "title": "Форматирование строк",
+          "article_anchors": [
+            "formatting"
+          ],
+          "source_url": "https://stepik.org/lesson/1209103/step/1?unit=1289613",
+          "theory_steps_read": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "9.7",
+          "title": "Строки в памяти компьютера, таблица символов Unicode",
+          "article_anchors": [
+            "unicode"
+          ],
+          "source_url": "https://stepik.org/lesson/313439/step/1?unit=295959",
+          "theory_steps_read": [
+            1,
+            2,
+            14
+          ]
+        },
+        {
+          "id": "9.8",
+          "title": "Сравнение строк",
+          "article_anchors": [
+            "comparison"
+          ],
+          "source_url": "https://stepik.org/lesson/1402735/step/1?unit=1419697",
+          "theory_steps_read": [
+            1,
+            17
+          ]
+        },
+        {
+          "id": "11.1",
+          "title": "Введение в списки",
+          "article_anchors": [
+            "lists"
+          ],
+          "source_url": "https://stepik.org/lesson/324750/step/1?unit=307926",
+          "theory_steps_read": [
+            1,
+            16
+          ]
+        },
+        {
+          "id": "11.2",
+          "title": "Основы работы со списками",
+          "article_anchors": [
+            "lists",
+            "list-copy",
+            "equality-identity",
+            "deep-copy",
+            "list-inplace",
+            "list-unique"
+          ],
+          "source_url": "https://stepik.org/lesson/296419/step/1?unit=278139",
+          "theory_steps_read": [
+            1,
+            27
+          ]
+        },
+        {
+          "id": "11.3",
+          "title": "Методы списков. Часть 1",
+          "article_anchors": [
+            "list-methods"
+          ],
+          "source_url": "https://stepik.org/lesson/327207/step/1?unit=310501",
+          "theory_steps_read": [
+            1,
+            23
+          ]
+        },
+        {
+          "id": "11.4",
+          "title": "Вывод элементов списка",
+          "article_anchors": [
+            "split-join"
+          ],
+          "source_url": "https://stepik.org/lesson/328948/step/1?unit=312239",
+          "theory_steps_read": [
+            1,
+            19
+          ]
+        },
+        {
+          "id": "11.5",
+          "title": "Методы строк: split(), join()",
+          "article_anchors": [
+            "split-join"
+          ],
+          "source_url": "https://stepik.org/lesson/324755/step/1?unit=307931",
+          "theory_steps_read": [
+            1,
+            18
+          ]
+        },
+        {
+          "id": "11.6",
+          "title": "Методы списков. Часть 2",
+          "article_anchors": [
+            "list-methods",
+            "list-copy"
+          ],
+          "source_url": "https://stepik.org/lesson/324754/step/1?unit=307930",
+          "theory_steps_read": [
+            1,
+            20,
+            28
+          ]
+        },
+        {
+          "id": "11.7",
+          "title": "Списочные выражения",
+          "article_anchors": [
+            "comprehensions",
+            "nested-comprehensions"
+          ],
+          "source_url": "https://stepik.org/lesson/326725/step/1?unit=310010",
+          "theory_steps_read": [
+            1,
+            22
+          ]
+        },
+        {
+          "id": "11.8",
+          "title": "Сортировка списков",
+          "article_anchors": [
+            "sorting",
+            "sorting-algorithms"
+          ],
+          "source_url": "https://stepik.org/lesson/310445/step/1?unit=292748",
+          "theory_steps_read": [
+            1,
+            2,
+            5,
+            8,
+            10
+          ]
+        },
+        {
+          "id": "13.1",
+          "title": "Функции без параметров",
+          "article_anchors": [
+            "functions"
+          ],
+          "source_url": "https://stepik.org/lesson/331750/step/1?unit=315129",
+          "theory_steps_read": [
+            1,
+            15
+          ]
+        },
+        {
+          "id": "13.2",
+          "title": "Функции с параметрами",
+          "article_anchors": [
+            "functions",
+            "function-arguments",
+            "mutable-defaults"
+          ],
+          "source_url": "https://stepik.org/lesson/333525/step/1?unit=316953",
+          "theory_steps_read": [
+            1,
+            21
+          ]
+        },
+        {
+          "id": "13.3",
+          "title": "Локальные и глобальные переменные",
+          "article_anchors": [
+            "scope"
+          ],
+          "source_url": "https://stepik.org/lesson/331753/step/1?unit=315132",
+          "theory_steps_read": [
+            1,
+            9,
+            15
+          ]
+        },
+        {
+          "id": "13.4",
+          "title": "Функции с возвратом значения. Часть 1",
+          "article_anchors": [
+            "return",
+            "function-composition"
+          ],
+          "source_url": "https://stepik.org/lesson/331754/step/1?unit=315133",
+          "theory_steps_read": [
+            1,
+            2,
+            22,
+            24
+          ]
+        },
+        {
+          "id": "13.5",
+          "title": "Функции с возвратом значения. Часть 2",
+          "article_anchors": [
+            "boolean-functions"
+          ],
+          "source_url": "https://stepik.org/lesson/334150/step/1?unit=317559",
+          "theory_steps_read": [
+            1
+          ]
+        },
+        {
+          "id": "13.6",
+          "title": "Функции с возвратом значения. Часть 3",
+          "article_anchors": [
+            "return"
+          ],
+          "source_url": "https://stepik.org/lesson/334314/step/1?unit=317733",
+          "theory_steps_read": [
+            1,
+            9
+          ]
+        }
+      ],
+      "questions": 15,
+      "tasks": 5
+    }
+  ],
+  "source_reading": {
+    "completed_on": "2026-12-09",
+    "ledger": "COURSE_READING.md",
+    "lessons": 38,
+    "theory_steps": 91,
+    "practice_statements": 20,
+    "excluded": "Итоговые работы; остальные практические и тестовые шаги целиком не проходились. Решения не отправлялись."
+  },
+  "editorial_revision": {
+    "updated_on": "2026-12-10",
+    "purpose": "Адресное устранение замечаний аудита и подготовка к локальному импорту; приложение и БД не проверяются этим пакетом.",
+    "post_edit_map": "POST_EDIT_COVERAGE.md",
+    "historical_audit": "INTERVIEW_QUESTION_AUDIT.md",
+    "historical_audit_date": "2026-12-09",
+    "python_checked": "3.14.2"
+  },
+  "editorial_extensions": [
+    {
+      "part_id": "P1",
+      "article_anchors": [
+        "bool-int"
+      ],
+      "role": "Уточнение bool/int и проверки точного типа в согласованной базовой теме."
+    },
+    {
+      "part_id": "P3",
+      "article_anchors": [
+        "equality-identity",
+        "deep-copy",
+        "list-inplace",
+        "list-unique",
+        "mutable-defaults"
+      ],
+      "role": "Уточнения списков и функций; без добавления уроков в перечень из 38."
+    },
+    {
+      "part_id": "P2",
+      "article_anchors": [
+        "extra-loops",
+        "extra-fibonacci",
+        "extra-trailing-zeros",
+        "extra-pair-distance"
+      ],
+      "role": "Дополнительная практика циклов, отдельно от обязательной теории; не новые уроки."
+    }
+  ]
+}

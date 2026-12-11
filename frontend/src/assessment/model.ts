@@ -12,6 +12,7 @@ export function assessmentFailure(error: unknown) {
     if (error.status === 400 && error.code === 'incomplete_answers') return 'incomplete'
     if (error.status === 409 && error.code === 'attempt_already_submitted') return 'conflict'
     if (error.status === 403 && error.code === 'section_read_required') return 'reading'
+    if (error.status === 403 && error.code === 'section_assessment_required') return 'scope'
   }
   return learningFailure(error)
 }
@@ -34,6 +35,21 @@ export type StartState = { kind: 'loading' | 'creating' | 'authentication' | 'no
   { kind: 'error' | 'uncertain'; language: Language; message: string }
 
 type StartApi = { assessment: Pick<ApiClient['assessment'], 'start'>; learning: Pick<ApiClient['learning'], 'article'> }
+
+export function sectionStartApi(api: ApiClient, sectionId: string): StartApi {
+  return {
+    learning: { article: async (topicId, language) => {
+      const item = await api.learning.section(topicId, sectionId, language)
+      if (item.section.section_id !== sectionId || item.assessment_mode !== 'sectioned') throw new Error('Unexpected section')
+      return { topic_id: item.topic_id, title: item.section.title, language: item.language, article_body: item.section.article_body }
+    } },
+    assessment: { start: async (topicId, language) => {
+      const item = await api.assessment.startSection(topicId, sectionId, language)
+      if (item.section_id !== sectionId) throw new Error('Unexpected section attempt')
+      return item
+    } },
+  }
+}
 
 export class StartStore extends Observable<StartState> {
   #api: StartApi
@@ -76,8 +92,8 @@ export class StartStore extends Observable<StartState> {
       if (generation !== this.#generation) return
       const failure = assessmentFailure(error)
       if (failure === 'authentication' || failure === 'not_found') this.publish({ kind: failure, language })
-      else if (failure === 'validation' || failure === 'csrf' || failure === 'reading') {
-        this.publish({ kind: 'ready', title: this.#title, language, message: failure === 'reading' ? text.readFirst : failure === 'csrf' ? text.csrf : text.validation })
+      else if (failure === 'validation' || failure === 'csrf' || failure === 'reading' || failure === 'scope') {
+        this.publish({ kind: 'ready', title: this.#title, language, message: failure === 'scope' ? 'Откройте нужный раздел темы и запустите его отдельный тест.' : failure === 'reading' ? text.readFirst : failure === 'csrf' ? text.csrf : text.validation })
       } else this.publish({ kind: 'uncertain', language, message: text.startUncertain })
     }
   }
@@ -85,7 +101,7 @@ export class StartStore extends Observable<StartState> {
 
 export type AttemptState = { kind: 'loading' | 'sending' | 'checking' | 'authentication' | 'not_found' } |
   { kind: 'pending'; attempt: PendingAttempt; selected: Selection; confirmed: ReadonlySet<string>; canFinish: boolean; index: number; message?: string } |
-  { kind: 'result'; result: Result; topic: { id: string; title: string; language: Language }; notice?: string } |
+  { kind: 'result'; result: Result; topic: { id: string; title: string; language: Language; sectionId?: string; sectionTitle?: string }; notice?: string } |
   { kind: 'error'; message: string } |
   { kind: 'uncertain'; message: string; canRetry: boolean }
 
@@ -120,7 +136,8 @@ export class AttemptStore extends Observable<AttemptState> {
     const notice = this.#conflict ? text.conflict : undefined
     this.invalidate(); this.#clearDraft(); this.#frozen = null; this.#writing = false
     this.publish({ kind: 'result', result,
-      topic: { id: attempt.topic_id, title: attempt.topic_title, language: attempt.submitted_language }, notice })
+      topic: { id: attempt.topic_id, title: attempt.topic_title, language: attempt.submitted_language,
+        ...(attempt.section_id ? { sectionId: attempt.section_id, sectionTitle: attempt.section_title } : {}) }, notice })
   }
   #pending(message?: string) {
     if (this.#draft) this.publish({ kind: 'pending', attempt: this.#draft, selected: this.#selected,

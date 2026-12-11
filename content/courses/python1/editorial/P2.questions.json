@@ -1,0 +1,759 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P2",
+  "questions": [
+    {
+      "id": "P2-Q01",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.1"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о for верны? Выберите все подходящие варианты.",
+        "en": "Which statements about for are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "В for status in [200, 404, 201] переменная получает сами коды по порядку.",
+          "en": "In for status in [200, 404, 201], the variable receives the status values in order."
+        },
+        {
+          "id": "B",
+          "ru": "Любой for автоматически начинает с индекса 0.",
+          "en": "Every for automatically starts at index 0."
+        },
+        {
+          "id": "C",
+          "ru": "Для for обязательно заранее знать число элементов.",
+          "en": "A for loop requires the element count to be known in advance."
+        },
+        {
+          "id": "D",
+          "ru": "Пустой список даёт ноль выполнений тела.",
+          "en": "An empty list executes the body zero times."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A описывает перебор элементов, D — пустой вход. B неверен: первым значением здесь будет 200; нулевое начало относится к range(stop). C неверен: заранее известное количество не является требованием for.",
+        "en": "A describes element traversal and D empty input. B is wrong because the first value here is 200; starting at zero concerns range(stop). C is wrong because a known count is not a requirement of for."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-for",
+          "P2.md#ru-range"
+        ],
+        "en": [
+          "P2.md#en-for",
+          "P2.md#en-range"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q02",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "7.2"
+      ],
+      "stem": {
+        "ru": "Какие числа задаёт range(5, 0, -2)?",
+        "en": "Which numbers does range(5, 0, -2) describe?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "5, 3, 1, 0",
+          "en": "5, 3, 1, 0"
+        },
+        {
+          "id": "B",
+          "ru": "5, 3, 1",
+          "en": "5, 3, 1"
+        },
+        {
+          "id": "C",
+          "ru": "Пустую последовательность",
+          "en": "An empty sequence"
+        },
+        {
+          "id": "D",
+          "ru": "0, 2, 4",
+          "en": "0, 2, 4"
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: начиная с 5 вычитаем 2, пока значение больше 0. A добавляет исключённый предел, который к тому же не достигается шагом -2. C неверен: направление согласовано с границами. D меняет и начало, и направление.",
+        "en": "B: start at 5 and subtract 2 while the value is greater than 0. A adds the excluded stop, which the -2 step does not reach anyway. C is wrong because the direction matches the bounds. D changes both start and direction."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-range"
+        ],
+        "en": [
+          "P2.md#en-range"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q03",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.3",
+        "7.4"
+      ],
+      "stem": {
+        "ru": "Какие решения для счётчика и накопителя корректны? Выберите все подходящие варианты.",
+        "en": "Which choices for counters and accumulators are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Сумму начинают с 0 до цикла.",
+          "en": "Initialize a sum to 0 before the loop."
+        },
+        {
+          "id": "B",
+          "ru": "Произведение начинают с 0, чтобы не пропустить первый множитель.",
+          "en": "Initialize a product to 0 to avoid missing the first factor."
+        },
+        {
+          "id": "C",
+          "ru": "Счётчик всех совпадений обнуляют в начале каждой итерации.",
+          "en": "Reset a count of all matches at the beginning of every iteration."
+        },
+        {
+          "id": "D",
+          "ru": "Счётчик условных событий увеличивают только при выполнении нужного условия.",
+          "en": "Increment a conditional-event counter only when the required condition holds."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A сохраняет сумму обработанной части. D считает только нужные события. B неверен: нулевое произведение останется нулевым; нейтральное начало — 1. C неверен: обнуление в теле стирает предыдущий счёт.",
+        "en": "A preserves the sum of the processed portion. D counts only the required events. B is wrong because a zero product remains zero; the neutral initial value is 1. C is wrong because resetting in the body erases earlier counts."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-accumulators"
+        ],
+        "en": [
+          "P2.md#en-accumulators"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q04",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "7.3",
+        "7.4"
+      ],
+      "stem": {
+        "ru": "Почему a, b = b, a меняет местами значения a = 500 и b = 200, а строки a = b; b = a теряют 500?",
+        "en": "Why does a, b = b, a swap a = 500 and b = 200, while sequential a = b; b = a loses 500?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Python сортирует правую часть по возрастанию.",
+          "en": "Python sorts the right side in ascending order."
+        },
+        {
+          "id": "B",
+          "ru": "Имена после любого присваивания автоматически хранят историю.",
+          "en": "Names automatically keep a history after every assignment."
+        },
+        {
+          "id": "C",
+          "ru": "При обмене правая часть вычисляется до присваиваний; во втором варианте b = a читает уже изменённое a.",
+          "en": "The swap evaluates the right side before assignment; in the second version, b = a reads the already changed a."
+        },
+        {
+          "id": "D",
+          "ru": "Второй вариант вызывает SyntaxError.",
+          "en": "The second version raises SyntaxError."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C объясняет получение пары 200, 500 при обмене и 200, 200 при последовательном обновлении. A неверен: сортировки нет. B неверен: старое значение нужно сохранить явно или получить при вычислении правой части. D неверен: обе последовательные строки синтаксически допустимы.",
+        "en": "C explains 200, 500 after swapping and 200, 200 after sequential updates. A is wrong because no sorting occurs. B is wrong because an old value needs explicit preservation or evaluation on the right side. D is wrong because the sequential statements are valid syntax."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-state-updates"
+        ],
+        "en": [
+          "P2.md#en-state-updates"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q05",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.3",
+        "7.4"
+      ],
+      "stem": {
+        "ru": "В алгоритме двух наибольших замеров повторения учитываются как отдельные наблюдения. Какие утверждения верны? Выберите все подходящие варианты.",
+        "en": "In the two-largest-measurements algorithm, duplicates count as separate observations. Which statements are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "При новом максимуме прежний максимум переносится на второе место.",
+          "en": "A new maximum moves the previous maximum into second place."
+        },
+        {
+          "id": "B",
+          "ru": "Для [120, 200, 200, 80] второе значение обязательно 120.",
+          "en": "For [120, 200, 200, 80], the second value must be 120."
+        },
+        {
+          "id": "C",
+          "ru": "На пустом входе largest и second остаются None.",
+          "en": "Empty input leaves largest and second as None."
+        },
+        {
+          "id": "D",
+          "ru": "Нужно сначала заменить largest, затем сохранить его в second: старое значение сохранится автоматически.",
+          "en": "Replace largest first, then save it into second: the old value is preserved automatically."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A сохраняет правильные два результата, C следует из отсутствия итераций. B неверен: повторный 200 занимает второе место по заданному правилу. D неверен: старый максимум будет потерян; second, largest = largest, duration сначала получает старую правую часть.",
+        "en": "A preserves the correct two results, and C follows from no iterations. B is wrong because the repeated 200 takes second place under the stated rule. D is wrong because the old maximum is lost; second, largest = largest, duration evaluates the old right-side values first."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-state-updates",
+          "P2.md#ru-search"
+        ],
+        "en": [
+          "P2.md#en-state-updates",
+          "P2.md#en-search"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q06",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.5"
+      ],
+      "stem": {
+        "ru": "Какие правила обработки стоп-значения верны для примера с маркером STOP? Выберите все подходящие варианты.",
+        "en": "Which stop-value rules are correct for the example using STOP? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Проверку STOP выполняют до int(token).",
+          "en": "Check STOP before int(token)."
+        },
+        {
+          "id": "B",
+          "ru": "Маркер включают в сумму и количество замеров.",
+          "en": "Include the marker in the measurement sum and count."
+        },
+        {
+          "id": "C",
+          "ru": "Числовой ноль остаётся допустимым замером, если так задано правило.",
+          "en": "Numeric zero remains a valid measurement when the rule permits it."
+        },
+        {
+          "id": "D",
+          "ru": "После break обязательно обрабатываются оставшиеся элементы списка.",
+          "en": "After break, the remaining list elements must be processed."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A предотвращает преобразование нечислового маркера. C отделяет данные от признака завершения. B неверен: маркер не является замером. D неверен: break завершает этот перебор, данные после маркера не обрабатываются.",
+        "en": "A prevents conversion of a nonnumeric marker. C separates data from termination. B is wrong because the marker is not a measurement. D is wrong because break ends this traversal and data after the marker is not processed."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-sentinel"
+        ],
+        "en": [
+          "P2.md#en-sentinel"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q07",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "7.5"
+      ],
+      "stem": {
+        "ru": "При attempt = 0 и limit = 0 сколько раз выполнится тело while attempt < limit?",
+        "en": "With attempt = 0 and limit = 0, how many times does the body of while attempt < limit execute?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Один раз: while всегда сначала выполняет тело.",
+          "en": "Once: while always executes its body first."
+        },
+        {
+          "id": "B",
+          "ru": "Ноль раз: условие ложно до первого шага.",
+          "en": "Zero times: the condition is false before the first step."
+        },
+        {
+          "id": "C",
+          "ru": "Два раза: обе границы включены.",
+          "en": "Twice: both bounds are inclusive."
+        },
+        {
+          "id": "D",
+          "ru": "Бесконечно: limit равен нулю.",
+          "en": "Forever: limit is zero."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: проверка 0 < 0 ложна. A путает порядок проверки и тела. C не следует из строгого сравнения. D неверен: ложное начальное условие немедленно завершает цикл.",
+        "en": "B: 0 < 0 is false. A reverses the order of testing and execution. C does not follow from a strict comparison. D is wrong because an initially false condition terminates the loop immediately."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-while"
+        ],
+        "en": [
+          "P2.md#en-while"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q08",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "7.1",
+        "7.6"
+      ],
+      "stem": {
+        "ru": "Каков порядок цифр при извлечении из числа 420 через % 10 и // 10 и при for digit in \"00420\" соответственно?",
+        "en": "What are the digit orders when extracting from number 420 with % 10 and // 10, and with for digit in \"00420\", respectively?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "4, 2, 0; затем 0, 0, 4, 2, 0.",
+          "en": "4, 2, 0; then 0, 0, 4, 2, 0."
+        },
+        {
+          "id": "B",
+          "ru": "0, 2, 4; затем 0, 0, 4, 2, 0.",
+          "en": "0, 2, 4; then 0, 0, 4, 2, 0."
+        },
+        {
+          "id": "C",
+          "ru": "0, 2, 4; затем 4, 2, 0.",
+          "en": "0, 2, 4; then 4, 2, 0."
+        },
+        {
+          "id": "D",
+          "ru": "4, 2, 0; затем 0, 2, 4.",
+          "en": "4, 2, 0; then 0, 2, 4."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: арифметика берёт последнюю цифру и сокращает число, получая 0, 2, 4; for проходит текст слева направо, сохраняя ведущие нули. A меняет направление арифметического обхода. C теряет нули текста. D неверно задаёт оба направления.",
+        "en": "B: arithmetic takes the final digit and shortens the number, giving 0, 2, 4; for visits text left to right and preserves leading zeros. A reverses the arithmetic direction. C loses the text's leading zeros. D gives both directions incorrectly."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-digits",
+          "P2.md#ru-digits-text"
+        ],
+        "en": [
+          "P2.md#en-digits",
+          "P2.md#en-digits-text"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q09",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "7.6"
+      ],
+      "stem": {
+        "ru": "Почему в подсчёте цифр через while n > 0 нужна отдельная обработка n == 0?",
+        "en": "Why does digit counting with while n > 0 need a separate n == 0 case?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Цикл не выполнится, но запись 0 содержит одну цифру.",
+          "en": "The loop will not run, but the representation 0 contains one digit."
+        },
+        {
+          "id": "B",
+          "ru": "0 % 10 вызывает исключение.",
+          "en": "0 % 10 raises an exception."
+        },
+        {
+          "id": "C",
+          "ru": "abs(0) возвращает None.",
+          "en": "abs(0) returns None."
+        },
+        {
+          "id": "D",
+          "ru": "Ноль хранит все ведущие нули исходной строки.",
+          "en": "Zero stores all leading zeros from the original string."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "rationale": {
+        "ru": "A различает число выполнений цикла и длину записи нуля. B неверен: делитель равен 10, операция допустима. C неверен: модуль нуля равен нулю. D неверен: целое значение не сохраняет ведущие нули.",
+        "en": "A distinguishes the iteration count from the length of zero's representation. B is wrong because the divisor is 10 and the operation is valid. C is wrong because zero's magnitude is zero. D is wrong because an integer does not preserve leading zeros."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-digits"
+        ],
+        "en": [
+          "P2.md#en-digits"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q10",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.7"
+      ],
+      "stem": {
+        "ru": "В каких случаях выполнится else, принадлежащий for? Выберите все подходящие варианты.",
+        "en": "In which cases does an else attached to for execute? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Последовательность пуста, тело не выполнялось.",
+          "en": "The sequence is empty and the body never ran."
+        },
+        {
+          "id": "B",
+          "ru": "На каждом шаге был continue, затем последовательность закончилась.",
+          "en": "Every iteration used continue, then the sequence was exhausted."
+        },
+        {
+          "id": "C",
+          "ru": "В этом for выполнился break.",
+          "en": "A break executed in this for."
+        },
+        {
+          "id": "D",
+          "ru": "Все элементы обработаны без break.",
+          "en": "All elements were processed without break."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A, B и D — обычное исчерпание последовательности без break. continue не подавляет else. C неверен: выход через break пропускает else этого цикла.",
+        "en": "A, B and D are normal exhaustion without break. continue does not suppress else. C is wrong because breaking out skips that loop's else."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-loop-control"
+        ],
+        "en": [
+          "P2.md#en-loop-control"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q11",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.5",
+        "7.7",
+        "7.8"
+      ],
+      "stem": {
+        "ru": "Что нужно проверить, если в while появился continue? Выберите все подходящие варианты.",
+        "en": "What should be checked when a while loop contains continue? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Не пропускается ли обновление состояния, необходимое для завершения.",
+          "en": "Whether a state update needed for termination is skipped."
+        },
+        {
+          "id": "B",
+          "ru": "Вычисляется ли условие while снова после continue.",
+          "en": "Whether the while condition is evaluated again after continue."
+        },
+        {
+          "id": "C",
+          "ru": "Нужно считать continue выходом из всего цикла, как break.",
+          "en": "continue should be treated as exiting the entire loop like break."
+        },
+        {
+          "id": "D",
+          "ru": "Можно считать обновление ниже continue выполненным автоматически.",
+          "en": "An update below continue can be assumed to run automatically."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "rationale": {
+        "ru": "A проверяет прогресс по каждому пути, B — фактический возврат к условию. C неверен: continue не завершает цикл целиком. D неверен: остаток текущего тела пропускается, включая обновления ниже continue.",
+        "en": "A checks progress along every path, and B checks the actual return to the condition. C is wrong because continue does not exit the whole loop. D is wrong because the rest of the current body, including later updates, is skipped."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-while",
+          "P2.md#ru-loop-control",
+          "P2.md#ru-review"
+        ],
+        "en": [
+          "P2.md#en-while",
+          "P2.md#en-loop-control",
+          "P2.md#en-review"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q12",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.8"
+      ],
+      "stem": {
+        "ru": "Какие выводы на ревью алгоритма обоснованы статьёй? Выберите все подходящие варианты.",
+        "en": "Which algorithm-review conclusions are supported by the article? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Конкретный вход с результатом 1 вместо требуемого 2 доказывает дефект результата.",
+          "en": "A concrete input producing 1 instead of the required 2 establishes a result defect."
+        },
+        {
+          "id": "B",
+          "ru": "Любая лишняя проверка кандидата обязательно меняет результат.",
+          "en": "Every unnecessary candidate check must change the result."
+        },
+        {
+          "id": "C",
+          "ru": "Нечитаемое имя переменной само по себе доказывает неверный результат.",
+          "en": "An unclear variable name alone proves an incorrect result."
+        },
+        {
+          "id": "D",
+          "ru": "Сокращение числа кандидатов не обещает фиксированного ускорения в секундах.",
+          "en": "Reducing candidate count does not promise a fixed speedup in seconds."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A опирается на требование и контрпример. D отделяет число операций от измеренного времени. B неверен: лишняя работа может сохранять правильный результат. C неверен: читаемость требует внимания, но не заменяет доказательство ошибки поведения.",
+        "en": "A uses a requirement and counterexample. D separates operation count from measured time. B is wrong because extra work can preserve the correct result. C is wrong because readability deserves attention but does not replace evidence of a behavior defect."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-review"
+        ],
+        "en": [
+          "P2.md#en-review"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q13",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "7.9",
+        "7.10"
+      ],
+      "stem": {
+        "ru": "Внешний for проходит 3 значения, внутренний — 2 для каждого внешнего. Нет условий или выходов. Сколько раз выполняется внутреннее тело?",
+        "en": "An outer for visits 3 values and an inner for visits 2 for each outer value. There are no conditions or exits. How many times does the inner body execute?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "5",
+          "en": "5"
+        },
+        {
+          "id": "B",
+          "ru": "6",
+          "en": "6"
+        },
+        {
+          "id": "C",
+          "ru": "3",
+          "en": "3"
+        },
+        {
+          "id": "D",
+          "ru": "2",
+          "en": "2"
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: внутренний перебор запускается заново трижды, всего 3 * 2. A складывает размеры вместо умножения. C считает только внешние шаги. D считает только один внутренний запуск.",
+        "en": "B: the inner traversal restarts three times, giving 3 * 2. A adds the sizes instead of multiplying. C counts only outer iterations. D counts only one inner traversal."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-nested"
+        ],
+        "en": [
+          "P2.md#en-nested"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q14",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.9",
+        "7.10"
+      ],
+      "stem": {
+        "ru": "В примере каждой пары один раз right перебирается через range(left + 1, len(statuses)). Какие утверждения верны для трёх элементов? Выберите все подходящие варианты.",
+        "en": "In the every-pair-once example, right uses range(left + 1, len(statuses)). Which statements are correct for three elements? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Количество пар по строкам равно 2, 1, 0.",
+          "en": "Pair counts by row are 2, 1, 0."
+        },
+        {
+          "id": "B",
+          "ru": "Внутреннее тело выполняется 9 раз.",
+          "en": "The inner body executes 9 times."
+        },
+        {
+          "id": "C",
+          "ru": "Для отдельного счёта строк row_pairs обнуляют внутри внешнего тела до внутреннего цикла.",
+          "en": "For separate row counts, reset row_pairs in the outer body before the inner loop."
+        },
+        {
+          "id": "D",
+          "ru": "Диапазон обязательно создаёт самосравнения с right == left.",
+          "en": "The range must create self-comparisons with right == left."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A: правые индексы равны 1, 2; затем 2; затем их нет. C обеспечивает независимые значения строк. B неверен: всего три пары, а не произведение 3 на 3. D неверен: старт left + 1 исключает самосравнения.",
+        "en": "A: right indices are 1, 2; then 2; then none. C gives independent row counts. B is wrong because there are three pairs rather than 3 times 3. D is wrong because starting at left + 1 excludes self-comparisons."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-dependent-ranges"
+        ],
+        "en": [
+          "P2.md#en-dependent-ranges"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q15",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "7.7",
+        "7.9",
+        "7.10"
+      ],
+      "stem": {
+        "ru": "Во внутреннем цикле вложенного перебора выполняется break. Какие последствия верны? Выберите все подходящие варианты.",
+        "en": "A break executes in the inner loop of a nested traversal. Which consequences are correct? Select all that apply."
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Оставшиеся элементы этого внутреннего перебора пропускаются.",
+          "en": "The remaining elements of this inner traversal are skipped."
+        },
+        {
+          "id": "B",
+          "ru": "else внутреннего цикла не выполняется.",
+          "en": "The inner loop's else does not execute."
+        },
+        {
+          "id": "C",
+          "ru": "Внешний цикл обязательно завершается этим же break.",
+          "en": "The same break necessarily terminates the outer loop."
+        },
+        {
+          "id": "D",
+          "ru": "Код внешнего тела после внутреннего цикла может продолжить работу.",
+          "en": "Code in the outer body after the inner loop can continue."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A и B — последствия break для ближайшего цикла. D показан сообщением row done в статье. C неверен: внешний цикл требует отдельного условия выхода, если нужно остановить и его.",
+        "en": "A and B are break's effects on the nearest loop. D is demonstrated by row done in the article. C is wrong because the outer loop needs a separate exit condition if it must stop too."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-loop-control",
+          "P2.md#ru-nested"
+        ],
+        "en": [
+          "P2.md#en-loop-control",
+          "P2.md#en-nested"
+        ]
+      }
+    }
+  ]
+}

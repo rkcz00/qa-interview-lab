@@ -1,5 +1,9 @@
 # Объективная практика — QIL-028
 
+## Расширение Python 1: задачи раздела
+
+[Новый sectioned-контракт](SECTIONED_COURSE.md) заменяет ограничение одной задачи только для новых тем: PracticeTask.topic_practice становится FK, nullable section и position задают упорядоченный набор. Условная UNIQUE(topic_practice) при section=NULL сохраняет одну историческую задачу. Gate — Read конкретного раздела и любая submitted-попытка именно его теста; API start адресует конкретный task_id. Старые topic-level start для sectioned возвращают section_assessment_required. Нормализация, лимит 5000, один эталон, snapshot/idempotency/409/ownership/delete сохраняются. Practice участвует в 70% completion среди всех компонентов разделов и не влияет на mastery. Нижеследующая OneToOne/cardinality и topic-gate описывают legacy-режим; старые submissions/ID не переносятся.
+
 Уточнение QIL-033 от 23 ноября 2026 года: утверждены [completion_progress/reset/test flow](PROGRESS_SPEC.md) и [sections](TOPIC_SECTIONS_SPEC.md). Backend QIL-034 реализует generation/reset и участие Practice в отдельном completion_progress; текущий QIL-035 добавляет [Progress/reset UI](COMPLETION_UI.md) без изменения checker/API. Answer/Finish реализован отдельно; QIL-041 добавляет sections и расширяет контентную роль до 13 моделей без изменения Practice API/checker. Immutable snapshot, отдельная PracticeSubmission и независимость от mastery сохраняются. [Границы серверного этапа](COMPLETION_BACKEND.md).
 
 Статус: требования и API согласованы пользователем 19 ноября 2026 года в QIL-028. Backend принят в QIL-029; Practice UI реализован в QIL-030, полный ручной PostgreSQL/Playwright-прогон — PASS. [Backend](PRACTICE_BACKEND.md), [UI и runner](PRACTICE_UI.md). На исходном commit `60a01aa` моделей и endpoints Practice нет. Успешный CI документации не является приёмкой функциональности.

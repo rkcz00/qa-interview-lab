@@ -24,6 +24,8 @@ import { useAutomaticRead } from './useAutomaticRead.ts'
 import { PracticeEntry } from '../practice/PracticeEntry.tsx'
 import { SectionNavigation } from './SectionNavigation.tsx'
 import { InterviewerQuestionsBlock } from '../interviewer/InterviewerQuestions.tsx'
+import { InlineText, MarkdownArticle } from './MarkdownArticle.tsx'
+import { SectionPracticeList } from '../practice/SectionPracticeList.tsx'
 
 interface Props {
   location: LearningLocation
@@ -66,9 +68,10 @@ export default function LearningApplication({ location, hash, navigate, requireL
     !read.pending && !read.retryRequired && !read.complete && read.sections[sectionId] === null, saveRead)
   const expired = useCallback(() => requireLogin(destination), [requireLogin, destination])
   const sections = matches ? content.topic.sections : []
+  const sectioned = matches && content.topic.assessment_mode === 'sectioned'
   const validLegacy = !sectionId && sectionFromHash(hash)
   const invalidAnchor = Boolean(hash && (!sectionId ? !validLegacy || !sections.some(section => section.section_id === validLegacy) :
-    hash !== '#section-' + sectionId))
+    hash !== '#section-' + sectionId && !(sectioned && /^#md-/u.test(hash))))
 
   useEffect(() => {
     let active = true
@@ -107,7 +110,7 @@ export default function LearningApplication({ location, hash, navigate, requireL
     content.kind === 'not_found' ? notFound : location.topicId === null ? text.catalog : sectionId ? text.section : text.topic
   const sectionNavigation = matches ? <SectionNavigation sections={sections} location={location} navigate={navigate}
     phases={Object.fromEntries(sections.map(section => [section.section_id, reads.phase(content.topic.topic_id, section.section_id)]))} compact={sectionId !== null} /> : undefined
-  return <AppShell navigate={navigate} canLogout={authentication.kind === 'authenticated'} topicId={location.topicId} materialLanguage={location.language}
+  return <AppShell className={sectionId ? 'section-reader-page' : ''} navigate={navigate} canLogout={authentication.kind === 'authenticated'} topicId={location.topicId} materialLanguage={location.language}
     sectionNavigation={sectionId ? sectionNavigation : undefined}>
     {location.topicId !== null && <p><NavigationLink to={learningDestination({ topicId: null, language: location.language })} navigate={navigate}>{text.back}</NavigationLink></p>}
     {!authorized && authentication.kind !== 'error' && <LoadingState message={ru.checking} />}
@@ -140,7 +143,7 @@ export default function LearningApplication({ location, hash, navigate, requireL
             {content.article.next_section_id && <NavigationLink to={learningDestination(location, content.article.next_section_id)} navigate={navigate}>{text.nextSection}</NavigationLink>}
           </nav>}
           {content.article && <article className="learning-card reader-section" aria-labelledby={'section-' + sectionId} lang={location.language}>
-            <div className="article-body" lang={location.language}>{content.article.section.article_body}</div>
+            <div className="article-body" lang={location.language}>{sectioned ? <MarkdownArticle source={content.article.section.article_body} /> : content.article.section.article_body}</div>
             <span ref={marker} className="article-end" data-section-id={sectionId ?? undefined} aria-hidden="true" />
           </article>}
           <section className="reading-card" aria-label={text.readHeading}>
@@ -159,16 +162,18 @@ export default function LearningApplication({ location, hash, navigate, requireL
           </section>
           <section className="learning-card glossary" aria-labelledby="terms-heading">
             <h3 id="terms-heading">{text.terms}</h3>
-            <dl lang={location.language}>{content.terms.map(term => <div key={term.term_id}><dt>{term.name}</dt><dd>{term.definition}</dd></div>)}</dl>
+            <dl lang={location.language}>{content.terms.map(term => <div key={term.term_id}><dt>{term.name}</dt><dd>{sectioned ? <InlineText text={term.definition} /> : term.definition}</dd></div>)}</dl>
           </section>
         </section>
-        <section className="learning-stage assessment-entry" aria-labelledby="test-stage-heading">
+        {(!sectioned || sectionId) && <section className="learning-stage assessment-entry" aria-labelledby="test-stage-heading">
           <h2 id="test-stage-heading">{text.test}</h2>
-          {read.kind === 'ready' && !read.complete && <Notice tone="info">{text.sectionReadRequired}</Notice>}
-          <NavigationLink to={assessmentDestination({ kind: 'start', id: content.topic.topic_id, language: 'ru' })} navigate={navigate} className="ui-button ui-button--primary">{assessmentRu.entry}</NavigationLink>
-        </section>
-        <PracticeEntry key={content.topic.topic_id} topicId={content.topic.topic_id} language={location.language} navigate={navigate} expired={expired}
-          refreshKey={read.kind === 'ready' ? String(read.complete) : read.kind} />
+          {read.kind === 'ready' && (sectioned ? !read.sections[sectionId!] : !read.complete) && <Notice tone="info">{sectioned ? 'Сначала прочитайте этот раздел до конца.' : text.sectionReadRequired}</Notice>}
+          <NavigationLink to={assessmentDestination({ kind: 'start', id: content.topic.topic_id, language: 'ru', ...(sectioned && sectionId ? { sectionId } : {}) })} navigate={navigate} className="ui-button ui-button--primary">{sectioned ? 'Пройти тест раздела' : assessmentRu.entry}</NavigationLink>
+        </section>}
+        {sectioned ? sectionId ? <SectionPracticeList topicId={content.topic.topic_id} sectionId={sectionId} language={location.language} navigate={navigate} expired={expired}
+          refreshKey={read.kind === 'ready' ? String(read.sections[sectionId]) : read.kind} /> : <p className="help-text">Откройте раздел: после статьи доступны его собственный тест и практические задачи.</p> :
+          <PracticeEntry key={content.topic.topic_id} topicId={content.topic.topic_id} language={location.language} navigate={navigate} expired={expired}
+            refreshKey={read.kind === 'ready' ? String(read.complete) : read.kind} />}
         <InterviewerQuestionsBlock key={'interviewer-' + content.topic.topic_id} topicId={content.topic.topic_id} language={interviewerUi.language}
           expanded={interviewerUi.expanded} choose={language => updateInterviewer({ language })}
           expand={expanded => updateInterviewer({ expanded })} expired={expired} />

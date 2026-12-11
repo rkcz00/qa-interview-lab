@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { buttonState, noticeRole } from '../src/ui/presentation.ts'
 
@@ -35,15 +36,25 @@ test('the shared stylesheet resolves all tokens from one imported palette and sc
   for (const match of styles.matchAll(/var\((--[\w-]+)\)/g)) assert.ok(values.has(match[1]), `Undefined token ${match[1]}`)
 })
 
-test('approved Soft Neutral palette and article font have no warm background or external font dependency', () => {
+test('approved palette and reader typography use licensed local Roboto without changing shell fonts', () => {
   assert.equal(values.get('--color-page'), '#f5f7fa')
   assert.equal(values.get('--color-text'), '#2d353d')
   assert.equal(values.get('--color-accent'), '#356b78')
-  assert.equal(values.get('--font-article-family'), "'Segoe UI', Arial, sans-serif")
-  assert.equal(values.get('--font-article'), '1.25rem')
-  assert.equal(values.get('--line-reading'), '1.85')
-  assert.equal(values.get('--measure-reading'), '57ch')
-  assert.doesNotMatch(styles + tokens, /https?:|@font-face/)
+  assert.equal(values.get('--font-family'), "'Segoe UI', Arial, sans-serif")
+  assert.equal(values.get('--font-heading'), "Georgia, 'Times New Roman', serif")
+  assert.equal(values.get('--font-article-family'), "'Roboto', Arial, sans-serif")
+  assert.equal(values.get('--font-article'), '1rem')
+  assert.equal(values.get('--line-reading'), '1.6')
+  assert.equal(values.get('--measure-reading'), '63.875rem')
+  assert.doesNotMatch(styles + tokens, /https?:/)
+  assert.match(styles, /src: url\('\/fonts\/roboto\/Roboto-Variable\.ttf'\)/)
+  assert.match(styles, /font-weight: 100 900/)
+  const font = readFileSync(new URL('../public/fonts/roboto/Roboto-Variable.ttf', import.meta.url))
+  const source = JSON.parse(readFileSync(new URL('../public/fonts/roboto/SOURCE.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''))
+  assert.equal(font.readUInt32BE(0), 0x00010000)
+  assert.equal(createHash('sha256').update(font).digest('hex'), source.font_sha256)
+  assert.equal(source.source_repository, 'https://github.com/google/fonts')
+  assert.match(readFileSync(new URL('../public/fonts/roboto/OFL.txt', import.meta.url), 'utf8'), /SIL OPEN FONT LICENSE Version 1\.1/)
 })
 
 for (const [foreground, background, minimum] of [
@@ -52,6 +63,7 @@ for (const [foreground, background, minimum] of [
   ['muted', 'disabled', 4.5], ['surface', 'accent', 4.5], ['surface', 'accent-hover', 4.5],
   ['accent', 'accent-soft', 4.5], ['error', 'error-bg', 4.5], ['success', 'success-bg', 4.5],
   ['on-accent', 'accent', 4.5], ['disabled-text', 'disabled', 4.5], ['warning', 'warning-bg', 4.5], ['code-text', 'code', 4.5],
+  ['inline-text', 'inline-bg', 4.5], ['inline-border', 'inline-bg', 3],
   ['control-border', 'surface', 3], ['focus', 'page', 3], ['focus', 'surface', 3],
 ] as const) {
   test(`contrast: ${foreground} on ${background} reaches ${minimum}:1`, () => {

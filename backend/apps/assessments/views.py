@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import UnsupportedMediaType, ValidationError
 
-from apps.learning.models import Topic, TopicSection, TopicStatus
+from apps.learning.models import AssessmentMode, Topic, TopicSection, TopicStatus
 from apps.learning.serializers import language_from_query
 from config.api import authentication_required, error_response, method_not_allowed, parse_json_payload, pk_from_path
 
@@ -15,7 +15,7 @@ from .attempts import IncompleteAnswers, build_snapshot, grade_initial_snapshot,
 from .completion import completion_progress
 from .models import Attempt, AttemptStatus, TopicProgress
 from .progress import progress_after_read, user_progress
-from .reading import SectionReadRequired, public_reading, reading_snapshot, require_topic_read, save_section_read
+from .reading import SectionReadRequired, public_reading, reading_snapshot, require_section_read, require_topic_read, save_section_read
 from .progress_state import (
     ProgressWriteError, generation_from_request, progress_transaction, require_generation, reset_progress,
 )
@@ -92,10 +92,25 @@ def start_attempt(request, topic_id):
     topic = get_object_or_404(topics, pk=pk_from_path(topic_id), status=TopicStatus.PUBLISHED)
     require_generation(request, request.progress_state)
     data = _request_data(request, StartAttemptSerializer)
+    if topic.assessment_mode == AssessmentMode.SECTIONED:
+        return error_response("section_assessment_required", "Start the test of a specific section.", 403)
     require_topic_read(request.user.pk, topic.pk)
     attempt = Attempt.objects.create(user_id=request.user.pk, topic=topic, content_snapshot=build_snapshot(topic))
     payload = PendingAttemptSerializer(attempt, context={"language": data["language"]}).data
     return JsonResponse({"data": payload}, status=201)
+
+
+@_learner_endpoint("POST")
+@progress_transaction
+def start_section_attempt(request, topic_id, section_id):
+    topic = get_object_or_404(Topic.objects.select_for_update(), pk=pk_from_path(topic_id),
+        status=TopicStatus.PUBLISHED, assessment_mode=AssessmentMode.SECTIONED)
+    section = get_object_or_404(TopicSection, pk=pk_from_path(section_id), topic=topic, status=TopicStatus.PUBLISHED)
+    require_generation(request, request.progress_state)
+    data = _request_data(request, StartAttemptSerializer)
+    require_section_read(request.user.pk, section)
+    attempt = Attempt.objects.create(user_id=request.user.pk, topic=topic, section=section, content_snapshot=build_snapshot(topic, section))
+    return JsonResponse({"data": PendingAttemptSerializer(attempt, context={"language": data["language"]}).data}, status=201)
 
 
 @_learner_endpoint("GET")

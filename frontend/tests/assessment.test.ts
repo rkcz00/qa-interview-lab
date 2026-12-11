@@ -27,6 +27,7 @@ const failure = (status: number, code: string) => new ApiError({ status, code, k
 function mock() {
   const calls: { method: string; language?: Language; body?: string }[] = []
   const api: ApiClient['assessment'] = {
+    startSection: async () => { throw new Error('Legacy test must not start a section attempt') },
     start: async (_id, language) => { calls.push({ method: 'start', language }); return pending(language) },
     get: async (_id, language = 'ru') => { calls.push({ method: 'get', language }); return pending(language) },
     submit: async (_id, language, answers) => { calls.push({ method: 'submit', language, body: JSON.stringify(answers) }); return submitted() },

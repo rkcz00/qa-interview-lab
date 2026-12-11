@@ -1,5 +1,9 @@
 # Разделы Topic и прогресс чтения — QIL-042
 
+## Дополнение Python 1
+
+[Разделовые тесты и несколько задач](SECTIONED_COURSE.md) расширяют допуск для новых sectioned-тем: достаточно чтения именно выбранного раздела; для его Practice требуется также любая собственная submitted-попытка его теста. Для legacy по-прежнему требуется Read всей темы. Новые Question/Attempt получают явный nullable section FK; прежние строки остаются NULL. TopicReading и SectionArticle нового режима добавляют assessment_mode=sectioned. Отдельные reader URL, общий RU/EN section Read, hidden/0×0/pending защита, reset и provenance сохраняются; старый Article GET остаётся совместимой сборкой. Новый Markdown-reader не использует доверенный HTML.
+
 Статус: контракт QIL-042 утверждён 27 ноября 2026 года. QIL-043 реализует TopicSectionProgress, новые endpoints, ограничения start, reset и проверку provenance; [границы backend и миграции](SECTION_PROGRESS_BACKEND.md). Совместимый длинный reader заменён в QIL-044 оглавлением и отдельным reader каждого раздела; [реализация и проверки UI](SECTION_READER_UI.md). Сквозная приёмка QIL-045 остаётся NOT_IMPLEMENTED. Реализованная версия QIL-041 и её проверки сохранены отдельно в разделе 7; они не доказывают новое поведение.
 
 Основания: [PRD](PRD.md), [архитектура](ARCHITECTURE.md), [прогресс и test flow](PROGRESS_SPEC.md), [QA](QA_STRATEGY.md), [backlog](BACKLOG.md). Этот контракт заменяет прежние правила единого reader, topic-level Read и неизменности mastery при добавлении раздела. Уточнение допуска к новому Practice start имеет приоритет над прежними `TopicProgress.article_read_at`/`practice_locked` для непрочитанной статьи в [PRACTICE_SPEC](PRACTICE_SPEC.md#5-доступ-snapshot-и-конкурентность): остальные Practice JSON, snapshot, submit/delete и ownership не меняются.

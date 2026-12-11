@@ -29,6 +29,14 @@ class TopicPracticeAdmin(PracticeContentAdmin):
 
 
 class TaskForm(RevisionForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["position"].required = False
+
+    def clean_position(self):
+        value = self.cleaned_data.get("position")
+        return 10 if value is None else value
+
     confirm_expected_answer = forms.BooleanField(
         required=False, label="Подтверждаю намеренный пустой эталон",
         help_text="При редактировании Published с пустым эталоном требуется подтверждение.",
@@ -61,8 +69,12 @@ class PracticeTaskAdmin(PracticeContentAdmin):
     form = TaskForm
     topic_path = "topic_practice__topic"
     readonly_fields = ("status", "created_at", "updated_at")
-    list_display = ("id", "topic_practice", "status", "source_type", "updated_at")
+    list_display = ("id", "topic_practice", "section", "position", "status", "source_type", "updated_at")
     actions = ("publish_selected", "unpublish_selected")
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        return (*fields, "section") if obj is not None else fields
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
         if db_field.name in {"expected_answer", "source_text", "input_data", "environment", "output_spec"}:

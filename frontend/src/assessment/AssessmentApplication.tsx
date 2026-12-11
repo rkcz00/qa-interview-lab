@@ -6,7 +6,7 @@ import type { Destination } from '../auth/routing.ts'
 import { SessionStore } from '../auth/session.ts'
 import { ru } from '../auth/texts.ts'
 import { formatPercentage } from './answers.ts'
-import { AttemptStore, StartStore } from './model.ts'
+import { AttemptStore, StartStore, sectionStartApi } from './model.ts'
 import { AnswerPointerGuard } from './answerPointer.ts'
 import { assessmentDestination } from './routing.ts'
 import type { AssessmentLocation } from './routing.ts'
@@ -20,6 +20,8 @@ import { LoadingState } from '../ui/LoadingState.tsx'
 import { notifyProgressChanged } from '../ui/OverviewContext.tsx'
 import { PracticeEntry } from '../practice/PracticeEntry.tsx'
 import type { Language } from '../api/types.ts'
+import { SectionPracticeList } from '../practice/SectionPracticeList.tsx'
+import { learningDestination } from '../learning/routing.ts'
 
 interface Props {
   location: AssessmentLocation
@@ -37,7 +39,8 @@ function FocusedNotice({ message }: { message: string }) {
 }
 
 function StartScreen({ location, navigate, articleLink, expired }: Props & { expired: () => void }) {
-  const [store] = useState(() => new StartStore(api, location.id))
+  const sectionId = location.kind === 'start' ? location.sectionId : undefined
+  const [store] = useState(() => new StartStore(sectionId ? sectionStartApi(api, sectionId) : api, location.id))
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot)
   const heading = usePageHeadingFocus(state.kind === 'ready' || state.kind === 'not_found')
   useEffect(() => { void store.load(location.language) }, [store, location.language])
@@ -47,23 +50,26 @@ function StartScreen({ location, navigate, articleLink, expired }: Props & { exp
     if (state.kind === 'started') navigate(assessmentDestination({ kind: 'attempt', id: state.attemptId, language: state.language }))
   }, [state, expired, navigate])
   const locked = state.kind === 'creating' || state.kind === 'uncertain' || state.kind === 'started'
+  const ready = state.kind === 'ready' && state.language === location.language
+  const changingLanguage = state.language !== location.language && !locked
   return <>
-    <p><NavigationLink to={articleLink(location.id)} navigate={navigate}>{text.back}</NavigationLink></p>
+    <p><NavigationLink to={sectionId ? learningDestination({ topicId: location.id, sectionId, language: location.language }) : articleLink(location.id)} navigate={navigate}>{text.back}</NavigationLink></p>
     <h1 tabIndex={-1} ref={heading}>{state.kind === 'not_found' ? text.notFound : text.prepare}</h1>
-    {state.kind === 'ready' && <h2 lang={state.language}>{state.title}</h2>}
+    {ready && <h2 lang={state.language}>{state.title}</h2>}
     {state.kind !== 'not_found' && <>
       <LanguageSelector name="test-language" legend={text.language} language={location.language} disabled={locked}
         choose={language => navigate(assessmentDestination({ ...location, language }))} />
       <p className="help-text">{text.languageHelp}</p>
     </>}
-    {(state.kind === 'loading' || state.kind === 'authentication') && <LoadingState message={text.loading} />}
+    {(state.kind === 'loading' || state.kind === 'authentication' || changingLanguage) && <LoadingState message={text.loading} />}
     {state.kind === 'not_found' && <Notice>{text.notFoundHelp}</Notice>}
-    {state.kind === 'ready' && <>
+    {ready && <>
       <p>{text.startHelp}</p>
-      {state.message && <FocusedNotice message={state.message} />}
-      <Button onClick={() => { void store.start() }}>{text.begin}</Button>
+      {state.message && <FocusedNotice message={sectionId && state.message === text.readFirst ? 'Сначала прочитайте этот раздел до конца.' : state.message} />}
     </>}
-    {state.kind === 'creating' && <><LoadingState message={text.beginning} /><Button busy>{text.beginning}</Button></>}
+    {state.kind === 'creating' && <LoadingState message={text.beginning} />}
+    {['loading', 'ready', 'creating', 'started'].includes(state.kind) &&
+      <Button disabled={!ready} busy={state.kind === 'creating'} onClick={() => { void store.start() }}>{state.kind === 'creating' ? text.beginning : text.begin}</Button>}
     {state.kind === 'error' && <><FocusedNotice message={state.message} /><Button variant="secondary" onClick={() => { void store.load(location.language) }}>{text.retryLoad}</Button></>}
     {state.kind === 'uncertain' && <><FocusedNotice message={state.message} /><Button onClick={() => { void store.start(true) }}>{text.newAttempt}</Button></>}
   </>
@@ -165,6 +171,7 @@ function AttemptScreen({ location, navigate, articleLink, articleLanguage, expir
     </>}
     {state.kind === 'result' && <section aria-label={text.result}>
       <h2 className="result-topic" lang={state.topic.language}>{state.topic.title}</h2>
+      {state.topic.sectionTitle && <p lang={state.topic.language}>{state.topic.sectionTitle}</p>}
       {state.notice && <Notice tone="info">{state.notice}</Notice>}
       <dl className="result-summary">
         <div><dt>{text.correctCount}</dt><dd>{state.result.correct_count}</dd></div>
@@ -172,10 +179,11 @@ function AttemptScreen({ location, navigate, articleLink, articleLanguage, expir
         <div><dt>{text.percentage}</dt><dd>{formatPercentage(state.result.percentage)}</dd></div>
       </dl>
       <div className="assessment-actions">
-        <NavigationLink to={articleLink(state.topic.id)} navigate={navigate} className="ui-button ui-button--secondary">{text.back}</NavigationLink>
+        <NavigationLink to={state.topic.sectionId ? learningDestination({ topicId: state.topic.id, sectionId: state.topic.sectionId, language: articleLanguage(state.topic.id) }) : articleLink(state.topic.id)} navigate={navigate} className="ui-button ui-button--secondary">{text.back}</NavigationLink>
         <NavigationLink to="/progress" navigate={navigate} className="ui-button ui-button--primary">{text.openProgress}</NavigationLink>
       </div>
-      <PracticeEntry topicId={state.topic.id} language={articleLanguage(state.topic.id)} navigate={navigate} expired={expired} />
+      {state.topic.sectionId ? <SectionPracticeList topicId={state.topic.id} sectionId={state.topic.sectionId} language={articleLanguage(state.topic.id)} navigate={navigate} expired={expired} /> :
+        <PracticeEntry topicId={state.topic.id} language={articleLanguage(state.topic.id)} navigate={navigate} expired={expired} />}
     </section>}
   </>
 }

@@ -228,6 +228,7 @@ export function createApiClient(options: ApiClientOptions) {
       interviewerQuestions: (topicId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/interviewer-questions/`, language), 200, decode.interviewerQuestions),
     },
     assessment: {
+      startSection: (topicId: string, sectionId: string, language: Language) => post(`topics/${pathId(topicId)}/sections/${pathId(sectionId)}/attempts/`, { language }, 201, decode.pendingAttempt, true),
       start: (topicId: string, language: Language) => post(`topics/${pathId(topicId)}/attempts/`, { language }, 201, decode.pendingAttempt, true),
       get: (attemptId: string, language?: Language) => request(localized(`attempts/${pathId(attemptId)}/`, language), 200, decode.attempt, undefined, undefined, undefined, progressEpoch),
       submit: (attemptId: string, language: Language, answers: readonly Answer[]) => post(
@@ -259,6 +260,9 @@ export function createApiClient(options: ApiClientOptions) {
       },
     },
     practice: {
+      sectionTasks: (topicId: string, sectionId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/sections/${pathId(sectionId)}/practice/`, language), 200, decode.sectionPractice, undefined, undefined, undefined, progressEpoch),
+      previewTask: (topicId: string, sectionId: string, taskId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/sections/${pathId(sectionId)}/practice/${pathId(taskId)}/`, language), 200, decode.practicePreview, undefined, undefined, undefined, progressEpoch),
+      startTask: (topicId: string, sectionId: string, taskId: string, language: Language) => post(`topics/${pathId(topicId)}/sections/${pathId(sectionId)}/practice/${pathId(taskId)}/submissions/`, { language }, 201, decode.pendingPractice, true),
       preview: (topicId: string, language?: Language) => request(localized(`topics/${pathId(topicId)}/practice/`, language), 200, decode.practicePreview),
       start: (topicId: string, language: Language) => post(`topics/${pathId(topicId)}/practice/submissions/`, { language }, 201, decode.pendingPractice, true),
       get: (submissionId: string, language?: Language) => request(localized(`practice-submissions/${pathId(submissionId)}/`, language), 200, decode.practiceSubmission, undefined, undefined, undefined, progressEpoch),

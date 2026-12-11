@@ -143,7 +143,8 @@ def test_additive_migration_keeps_existing_content_attempts_and_progress():
     assert connection.settings_dict['NAME'].startswith('test_qil006_')
     executor = MigrationExecutor(connection)
     latest = executor.loader.graph.leaf_nodes()
-    previous = [node for node in latest if node[0] != 'learning'] + [('learning', '0003_topic_sections')]
+    previous = [node for node in latest if node[0] not in {'learning','assessments','practice'}] + [
+        ('learning','0003_topic_sections'),('assessments','0005_topic_section_progress'),('practice','0001_initial')]
     executor.migrate(previous)
     try:
         old = MigrationExecutor(connection).loader.project_state(previous).apps
@@ -163,13 +164,16 @@ def test_additive_migration_keeps_existing_content_attempts_and_progress():
                    ('assessments', 'TopicProgress'), ('assessments', 'TopicSectionProgress'), ('assessments', 'Attempt'), ('practice', 'PracticeSubmission')]
 
         def fingerprints(apps):
-            return {key: hashlib.sha256(json.dumps(list(apps.get_model(*key).objects.order_by('pk').values()), sort_keys=True, default=str).encode()).hexdigest()
+            return {key: hashlib.sha256(json.dumps(list(apps.get_model(*key).objects.order_by('pk').values(
+                        *[field.attname for field in old.get_model(*key)._meta.concrete_fields])), sort_keys=True, default=str).encode()).hexdigest()
                     for key in tracked}
 
         before = fingerprints(old)
         MigrationExecutor(connection).migrate(latest)
         new = MigrationExecutor(connection).loader.project_state(latest).apps
         assert fingerprints(new) == before
+        assert new.get_model('learning','Topic').objects.get(pk=topic.pk).assessment_mode=='legacy_topic'
+        assert new.get_model('assessments','Attempt').objects.get().section_id is None
         assert new.get_model('learning', 'InterviewerQuestion').objects.count() == 0
         assert new.get_model('learning', 'InterviewerQuestionTranslation').objects.count() == 0
     finally:

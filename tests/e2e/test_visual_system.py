@@ -119,7 +119,7 @@ def test_long_bilingual_article_wraps_without_transforming_text_or_focus(auth_pa
         check(response.status == 200, "Article oracle must be the real learner API")
         body = response.json()["data"]["article_body"]
         check(article.text_content() == body, "Article text, paragraphs and URL must remain exactly as provided by API")
-        check(article.evaluate("element => { const s = getComputedStyle(element); return s.whiteSpace === 'pre-wrap' && s.overflowWrap === 'anywhere' && parseFloat(s.lineHeight) / parseFloat(s.fontSize) >= 1.7 && element.scrollWidth <= element.clientWidth }"),
+        check(article.evaluate("element => { const s = getComputedStyle(element); return s.whiteSpace === 'pre-wrap' && s.overflowWrap === 'anywhere' && Math.abs(parseFloat(s.lineHeight) / parseFloat(s.fontSize) - 1.6) < .002 && element.scrollWidth <= element.clientWidth }"),
               "Long text needs preserved paragraphs, wrapping and readable line spacing")
         fits(page)
         if language == "en":

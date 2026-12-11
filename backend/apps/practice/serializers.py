@@ -51,7 +51,17 @@ class PublicTaskSerializer(serializers.Serializer):
     answer_max_length = serializers.IntegerField(read_only=True)
 
 
-class PendingPracticeSerializer(serializers.Serializer):
+class SectionSubmissionSerializer(serializers.Serializer):
+    def to_representation(self, instance):
+        payload = super().to_representation(instance)
+        snapshot = instance.task_snapshot
+        if "section_id" in snapshot:
+            language = self.context.get("language") or instance.submitted_language
+            payload.update(section_id=snapshot["section_id"], section_title=snapshot["section_titles"][language])
+        return payload
+
+
+class PendingPracticeSerializer(SectionSubmissionSerializer):
     submission_id = serializers.CharField(source="pk", read_only=True)
     topic_id = serializers.CharField(source="task_snapshot.topic_id", read_only=True)
     task_id = serializers.CharField(read_only=True)
@@ -72,7 +82,7 @@ class PendingPracticeSerializer(serializers.Serializer):
         return PublicTaskSerializer(public).data
 
 
-class SubmittedPracticeSerializer(serializers.Serializer):
+class SubmittedPracticeSerializer(SectionSubmissionSerializer):
     submission_id = serializers.CharField(source="pk", read_only=True)
     topic_id = serializers.CharField(source="task_snapshot.topic_id", read_only=True)
     task_id = serializers.CharField(read_only=True)

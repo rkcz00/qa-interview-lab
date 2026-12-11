@@ -32,11 +32,17 @@ def test_answer_double_click_back_edit_language_focus_and_explicit_finish(auth_p
     options.nth(0).check()
     options.nth(1).check()
     following.click()
+    expect(page.locator('.question-card legend')).to_have_text('Вопрос 2 из 3')
+    expect(page.locator('.question-card h2')).to_be_focused()
     options.nth(0).check()
     following.click()
+    expect(page.locator('.question-card legend')).to_have_text('Вопрос 3 из 3')
+    expect(page.locator('.question-card h2')).to_be_focused()
     options.nth(0).check()
     previous.click()
+    expect(page.locator('.question-card legend')).to_have_text('Вопрос 2 из 3')
     previous.click()
+    expect(page.locator('.question-card legend')).to_have_text('Вопрос 1 из 3')
     page.evaluate("""() => {
         const heading = document.querySelector('.question-card h2');
         const answer = document.querySelector('.question-navigation button:nth-child(2)');

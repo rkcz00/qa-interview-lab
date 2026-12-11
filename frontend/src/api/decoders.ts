@@ -2,7 +2,7 @@ import type {
   Account, Article, SectionsArticle, TopicSection, Attempt, ErrorEnvelope, ErrorFields, Language, PendingAttempt,
   Progress, PublicChoice, PublicQuestion, Result, SubmittedAttempt, Term, TopicSummary,
   PracticePreview, PendingPractice, SubmittedPractice, PracticeSubmission, PublicPracticeTask, PracticeNormalization, PracticeBlock,
-  ActivityStatus, CompletionProgress, ResetProgress, TopicCompletion,
+  ActivityStatus, CompletionProgress, ResetProgress, TopicCompletion, SectionCompletion, SectionPractice,
   ReadingState, TopicReading, SectionArticle, SectionRead, SectionReadSummary, InterviewerQuestion, InterviewerQuestions,
 } from './types.ts'
 
@@ -24,6 +24,17 @@ function object(value: unknown, required: string[], optional: string[] = []) {
   if (required.some(key => !Object.hasOwn(item, key)) ||
       Object.keys(item).some(key => !required.includes(key) && !optional.includes(key))) throw new ContractError()
   return item
+}
+
+function sectionedMode(item: Record<string, unknown>): { assessment_mode?: 'sectioned' } {
+  if (!Object.hasOwn(item, 'assessment_mode')) return {}
+  if (item.assessment_mode !== 'sectioned') throw new ContractError()
+  return { assessment_mode: 'sectioned' }
+}
+function scope(item: Record<string, unknown>): { section_id?: string; section_title?: string } {
+  if (!Object.hasOwn(item, 'section_id') && !Object.hasOwn(item, 'section_title')) return {}
+  if (!Object.hasOwn(item, 'section_id') || !Object.hasOwn(item, 'section_title')) throw new ContractError()
+  return { section_id: sectionId(item.section_id), section_title: text(item.section_title) }
 }
 
 function text(value: unknown): string {
@@ -151,16 +162,16 @@ function sectionSummary(value: unknown): SectionReadSummary {
   return { section_id: sectionId(item.section_id), position, title, read_at: readDate(item.read_at) }
 }
 export function topicReading(value: unknown): TopicReading {
-  const item = object(value, ['topic_id', 'title', 'language', 'progress_generation', 'reading', 'sections'])
+  const item = object(value, ['topic_id', 'title', 'language', 'progress_generation', 'reading', 'sections'], ['assessment_mode'])
   const sections = arrayOf(sectionSummary)(item.sections), reading = readingState(item.reading)
   if (sections.length !== reading.total_sections || new Set(sections.map(row => row.section_id)).size !== sections.length ||
       sections.filter(row => row.read_at !== null).length !== reading.read_sections ||
       sections.some((row, index) => index > 0 && row.position <= sections[index - 1].position)) throw new ContractError()
   return { topic_id: sectionId(item.topic_id), title: text(item.title), language: language(item.language),
-    progress_generation: progressGeneration(item.progress_generation), reading, sections }
+    progress_generation: progressGeneration(item.progress_generation), reading, sections, ...sectionedMode(item) }
 }
 export function sectionArticle(value: unknown): SectionArticle {
-  const item = object(value, ['topic_id', 'topic_title', 'language', 'progress_generation', 'section', 'previous_section_id', 'next_section_id', 'reading'])
+  const item = object(value, ['topic_id', 'topic_title', 'language', 'progress_generation', 'section', 'previous_section_id', 'next_section_id', 'reading'], ['assessment_mode'])
   const section = object(item.section, ['section_id', 'position', 'title', 'article_body', 'read_at'])
   const { article_body, ...summary } = section
   const body = text(article_body)
@@ -168,7 +179,7 @@ export function sectionArticle(value: unknown): SectionArticle {
   return { topic_id: sectionId(item.topic_id), topic_title: text(item.topic_title), language: language(item.language),
     progress_generation: progressGeneration(item.progress_generation), section: { ...sectionSummary(summary), article_body: body },
     previous_section_id: item.previous_section_id === null ? null : sectionId(item.previous_section_id),
-    next_section_id: item.next_section_id === null ? null : sectionId(item.next_section_id), reading: readingState(item.reading) }
+    next_section_id: item.next_section_id === null ? null : sectionId(item.next_section_id), reading: readingState(item.reading), ...sectionedMode(item) }
 }
 export function sectionRead(value: unknown): SectionRead {
   const item = object(value, ['topic_id', 'section_id', 'read_at', 'progress_generation', 'reading'])
@@ -193,11 +204,11 @@ function question(value: unknown): PublicQuestion {
 }
 
 export function pendingAttempt(value: unknown): PendingAttempt {
-  const item = object(value, ['attempt_id', 'topic_id', 'status', 'language', 'questions'])
+  const item = object(value, ['attempt_id', 'topic_id', 'status', 'language', 'questions'], ['section_id', 'section_title'])
   if (item.status !== 'in_progress') throw new ContractError()
   return {
     attempt_id: id(item.attempt_id), topic_id: id(item.topic_id), status: item.status,
-    language: language(item.language), questions: arrayOf(question)(item.questions),
+    language: language(item.language), questions: arrayOf(question)(item.questions), ...scope(item),
   }
 }
 
@@ -214,12 +225,12 @@ function result(value: unknown): Result {
 export function submittedAttempt(value: unknown): SubmittedAttempt {
   const item = object(value, [
     'attempt_id', 'topic_id', 'topic_title', 'status', 'submitted_language', 'submitted_at', 'result',
-  ])
+  ], ['section_id', 'section_title'])
   if (item.status !== 'submitted') throw new ContractError()
   return {
     attempt_id: id(item.attempt_id), topic_id: id(item.topic_id), topic_title: text(item.topic_title),
     status: item.status, submitted_language: language(item.submitted_language),
-    submitted_at: text(item.submitted_at), result: result(item.result),
+    submitted_at: text(item.submitted_at), result: result(item.result), ...scope(item),
   }
 }
 
@@ -254,11 +265,13 @@ function completionPercentage(value: unknown): number {
 }
 
 function topicCompletion(value: unknown): TopicCompletion {
-  const item = object(value, ['topic_id', 'article_read_at', 'test', 'practice', 'completion_progress', 'mastered'])
+  const item = object(value, ['topic_id', 'article_read_at', 'test', 'practice', 'completion_progress', 'mastered'], ['assessment_mode', 'sections'])
+  const mode = sectionedMode(item)
+  if (Boolean(mode.assessment_mode) !== Object.hasOwn(item, 'sections')) throw new ContractError()
   const test = object(item.test, ['status', 'best_result'])
   const status = activityStatus(test.status)
   const best = test.best_result === null ? null : result(test.best_result)
-  if ((status === 'unattempted') !== (best === null) || typeof item.mastered !== 'boolean') throw new ContractError()
+  if ((!mode.assessment_mode && (status === 'unattempted') !== (best === null)) || typeof item.mastered !== 'boolean') throw new ContractError()
   if (best && (status === 'passed') !== (BigInt(best.correct_count) * 100n >= BigInt(best.total_count) * 80n)) throw new ContractError()
   const practice = item.practice === null ? null : object(item.practice, ['task_id', 'status'])
   return {
@@ -266,7 +279,18 @@ function topicCompletion(value: unknown): TopicCompletion {
     test: { status, best_result: best },
     practice: practice === null ? null : { task_id: id(practice.task_id), status: activityStatus(practice.status) },
     completion_progress: completionPercentage(item.completion_progress), mastered: item.mastered,
+    ...mode, ...(mode.assessment_mode ? { sections: arrayOf(sectionCompletion)(item.sections) } : {}),
   }
+}
+
+function sectionCompletion(value: unknown): SectionCompletion {
+  const item = object(value, ['section_id', 'article_read_at', 'test', 'practice'])
+  const test = object(item.test, ['status', 'best_result'])
+  const status = activityStatus(test.status), best = test.best_result === null ? null : result(test.best_result)
+  if ((status === 'unattempted') !== (best === null)) throw new ContractError()
+  if (best && (status === 'passed') !== (BigInt(best.correct_count) * 100n >= BigInt(best.total_count) * 80n)) throw new ContractError()
+  return { section_id: sectionId(item.section_id), article_read_at: readDate(item.article_read_at), test: { status, best_result: best },
+    practice: arrayOf(value => { const task = object(value, ['task_id', 'status']); return { task_id: id(task.task_id), status: activityStatus(task.status) } })(item.practice) }
 }
 
 export function completionProgress(value: unknown): CompletionProgress {
@@ -292,7 +316,7 @@ function practiceLimit(value: unknown): 5000 {
   return value
 }
 export function practicePreview(value: unknown): PracticePreview {
-  const item = object(value, ['topic_id', 'task_id', 'practice_kind', 'language', 'title', 'can_start', 'blocked_by', 'normalization_mode', 'answer_max_length'])
+  const item = object(value, ['topic_id', 'task_id', 'practice_kind', 'language', 'title', 'can_start', 'blocked_by', 'normalization_mode', 'answer_max_length'], ['section_id'])
   const blocked_by = arrayOf<PracticeBlock>(value => {
     if (value !== 'article_not_read' && value !== 'test_not_submitted') throw new ContractError()
     return value
@@ -301,7 +325,22 @@ export function practicePreview(value: unknown): PracticePreview {
   if (typeof item.can_start !== 'boolean' || item.can_start !== (blocked_by.length === 0) || ordered.join() !== blocked_by.join()) throw new ContractError()
   return { topic_id: id(item.topic_id), task_id: id(item.task_id), practice_kind: practiceKind(item.practice_kind),
     language: language(item.language), title: text(item.title), can_start: item.can_start, blocked_by,
-    normalization_mode: practiceMode(item.normalization_mode), answer_max_length: practiceLimit(item.answer_max_length) }
+    normalization_mode: practiceMode(item.normalization_mode), answer_max_length: practiceLimit(item.answer_max_length),
+    ...(Object.hasOwn(item, 'section_id') ? { section_id: sectionId(item.section_id) } : {}) }
+}
+
+export function sectionPractice(value: unknown): SectionPractice {
+  const item = object(value, ['topic_id', 'section_id', 'language', 'tasks'])
+  const topic_id = id(item.topic_id), section_id = sectionId(item.section_id), locale = language(item.language)
+  const tasks = arrayOf(value => {
+    const row = object(value, ['topic_id', 'section_id', 'task_id', 'practice_kind', 'language', 'title', 'can_start', 'blocked_by', 'normalization_mode', 'answer_max_length', 'position', 'status', 'submission_id'])
+    const { position, status, submission_id, ...preview } = row
+    const task = practicePreview(preview)
+    if (task.topic_id !== topic_id || task.section_id !== section_id || task.language !== locale) throw new ContractError()
+    return { ...task, position: integer(position), status: activityStatus(status), submission_id: submission_id === null ? null : id(submission_id) }
+  })(item.tasks)
+  if (new Set(tasks.map(task => task.task_id)).size !== tasks.length || tasks.some((task, index) => !task.position || index > 0 && task.position <= tasks[index - 1].position)) throw new ContractError()
+  return { topic_id, section_id, language: locale, tasks }
 }
 function publicPracticeTask(value: unknown): PublicPracticeTask {
   const item = object(value, ['practice_kind', 'source_type', 'title', 'prompt', 'source_text', 'input_data', 'environment', 'output_spec', 'normalization_mode', 'answer_max_length'])
@@ -311,18 +350,18 @@ function publicPracticeTask(value: unknown): PublicPracticeTask {
     environment: text(item.environment), output_spec: text(item.output_spec), normalization_mode: practiceMode(item.normalization_mode), answer_max_length: practiceLimit(item.answer_max_length) }
 }
 export function pendingPractice(value: unknown): PendingPractice {
-  const item = object(value, ['submission_id', 'topic_id', 'task_id', 'status', 'language', 'task'])
+  const item = object(value, ['submission_id', 'topic_id', 'task_id', 'status', 'language', 'task'], ['section_id', 'section_title'])
   if (item.status !== 'in_progress') throw new ContractError()
   return { submission_id: id(item.submission_id), topic_id: id(item.topic_id), task_id: id(item.task_id), status: item.status,
-    language: language(item.language), task: publicPracticeTask(item.task) }
+    language: language(item.language), task: publicPracticeTask(item.task), ...scope(item) }
 }
 export function submittedPractice(value: unknown): SubmittedPractice {
-  const item = object(value, ['submission_id', 'topic_id', 'task_id', 'task_title', 'status', 'submitted_language', 'submitted_at', 'result'])
+  const item = object(value, ['submission_id', 'topic_id', 'task_id', 'task_title', 'status', 'submitted_language', 'submitted_at', 'result'], ['section_id', 'section_title'])
   if (item.status !== 'submitted') throw new ContractError()
   const result = object(item.result, ['verdict'])
   if (result.verdict !== 'correct' && result.verdict !== 'incorrect') throw new ContractError()
   return { submission_id: id(item.submission_id), topic_id: id(item.topic_id), task_id: id(item.task_id), task_title: text(item.task_title),
-    status: item.status, submitted_language: language(item.submitted_language), submitted_at: text(item.submitted_at), result: { verdict: result.verdict } }
+    status: item.status, submitted_language: language(item.submitted_language), submitted_at: text(item.submitted_at), result: { verdict: result.verdict }, ...scope(item) }
 }
 export function practiceSubmission(value: unknown): PracticeSubmission {
   return record(value).status === 'in_progress' ? pendingPractice(value) : submittedPractice(value)

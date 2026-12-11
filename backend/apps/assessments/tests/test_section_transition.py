@@ -26,7 +26,7 @@ def legacy_state(transactional_db):
     assert connection.settings_dict["NAME"].startswith("test_qil006_")
     executor = MigrationExecutor(connection)
     latest = executor.loader.graph.leaf_nodes()
-    base = [node for node in latest if node[0] not in {"learning", "assessments"}]
+    base = [node for node in latest if node[0] not in {"learning", "assessments", "practice"}] + [("practice", "0001_initial")]
     target = [*base, ("learning", "0003_topic_sections"), ("assessments", "0004_user_progress_state")]
     executor.migrate(target)
     old = MigrationExecutor(connection).loader.project_state(target).apps
@@ -143,7 +143,7 @@ def test_transition_preserves_legacy_history_and_repeated_apply_is_noop(legacy_s
     from apps.assessments.models import Attempt, TopicProgress, TopicSectionProgress, UserProgressState
     assert TopicProgress.objects.count() == 5
     assert TopicSectionProgress.objects.count() == 0
-    assert Attempt.objects.get().content_snapshot == {"synthetic_history": ["keep"]}
+    assert Attempt.objects.values_list("content_snapshot", flat=True).get() == {"synthetic_history": ["keep"]}
     assert UserProgressState.objects.get().generation == 9
     from apps.practice.models import PracticeSubmission
     assert PracticeSubmission.objects.get().task_snapshot == {"synthetic_work": ["keep"]}
@@ -164,6 +164,10 @@ def test_transition_preserves_legacy_history_and_repeated_apply_is_noop(legacy_s
     assert "TRANSITION=NOOP" in options["stdout"].getvalue()
     assert row_digests(connection, legacy_state["rows"]) == after
     assert TARGET in MigrationRecorder(connection).applied_migrations()
+    # The operator decision authorizes the historical transition, not future course migrations.
+    assert not {('learning','0005_topic_assessment_mode_topic_curriculum_code_and_more'),
+                ('assessments','0006_attempt_section_question_section_and_more'),
+                ('practice','0002_alter_practicetask_options_practicetask_position_and_more')} & set(MigrationRecorder(connection).applied_migrations())
 
 
 def test_transition_refuses_another_connection_without_terminating_it(legacy_state, tmp_path):

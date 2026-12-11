@@ -8,9 +8,9 @@ from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import UnsupportedMediaType, ValidationError
 
 from apps.assessments.models import Attempt, AttemptStatus
-from apps.assessments.reading import SectionReadRequired, require_topic_read
+from apps.assessments.reading import SectionReadRequired, require_section_read, require_topic_read
 from apps.assessments.progress_state import ProgressWriteError, progress_transaction, require_generation
-from apps.learning.models import Topic, TopicStatus
+from apps.learning.models import AssessmentMode, Topic, TopicSection, TopicStatus
 from apps.learning.serializers import language_from_query
 from config.api import authentication_required, error_response, method_not_allowed, parse_json_payload, pk_from_path
 
@@ -66,17 +66,20 @@ def published_task(topic_id):
     return get_object_or_404(
         PracticeTask.objects.select_related("topic_practice__topic").prefetch_related("translations"),
         topic_practice__topic_id=topic_id, topic_practice__topic__status=TopicStatus.PUBLISHED,
-        status=TopicStatus.PUBLISHED,
+        status=TopicStatus.PUBLISHED, section__isnull=True,
     )
 
 
-def blocked_by(user_id, topic_id):
+def blocked_by(user_id, topic_id, section=None):
     reasons = []
     try:
-        require_topic_read(user_id, topic_id)
+        if section is None:
+            require_topic_read(user_id, topic_id)
+        else:
+            require_section_read(user_id, section)
     except SectionReadRequired:
         reasons.append("article_not_read")
-    if not Attempt.objects.filter(user_id=user_id, topic_id=topic_id, status=AttemptStatus.SUBMITTED).exists():
+    if not Attempt.objects.filter(user_id=user_id, topic_id=topic_id, section=section, status=AttemptStatus.SUBMITTED).exists():
         reasons.append("test_not_submitted")
     return reasons
 
@@ -88,6 +91,9 @@ def owned_submission(request, submission_id, *, lock=False):
 
 @practice_endpoint("GET")
 def preview(request, topic_id):
+    topic = get_object_or_404(Topic, pk=pk_from_path(topic_id), status=TopicStatus.PUBLISHED)
+    if topic.assessment_mode == AssessmentMode.SECTIONED:
+        return error_response("section_assessment_required", "Choose a task of a specific section.", 403)
     task = published_task(pk_from_path(topic_id))
     language = language_from_query(request.GET)
     reasons = blocked_by(request.user.pk, task.topic_practice.topic_id)
@@ -105,6 +111,8 @@ def preview(request, topic_id):
 @progress_transaction
 def start(request, topic_id):
     topic = get_object_or_404(Topic.objects.select_for_update(), pk=pk_from_path(topic_id), status=TopicStatus.PUBLISHED)
+    if topic.assessment_mode == AssessmentMode.SECTIONED:
+        return error_response("section_assessment_required", "Choose a task of a specific section.", 403)
     task = published_task(topic.pk)
     require_generation(request, request.progress_state)
     data = request_data(request, StartPracticeSerializer)
@@ -112,6 +120,64 @@ def start(request, topic_id):
     if blocked_by(request.user.pk, topic.pk):
         return error_response("practice_locked", "Read the article and submit a test first.", 403)
     submission = PracticeSubmission.objects.create(user_id=request.user.pk, task=task, task_snapshot=build_snapshot(task, topic))
+    return JsonResponse({"data": PendingPracticeSerializer(submission, context={"language": data["language"]}).data}, status=201)
+
+
+def published_section(topic_id, section_id, *, lock=False):
+    topics = Topic.objects.select_for_update() if lock else Topic.objects.all()
+    topic = get_object_or_404(topics, pk=pk_from_path(topic_id), status=TopicStatus.PUBLISHED, assessment_mode=AssessmentMode.SECTIONED)
+    return get_object_or_404(TopicSection, topic=topic, pk=pk_from_path(section_id), status=TopicStatus.PUBLISHED)
+
+
+def section_tasks(section):
+    return PracticeTask.objects.select_related("topic_practice").prefetch_related("translations").filter(
+        topic_practice__topic_id=section.topic_id, section=section, status=TopicStatus.PUBLISHED,
+    ).order_by("position", "pk")
+
+
+def public_task_preview(task, user_id, section, language):
+    reasons = blocked_by(user_id, section.topic_id, section)
+    return {
+        "topic_id": str(section.topic_id), "section_id": str(section.pk), "task_id": str(task.pk),
+        "practice_kind": task.topic_practice.practice_kind, "language": language,
+        "title": next(row.title for row in task.translations.all() if row.language == language),
+        "can_start": not reasons, "blocked_by": reasons,
+        "normalization_mode": task.normalization_mode, "answer_max_length": ANSWER_MAX_LENGTH,
+    }
+
+
+@practice_endpoint("GET")
+def section_list(request, topic_id, section_id):
+    language = language_from_query(request.GET)
+    section = published_section(topic_id, section_id)
+    tasks = []
+    for task in section_tasks(section):
+        work = PracticeSubmission.objects.filter(user_id=request.user.pk, task=task)
+        status = "passed" if work.filter(verdict="correct").exists() else "failed" if work.filter(status=SubmissionStatus.SUBMITTED).exists() else "unattempted"
+        last_id = work.order_by("-pk").values_list("pk", flat=True).first()
+        tasks.append({**public_task_preview(task, request.user.pk, section, language), "position": task.position,
+            "status": status, "submission_id": str(last_id) if last_id else None})
+    return JsonResponse({"data": {"topic_id": str(section.topic_id), "section_id": str(section.pk), "language": language, "tasks": tasks}})
+
+
+@practice_endpoint("GET")
+def section_preview(request, topic_id, section_id, task_id):
+    section = published_section(topic_id, section_id)
+    task = get_object_or_404(section_tasks(section), pk=pk_from_path(task_id))
+    return JsonResponse({"data": public_task_preview(task, request.user.pk, section, language_from_query(request.GET))})
+
+
+@practice_endpoint("POST")
+@progress_transaction
+def section_start(request, topic_id, section_id, task_id):
+    section = published_section(topic_id, section_id, lock=True)
+    task = get_object_or_404(section_tasks(section), pk=pk_from_path(task_id))
+    require_generation(request, request.progress_state)
+    data = request_data(request, StartPracticeSerializer)
+    require_section_read(request.user.pk, section)
+    if blocked_by(request.user.pk, section.topic_id, section):
+        return error_response("practice_locked", "Submit this section test first.", 403)
+    submission = PracticeSubmission.objects.create(user_id=request.user.pk, task=task, task_snapshot=build_snapshot(task, section.topic))
     return JsonResponse({"data": PendingPracticeSerializer(submission, context={"language": data["language"]}).data}, status=201)
 
 

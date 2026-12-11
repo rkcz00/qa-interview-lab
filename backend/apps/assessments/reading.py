@@ -70,6 +70,11 @@ def require_topic_read(user_id, topic_id):
         raise SectionReadRequired()
 
 
+def require_section_read(user_id, section):
+    if not TopicSectionProgress.objects.filter(user_id=user_id, section_id=section.pk).exists():
+        raise SectionReadRequired()
+
+
 def save_section_read(user_id, section):
     """The caller holds the existing User -> Topic transaction and generation check."""
     mark, _ = TopicSectionProgress.objects.get_or_create(user_id=user_id, section=section)
@@ -99,7 +104,7 @@ def reading_snapshot(user_id, topic_id):
             Subquery(UserProgressState.objects.filter(user_id=user_id).values("generation")[:1]),
             Value(1), output_field=PositiveBigIntegerField(),
         ),
-    ).values("pk", "titles", "section_values", "progress_generation")
+    ).values("pk", "titles", "section_values", "progress_generation", "assessment_mode")
     snapshot = rows.first()
     if snapshot is None:
         raise Http404
@@ -131,6 +136,8 @@ def public_reading(snapshot, language, section_id=None):
         })
     state = reading_state(len(public), sum(row["read_at"] is not None for row in public))
     common = {"topic_id": str(snapshot["pk"]), "language": language, "progress_generation": str(snapshot["progress_generation"]), "reading": state}
+    if snapshot.get("assessment_mode") == "sectioned":
+        common["assessment_mode"] = "sectioned"
     if section_id is None:
         return {**common, "title": titles[language]["title"], "sections": [
             {key: row[key] for key in ("section_id", "position", "title", "read_at")} for row in public

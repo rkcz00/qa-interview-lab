@@ -10,7 +10,8 @@ def test_sections_migration_copies_legacy_verbatim_and_preserves_all_learner_rec
     assert connection.settings_dict["NAME"].startswith("test_qil006_")
     executor = MigrationExecutor(connection)
     latest = executor.loader.graph.leaf_nodes()
-    previous = [node for node in latest if node[0] not in {"learning", "assessments"}] + [
+    previous = [node for node in latest if node[0] not in {"learning", "assessments", "practice"}] + [
+        ("practice", "0001_initial"),
         ("learning", "0002_topic_revision"), ("assessments", "0004_user_progress_state"),
     ]
     # Earlier legacy migration tests may stop at their own historical target.
@@ -51,7 +52,10 @@ def test_sections_migration_copies_legacy_verbatim_and_preserves_all_learner_rec
         install_manifest(monkeypatch, tmp_path, {published.pk: original_id})
         MigrationExecutor(connection).migrate(latest)
         new = MigrationExecutor(connection).loader.project_state(latest).apps
-        assert before == {key: list(new.get_model(*key).objects.order_by("pk").values()) for key in tracked}
+        assert before == {key: list(new.get_model(*key).objects.order_by("pk").values(
+            *[field.attname for field in old.get_model(*key)._meta.concrete_fields])) for key in tracked}
+        assert set(new.get_model("learning", "Topic").objects.values_list("assessment_mode", flat=True)) == {"legacy_topic"}
+        assert not new.get_model("assessments", "Attempt").objects.filter(section__isnull=False).exists()
         Section = new.get_model("learning", "TopicSection")
         SectionTranslation = new.get_model("learning", "TopicSectionTranslation")
         assert Section.objects.count() == 2 and SectionTranslation.objects.count() == 3
@@ -69,7 +73,8 @@ def test_migration_refuses_corrupt_published_article_without_partial_copy():
     assert connection.settings_dict["NAME"].startswith("test_qil006_")
     executor = MigrationExecutor(connection)
     latest = executor.loader.graph.leaf_nodes()
-    previous = [node for node in latest if node[0] not in {"learning", "assessments"}] + [
+    previous = [node for node in latest if node[0] not in {"learning", "assessments", "practice"}] + [
+        ("practice", "0001_initial"),
         ("learning", "0002_topic_revision"), ("assessments", "0004_user_progress_state"),
     ]
     executor.migrate(latest)

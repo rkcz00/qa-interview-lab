@@ -24,6 +24,9 @@ function deferred<T>() { let resolve!: (value: T) => void; let reject!: (reason:
 function fixture() {
   const calls: { method: string; args: unknown[] }[] = []
   const api: ApiClient['practice'] = {
+    sectionTasks: async () => { throw new Error('Legacy fixture must not load a section') },
+    previewTask: async () => { throw new Error('Legacy fixture must not preview a section task') },
+    startTask: async () => { throw new Error('Legacy fixture must not start a section task') },
     preview: async (...args) => { calls.push({ method: 'preview', args }); return { ...preview, language: args[1] ?? 'ru' } },
     start: async (...args) => { calls.push({ method: 'start', args }); return { ...pending, language: args[1] } },
     get: async (...args) => { calls.push({ method: 'get', args }); return { ...pending, language: args[1] ?? 'ru' } },

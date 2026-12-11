@@ -11,11 +11,26 @@ from .content_admin import RevisionForm, RevisionedContentAdmin, read_revision
 from .models import InterviewerQuestion, InterviewerQuestionTranslation, Term, TermTranslation, Topic, TopicSection, TopicSectionTranslation, TopicStatus, TopicTranslation
 
 
+class TopicForm(RevisionForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if "assessment_mode" in self.fields:
+            self.fields["assessment_mode"].required = False
+
+    def clean_assessment_mode(self):
+        return self.cleaned_data.get("assessment_mode") or "legacy_topic"
+
+
 @admin.register(Topic)
 class TopicAdmin(RevisionedContentAdmin):
+    form = TopicForm
     readonly_fields = ("status", "revision")
     list_display = ("id", "status", "revision", "updated_at")
     actions = ("publish_selected", "unpublish_selected")
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        return (*fields, "assessment_mode", "curriculum_code") if obj is not None else fields
 
     def get_actions(self, request):
         actions = super().get_actions(request)

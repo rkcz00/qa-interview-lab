@@ -1,0 +1,4420 @@
+{
+  "schema": "qil-python1-interview-audit-v1",
+  "task": "Python 1 — аудит покрытия интервью-вопросов RU/EN",
+  "accessed_on": "2026-12-09",
+  "python_version_for_technical_checks": "3.14",
+  "material_revision": "Редакционный пакет 9 декабря 2026 года; не импортирован в приложение",
+  "scope": {
+    "parts": {
+      "P1": "Условия и типы данных",
+      "P2": "Циклы и разбор кода",
+      "P3": "Строки, списки и функции"
+    },
+    "agreed_course_lessons": 38,
+    "course_blocks": [
+      4,
+      6,
+      7,
+      9,
+      11,
+      13
+    ],
+    "final_assignments_in_scope": false,
+    "original_bank_per_part": {
+      "questions": 15,
+      "tasks": 5
+    },
+    "modified_original_content": false
+  },
+  "methodology": {
+    "group_definition": "Близкие вопросы объединены по объясняемому правилу или контракту задачи; варианты формулировок не считаются отдельными подтверждениями.",
+    "main_denominator": 40,
+    "article_scope": "Весь пакет P1–P3, с группировкой по смысловому подтопику. Межфайловое объяснение учитывается только при явной ссылке; единственный переход, меняющий полную оценку, — pass в P2-03 через P3.",
+    "full": "Есть объяснение, достаточное для построения ответа; точный повтор примера сайта не требуется.",
+    "partial": "Объяснена существенная часть, но отсутствует необходимое правило/различие/условие задачи. Наличие общих операций само по себе не даёт полное покрытие.",
+    "absent": "Нет объяснения предмета вопроса. Ближайшие якоря помечаются nearest_context и не доказывают покрытие.",
+    "bank": "Проверяется требуемое знание в stem/options/задаче, а не только встречается слово или ссылка в rationale. Частичные совпадения указаны по конкретным аспектам; похожая предпосылка не засчитывается как полная задача.",
+    "frequency": "Минимум непосредственно подтверждённых появлений в прочитанных разделах: число подборок из 8 отдельно от числа консервативных семей из 7. RU3 состоит из двух страниц, но даёт один голос; RU2/RU4 дают не больше одного семейного голоса. Повторяемость подтверждена при >=2 учтённых семьях. Отсутствие ссылки у группы не доказывает отсутствия вопроса на всей странице. Это не исчерпывающий индекс источников и не статистика рынка.",
+    "independence_limit": "Разные редакции/авторы и отсутствие пометки о перепечатке не доказывают происхождение каждого стандартного вопроса. Совпадающий пример Toptal/Simplilearn не удваивается; RU2/RU4 консервативно объединены без утверждения о доказанном копировании.",
+    "full_coverage_formula": "count(article_coverage[language].status == 'полностью') / 40 * 100",
+    "weighted_metric": "Весовой показатель не рассчитывается. Отдельно показан невзвешенный срез групп, у которых подтверждены >=2 консервативные семьи; он не заменяет простой процент всех 40 групп.",
+    "singleton_rule": "При одном учтённом семейном подтверждении повторяемость пока не установлена. Это не доказательство отсутствия вопроса в непрочитанных разделах других страниц.",
+    "limitations": "Это целевая выборка, преимущественно из подборок для Python-разработчиков; она не является отдельной выборкой QA-вакансий и не проверяет все 38 уроков курса. Отсутствие вопроса в матрице не означает отсутствие темы в статье.",
+    "frequency_count_bound": "minimum_confirmations_in_read_sections",
+    "repeat_flag_semantics": "repeated_in_independent_sample=true означает >=2 подтверждённые консервативные семьи в прочитанных разделах; false означает, что повторяемость пока не установлена, а не доказана её невозможность."
+  },
+  "sample": {
+    "collection_count": 8,
+    "interview_pages_read": 9,
+    "ru_collections": 4,
+    "en_collections": 4,
+    "conservative_families": 7,
+    "ru_conservative_families": 3,
+    "en_conservative_families": 4,
+    "collection_ids": [
+      "RU1",
+      "RU2",
+      "RU3",
+      "RU4",
+      "EN1",
+      "EN2",
+      "EN3",
+      "EN4"
+    ],
+    "family_ids": [
+      "RU-Tproger",
+      "RU-Lists-Conservative",
+      "RU-Yandex",
+      "EN-GeeksforGeeks",
+      "EN-Toptal",
+      "EN-DataCamp",
+      "EN-Indeed"
+    ],
+    "repeated_group_count": 20,
+    "repeated_group_count_bound": "Подтверждённый минимум в прочитанных разделах; число не доказывает отсутствия повторений у остальных групп."
+  },
+  "sources": [
+    {
+      "id": "RU1",
+      "language": "ru",
+      "publisher": "Tproger",
+      "author": "Влада Петрова",
+      "title": "Python-интервью: что спрашивают и как успешно ответить",
+      "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+      "publication_date": null,
+      "family_id": "RU-Tproger",
+      "read_scope": "Раздел вопросов о языке и практических заданий: типы, ==/is, передача аргументов, условное выражение, Fibonacci; нерелевантные разделы не включены.",
+      "independence": "Самостоятельная редакционная площадка и указанный автор; пометки о переводе в прочитанном тексте нет. Независимое происхождение каждого общеизвестного вопроса не доказано.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "RU2",
+      "language": "ru",
+      "publisher": "Skillbox Media",
+      "author": "Цокто Жигмытов",
+      "title": "Списки в Python: 11 вопросов, которые могут задать на собеседовании",
+      "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+      "publication_date": "2021-01-05",
+      "family_id": "RU-Lists-Conservative",
+      "read_scope": "Прочитаны все 11 пунктов о списках: сложение, повторение, in, разворот, append/extend, удаление дублей, comprehensions, удаление элементов, list/tuple, zip, range.",
+      "independence": "Происхождение похожих базовых пунктов RU2 и RU4 независимо не установлено. Консервативно одна семья подтверждений; это не утверждение о перепечатке.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "RU3",
+      "language": "ru",
+      "publisher": "Яндекс Практикум / Хабр",
+      "author": "Евгений Бартенев",
+      "title": "Две части разбора вопросов и сюрпризов Python на собеседовании",
+      "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+      "publication_date": null,
+      "family_id": "RU-Yandex",
+      "additional_pages": [
+        {
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/960812/",
+          "publication_date": "2025-11-06"
+        }
+      ],
+      "read_scope": "В первой части прочитаны изменяемые значения параметров по умолчанию (повторные вызовы add_item и None), общие ссылки вложенных списков, истинность, цепочки сравнений, +=, and/or, область имён, float. Во второй — ==/is, присваивание, round, else циклов, bool/int. Две части одного автора считаются одной подборкой.",
+      "independence": "Одна редакция и один автор; части не считаются независимыми друг от друга. Пометки о переводе включённых разделов не обнаружено.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "RU4",
+      "language": "ru",
+      "publisher": "Skillfactory Media",
+      "author": "Даниил Шатухин",
+      "title": "Вопросы с собеседований по Python",
+      "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+      "publication_date": "2024-05-29",
+      "family_id": "RU-Lists-Conservative",
+      "read_scope": "Прочитаны релевантные пункты: типы, повторение строк и списков, list/tuple, разворот, ==/is, range, func/func(), сложение списков, id, удаление дублей, классификация строк.",
+      "independence": "Отдельная публикация с указанным автором, но независимое происхождение пересекающихся с RU2 пунктов не установлено; в консервативном счётчике объединена с RU2.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "EN1",
+      "language": "en",
+      "publisher": "GeeksforGeeks",
+      "author": null,
+      "title": "Python Interview Questions",
+      "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+      "publication_date": null,
+      "family_id": "EN-GeeksforGeeks",
+      "read_scope": "Прочитаны релевантные вопросы и объяснения о dynamic typing, типах, изменяемости, ==/is, делении, floor/ceil, циклах, функциях, передаче аргументов, областях имён, списках, comprehensions, срезах, копировании и сортировках. OOP, потоки и фреймворки исключены.",
+      "independence": "Отдельный издатель; пометки о переводе/перепечатке прочитанных разделов не обнаружено. Независимость отдельных стандартных формулировок не доказана.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "EN2",
+      "language": "en",
+      "publisher": "Toptal",
+      "author": "Vikas Ojha (указан на странице)",
+      "title": "51 Essential Python Interview Questions",
+      "url": "https://www.toptal.com/developers/python/interview-questions",
+      "publication_date": null,
+      "family_id": "EN-Toptal",
+      "read_scope": "Прочитаны вопросы о типах, параметрах, локальных/глобальных именах, срезах, развороте списка (вопрос 19), mutable defaults, вложенных списках, делении, копировании и comprehensions. Сложные замыкания и разделы фреймворков не включены.",
+      "independence": "Отдельный издатель. Похожий пример mutable default в Simplilearn не считается вторым независимым подтверждением; Simplilearn исключён целиком из основного счётчика.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "EN3",
+      "language": "en",
+      "publisher": "DataCamp",
+      "author": "Abid Ali Awan",
+      "title": "Top Python Interview Questions and Answers",
+      "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+      "publication_date": "2026-04-30",
+      "family_id": "EN-DataCamp",
+      "read_scope": "Прочитаны определения, list/tuple, mutable/immutable, comprehensions, копирование и практические пункты 23–35, включая замену пробелов, trailing zeros, дедупликацию сортированного массива, максимальный j-i и условное выражение. Сложные алгоритмы исключены.",
+      "independence": "Отдельный издатель и указанный автор. Заявления об интервью в конкретных компаниях независимо не проверялись и не используются.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    },
+    {
+      "id": "EN4",
+      "language": "en",
+      "publisher": "Indeed UK",
+      "author": "Indeed Editorial Team",
+      "title": "Python interview questions",
+      "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+      "publication_date": "2025-11-27",
+      "publication_date_kind": "updated",
+      "family_id": "EN-Indeed",
+      "read_scope": "Прочитаны основные списки вопросов по уровням: определения, демонстрационные задания и вопросы владения языком. Использованы dynamic typing, литералы, for/while-связанные управляющие инструкции, Fibonacci, строки/списки, срезы, comprehensions, scope и передача аргументов.",
+      "independence": "Отдельная редакционная команда; перевода/перепечатки в прочитанном тексте не указано. Наличие в странице посторонних/устаревших пунктов ограничивает техническую надёжность, но не факт появления вопроса.",
+      "accessed_on": "2026-12-09",
+      "included_in_main_sample": true
+    }
+  ],
+  "technical_sources": [
+    {
+      "id": "D1",
+      "url": "https://docs.python.org/3.14/library/stdtypes.html",
+      "title": "Built-in Types",
+      "read_scope": "Truth Value Testing; Boolean Type; числовые и последовательные операции, методы строк и списков.",
+      "role": "Проверка типов, bool/int, истинности, деления, повторения и методов.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D2",
+      "url": "https://docs.python.org/3.14/reference/expressions.html",
+      "title": "Expressions",
+      "read_scope": "Сравнения и identity; and/or; conditional expressions; списки выражений.",
+      "role": "Проверка ==/is, цепочек, короткого замыкания, условного выражения и tuple.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D3",
+      "url": "https://docs.python.org/3.14/tutorial/controlflow.html",
+      "title": "More Control Flow Tools",
+      "read_scope": "for, range, break/continue/else, pass; функции; Fibonacci; default arguments.",
+      "role": "Проверка управления циклом и момента вычисления default.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D4",
+      "url": "https://docs.python.org/3.14/tutorial/datastructures.html",
+      "title": "Data Structures",
+      "read_scope": "Методы списков, comprehensions, shallow copy и изменение/возврат None.",
+      "role": "Проверка базовых операций списков.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D5",
+      "url": "https://docs.python.org/3.14/library/copy.html",
+      "title": "copy — Shallow and deep copy operations",
+      "read_scope": "Assignment, shallow/deep copying и ограничения рекурсивного копирования.",
+      "role": "Проверка семантики копий вложенного списка.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D6",
+      "url": "https://docs.python.org/3.14/library/math.html",
+      "title": "math — Mathematical functions",
+      "read_scope": "floor, ceil; isclose/isfinite; factorial.",
+      "role": "Проверка округления и допуска сравнения.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D7",
+      "url": "https://docs.python.org/3.14/tutorial/floatingpoint.html",
+      "title": "Floating-Point Arithmetic: Issues and Limitations",
+      "read_scope": "Приближённое двоичное представление дробей.",
+      "role": "Проверка объяснения погрешности float.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D8",
+      "url": "https://docs.python.org/3.14/faq/programming.html",
+      "title": "Programming FAQ",
+      "read_scope": "Аргументы передаются присваиванием; мутация и перепривязка; += для list, tuple, int.",
+      "role": "Проверка общей ссылки при вызове и изменения list через +=.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    },
+    {
+      "id": "D9",
+      "url": "https://docs.python.org/3.14/library/functions.html#round",
+      "title": "Built-in Functions — round",
+      "read_scope": "round и выбор ближайшего чётного при равном расстоянии.",
+      "role": "Проверка round на точно представимых серединах.",
+      "language": "en",
+      "accessed_on": "2026-12-09",
+      "counts_for_frequency": false
+    }
+  ],
+  "excluded_sources": [
+    {
+      "id": "X1",
+      "url": "https://www.simplilearn.com/python-interview-questions-article",
+      "language": "en",
+      "publisher": "Simplilearn",
+      "author": null,
+      "accessed_on": "2026-12-09",
+      "read_status": "Прочитаны релевантные вопросы и примеры; не весь нерелевантный материал.",
+      "included": false,
+      "reason": "Пример mutable default существенно совпадает с Toptal; независимость не установлена. Для консервативности вся подборка исключена из основного подсчёта. Ответы этой страницы не служат техническим эталоном."
+    },
+    {
+      "id": "X2",
+      "url": "https://www.interviewbit.com/python-interview-questions/",
+      "language": "en",
+      "publisher": "InterviewBit",
+      "author": null,
+      "accessed_on": "2026-12-09",
+      "read_status": "Страница не прочитана: web open вернул Internal Error.",
+      "included": false,
+      "reason": "Поисковый результат или заголовок не считаются прочитанным источником."
+    },
+    {
+      "id": "X3",
+      "url": "https://proglib.io/p/voprosy-na-sobesedovanii-po-python-v-2026-godu-s-otvetami-i-kodom-2026-11-24",
+      "language": "ru",
+      "publisher": "Proglib",
+      "author": null,
+      "accessed_on": "2026-12-09",
+      "read_status": "Прочитано только начало с описанием типов; дальнейшие разделы не учитывались.",
+      "included": false,
+      "reason": "Не использован как полноценная прочитанная подборка и не увеличивает частоту. Новые поисковые сниппеты этой и других страниц не включены."
+    }
+  ],
+  "summary": {
+    "P1": {
+      "denominator": 11,
+      "articles": {
+        "ru": {
+          "полностью": 10,
+          "частично": 0,
+          "отсутствует": 1
+        },
+        "en": {
+          "полностью": 10,
+          "частично": 0,
+          "отсутствует": 1
+        }
+      },
+      "bank": {
+        "полностью": 5,
+        "частично": 3,
+        "отсутствует": 3
+      },
+      "full_article_percent": 90.9090909090909
+    },
+    "P2": {
+      "denominator": 7,
+      "articles": {
+        "ru": {
+          "полностью": 4,
+          "частично": 3,
+          "отсутствует": 0
+        },
+        "en": {
+          "полностью": 4,
+          "частично": 3,
+          "отсутствует": 0
+        }
+      },
+      "bank": {
+        "полностью": 4,
+        "частично": 0,
+        "отсутствует": 3
+      },
+      "full_article_percent": 57.142857142857146
+    },
+    "P3": {
+      "denominator": 22,
+      "articles": {
+        "ru": {
+          "полностью": 18,
+          "частично": 4,
+          "отсутствует": 0
+        },
+        "en": {
+          "полностью": 18,
+          "частично": 4,
+          "отсутствует": 0
+        }
+      },
+      "bank": {
+        "полностью": 8,
+        "частично": 9,
+        "отсутствует": 5
+      },
+      "full_article_percent": 81.81818181818181
+    },
+    "all": {
+      "denominator": 40,
+      "articles": {
+        "ru": {
+          "полностью": 32,
+          "частично": 7,
+          "отсутствует": 1
+        },
+        "en": {
+          "полностью": 32,
+          "частично": 7,
+          "отсутствует": 1
+        }
+      },
+      "bank": {
+        "полностью": 17,
+        "частично": 12,
+        "отсутствует": 11
+      },
+      "full_article_percent": 80
+    }
+  },
+  "own_part_only_sensitivity": {
+    "note": "Если требовать объяснения целиком в одном смысловом Pn, P2-03 становится частичным. Главный показатель относится ко всему пакету с указанными перекрёстными ссылками.",
+    "P2": {
+      "full": 3,
+      "partial": 4,
+      "absent": 0,
+      "denominator": 7
+    },
+    "all": {
+      "full": 31,
+      "partial": 8,
+      "absent": 1,
+      "denominator": 40,
+      "full_percent": 77.5
+    }
+  },
+  "groups": [
+    {
+      "id": "P1-01",
+      "part_id": "P1",
+      "question": {
+        "ru": "Какие значения представляют int, float, str и bool, и чем эти типы отличаются?",
+        "en": "What kinds of values do int, float, str, and bool represent, and how do these types differ?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Раздел о встроенных типах"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос о типах данных"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 4: built-in data types"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 1: basic types"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition questions: built-in data types"
+        }
+      ],
+      "frequency": {
+        "collection_count": 5,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Tproger",
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks",
+          "EN-Toptal",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 5,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-numbers",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-conversions",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-strings",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-logic",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснены целое и приближённое дробное число, строка и её сохранение как текста, а также булевы значения; есть примеры операций и преобразований. Вопрос ограничен четырьмя типами, а не всеми контейнерами Python.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-numbers",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-conversions",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-strings",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-logic",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснены целое и приближённое дробное число, строка и её сохранение как текста, а также булевы значения; есть примеры операций и преобразований. Вопрос ограничен четырьмя типами, а не всеми контейнерами Python.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P1-Q07",
+            "tested_aspect": "Типы и запись числовых значений"
+          },
+          {
+            "id": "P1-Q08",
+            "tested_aspect": "Различие числового значения и строкового представления"
+          },
+          {
+            "id": "P1-Q11",
+            "tested_aspect": "Строки и их длина"
+          }
+        ],
+        "reason": "Есть проверки числовых и строковых аспектов; обобщающего сравнения всех четырёх типов нет.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-02",
+      "part_id": "P1",
+      "question": {
+        "ru": "Что означает динамическая типизация: может ли одно имя сначала обозначать число, а затем строку?",
+        "en": "What does dynamic typing mean: can one name refer to a number and later to a string?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 3: dynamically typed language"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 1: features, dynamic typing"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition questions: dynamic typing"
+        }
+      ],
+      "frequency": {
+        "collection_count": 3,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks",
+          "EN-DataCamp",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 3,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-condition",
+              "role": "evidence",
+              "position": "Абзац непосредственно перед этим якорем"
+            },
+            {
+              "path": "P1.md#ru-conversions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Вводный абзац прямо отделяет имя от объекта и объясняет повторное связывание status с int, затем str. Преобразования дополнительно показывают изменение типа результата.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-condition",
+              "role": "evidence",
+              "position": "Абзац непосредственно перед этим якорем"
+            },
+            {
+              "path": "P1.md#en-conversions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Вводный абзац прямо отделяет имя от объекта и объясняет повторное связывание status с int, затем str. Преобразования дополнительно показывают изменение типа результата.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Есть только в статье: ни один исходный пункт не проверяет повторное связывание одного имени с объектами разных типов.",
+        "article_only": true,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D8"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-03",
+      "part_id": "P1",
+      "question": {
+        "ru": "Как распознать числовые и строковые литералы в коротком фрагменте Python?",
+        "en": "How can you recognise numeric and string literals in a short Python snippet?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Demonstrative questions: literals"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-numbers",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-strings",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Показаны целые, дробные, экспоненциальная запись и разделители цифр; кавычки определяют строковое значение. Не требуется полная грамматика всех видов литералов.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-numbers",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-strings",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Показаны целые, дробные, экспоненциальная запись и разделители цифр; кавычки определяют строковое значение. Не требуется полная грамматика всех видов литералов.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P1-Q07",
+            "tested_aspect": "Запись целых и float, включая подчёркивания и экспоненту"
+          },
+          {
+            "id": "P1-Q08",
+            "tested_aspect": "Числовая строка и преобразование"
+          }
+        ],
+        "reason": "Числовые литералы проверяются непосредственно; общей классификации литералов, включая строковые, нет.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D2"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-04",
+      "part_id": "P1",
+      "question": {
+        "ru": "Чем различаются / и //, в том числе для отрицательных чисел?",
+        "en": "How do / and // differ, including when a number is negative?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 7: division operators"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 14: division in Python 3"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks",
+          "EN-Toptal"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-numbers",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Дано обычное деление и деление с округлением вниз, пример отрицательного операнда и предупреждение о делении на ноль. Область вопроса — int/float Python 3.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-numbers",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Дано обычное деление и деление с округлением вниз, пример отрицательного операнда и предупреждение о делении на ноль. Область вопроса — int/float Python 3.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P1-Q07",
+            "tested_aspect": "Результат обычного деления"
+          },
+          {
+            "id": "P1-Q09",
+            "tested_aspect": "Деление вниз при расчёте страниц"
+          }
+        ],
+        "reason": "Семантика деления проверяется; отрицательные операнды // отдельно не проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-05",
+      "part_id": "P1",
+      "question": {
+        "ru": "Чем floor и ceil отличаются от отбрасывания дробной части через int?",
+        "en": "How do floor and ceil differ from truncating the fractional part with int?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 8: floor and ceil"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-math",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-conversions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Сопоставлены направления int, floor и ceil, в том числе на отрицательном дробном числе.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-math",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-conversions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Сопоставлены направления int, floor и ceil, в том числе на отрицательном дробном числе.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P1-T04",
+            "tested_aspect": "int, round, floor и ceil для -2.7"
+          },
+          {
+            "id": "P1-Q09",
+            "tested_aspect": "Округление вверх при расчёте числа страниц"
+          }
+        ],
+        "reason": "Существенное различие направлений проверяется задачей на отрицательное число.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D6"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-06",
+      "part_id": "P1",
+      "question": {
+        "ru": "Как связаны bool и int и почему True == 1 и False == 0?",
+        "en": "How are bool and int related, and why do True == 1 and False == 0 hold?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/960812/",
+          "locator": "Во второй части: True, 1 и равенство числовых значений"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "отсутствует",
+          "anchors": [
+            {
+              "path": "P1.md#ru-logic",
+              "role": "nearest_context"
+            },
+            {
+              "path": "P1.md#ru-numbers",
+              "role": "nearest_context"
+            }
+          ],
+          "evidence": "В ближайших разделах объяснены истинность и числовые типы, но нет отношения bool к int и равенства этих пар значений. Наличие True и чисел в разных примерах этого не заменяет.",
+          "missing": "Нужно прямо объяснить отношение bool/int и отделить равенство значений от проверки ожидаемого типа."
+        },
+        "en": {
+          "status": "отсутствует",
+          "anchors": [
+            {
+              "path": "P1.md#en-logic",
+              "role": "nearest_context"
+            },
+            {
+              "path": "P1.md#en-numbers",
+              "role": "nearest_context"
+            }
+          ],
+          "evidence": "В английской версии: В ближайших разделах объяснены истинность и числовые типы, но нет отношения bool к int и равенства этих пар значений. Наличие True и чисел в разных примерах этого не заменяет.",
+          "missing": "Нужно прямо объяснить отношение bool/int и отделить равенство значений от проверки ожидаемого типа."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Ни в статье, ни в исходных банках это знание не представлено.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено только отношение скалярных bool/int. Исходная задача RU3 также использует множество, но хеширование и множества из вопроса и расчёта исключены.",
+      "missing": "Нужно прямо объяснить отношение bool/int и отделить равенство значений от проверки ожидаемого типа.",
+      "scope": "Включено только отношение скалярных bool/int. Исходная задача RU3 также использует множество, но хеширование и множества из вопроса и расчёта исключены."
+    },
+    {
+      "id": "P1-07",
+      "part_id": "P1",
+      "question": {
+        "ru": "Как round выбирает результат, когда число находится точно посередине между двумя целыми?",
+        "en": "How does round choose a result when a number is exactly halfway between two integers?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/960812/",
+          "locator": "Во второй части: округление round"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-math",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснён выбор ближайшего чётного на 2.5 и 3.5. Это объяснение правила, а не только вывод одного примера.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-math",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснён выбор ближайшего чётного на 2.5 и 3.5. Это объяснение правила, а не только вывод одного примера.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Есть только в статье: P1-T04 использует -2.7 и не проверяет выбор при равном расстоянии.",
+        "article_only": true,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D9"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-08",
+      "part_id": "P1",
+      "question": {
+        "ru": "Как читается цепочка сравнений и почему a != b != c не гарантирует, что a отличается от c?",
+        "en": "How is a comparison chain evaluated, and why does a != b != c not guarantee that a differs from c?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первая часть: цепочки сравнений"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-comparisons",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-logic",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Показаны соседние сравнения, связь через and и однократное вычисление среднего выражения; разобрано ограничение цепочки !=.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-comparisons",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-logic",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Показаны соседние сравнения, связь через and и однократное вычисление среднего выражения; разобрано ограничение цепочки !=.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P1-Q01",
+            "tested_aspect": "Границы цепочки 200 <= status < 300"
+          },
+          {
+            "id": "P1-Q04",
+            "tested_aspect": "Первое и третье значения в цепочке !="
+          }
+        ],
+        "reason": "Проверяется как диапазон, так и заблуждение о попарном неравенстве.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D2"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-09",
+      "part_id": "P1",
+      "question": {
+        "ru": "Как истинность значений, короткое замыкание и возврат операнда определяют результат and и or?",
+        "en": "How do truth values, short-circuit evaluation, and operand return values determine the result of and and or?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первая часть: истинность значений и логические выражения"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-logic",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть правила для пустых/нулевых и непустых значений, порядок not/and/or, пропуск правой части и возврат выбранного операнда; разобран допустимый ноль при значении по умолчанию.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-logic",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть правила для пустых/нулевых и непустых значений, порядок not/and/or, пропуск правой части и возврат выбранного операнда; разобран допустимый ноль при значении по умолчанию.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P1-Q02",
+            "tested_aspect": "Булева комбинация"
+          },
+          {
+            "id": "P1-Q03",
+            "tested_aspect": "Ошибочное объединение границ через or"
+          },
+          {
+            "id": "P1-Q11",
+            "tested_aspect": "Пустая строка и строка с пробелом"
+          },
+          {
+            "id": "P1-T02",
+            "tested_aspect": "Короткое замыкание и небулев результат or"
+          }
+        ],
+        "reason": "Тест и задача непосредственно требуют применять эти правила.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D2"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-10",
+      "part_id": "P1",
+      "question": {
+        "ru": "Почему вычисления с float могут не дать точного равенства и как выбрать проверку с допуском?",
+        "en": "Why can float calculations fail an exact equality check, and how can you choose a tolerance-based check?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первая часть: представление дробей float"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-float",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснены двоичное приближение, пример 0.1 + 0.2, относительный/абсолютный допуск, конечность и отличие от округления отображения.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-float",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснены двоичное приближение, пример 0.1 + 0.2, относительный/абсолютный допуск, конечность и отличие от округления отображения.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P1-Q15",
+            "tested_aspect": "Допуск и конечность вместо подмены округлением"
+          },
+          {
+            "id": "P1-T05",
+            "tested_aspect": "isclose и isfinite"
+          }
+        ],
+        "reason": "Проверяется выбор допуска и обработка бесконечного значения.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D7",
+        "D6"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P1-11",
+      "part_id": "P1",
+      "question": {
+        "ru": "Что делает умножение строки на целое число?",
+        "en": "What does multiplying a string by an integer do?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Повторение строки через умножение"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#ru-strings",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Показано повторение строки оператором *, отдельно от числового умножения и конкатенации.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P1.md#en-strings",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Показано повторение строки оператором *, отдельно от числового умножения и конкатенации.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P1-Q13",
+            "tested_aspect": "Конкатенация и повторение строк"
+          }
+        ],
+        "reason": "Оператор повторения строки проверяется непосредственно.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P2-01",
+      "part_id": "P2",
+      "question": {
+        "ru": "Когда удобнее for, а когда while, и как каждый из них завершает повторение?",
+        "en": "When would you use for rather than while, and how does each loop stop?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 12: for versus while"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#ru-for",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-while",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "for объяснён как обход значений, while — как проверка условия до тела; разобраны пустой обход и нулевая итерация. Не поддерживается неверное правило «for только при заранее известном числе повторений».",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#en-for",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-while",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: for объяснён как обход значений, while — как проверка условия до тела; разобраны пустой обход и нулевая итерация. Не поддерживается неверное правило «for только при заранее известном числе повторений».",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P2-Q01",
+            "tested_aspect": "Обход элементов и пустой for"
+          },
+          {
+            "id": "P2-Q07",
+            "tested_aspect": "while при исходно ложном условии"
+          },
+          {
+            "id": "P2-T02",
+            "tested_aspect": "while со стоп-значением"
+          }
+        ],
+        "reason": "Банк проверяет модель обоих циклов и условия прекращения.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P2-02",
+      "part_id": "P2",
+      "question": {
+        "ru": "Как range задаёт начало, исключённую правую границу и шаг, включая обратный обход?",
+        "en": "How does range use its start, excluded stop, and step, including for a reverse traversal?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 11: range"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос о range"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#ru-range",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть правила stop/step, примеры положительного и отрицательного шага, пустого результата и ошибки нулевого шага; прямо сказано, что range не список.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#en-range",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть правила stop/step, примеры положительного и отрицательного шага, пустого результата и ошибки нулевого шага; прямо сказано, что range не список.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P2-Q02",
+            "tested_aspect": "Отрицательный шаг range(5, 0, -2)"
+          },
+          {
+            "id": "P2-T01",
+            "tested_aspect": "Правая граница положительного range"
+          }
+        ],
+        "reason": "Границы и направление проверяются; это не проверка внутреннего устройства range.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3"
+      ],
+      "scope_decision": "Включена семантика range в Python 3; сравнение с Python 2 xrange из Indeed исключено."
+    },
+    {
+      "id": "P2-03",
+      "part_id": "P2",
+      "question": {
+        "ru": "Чем break, continue и pass отличаются по влиянию на выполнение кода?",
+        "en": "How do break, continue, and pass differ in their effect on execution?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 13: break, continue, pass"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition questions: break, continue, pass"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#ru-loop-control",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-while",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-functions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "P2 объясняет выход из ближайшего цикла и пропуск остатка итерации; P3 прямо объясняет pass как инструкцию без действия. Для полноты используется пакет из трёх подтопиков, а не только файл P2.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#en-loop-control",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-while",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-functions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: P2 объясняет выход из ближайшего цикла и пропуск остатка итерации; P3 прямо объясняет pass как инструкцию без действия. Для полноты используется пакет из трёх подтопиков, а не только файл P2.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P2-Q11",
+            "tested_aspect": "continue и продвижение while"
+          },
+          {
+            "id": "P2-Q15",
+            "tested_aspect": "Область действия break"
+          },
+          {
+            "id": "P3-Q13",
+            "tested_aspect": "pass и достижение конца функции"
+          }
+        ],
+        "reason": "Различия проверяются несколькими пунктами; единого сравнительного вопроса на все три инструкции нет.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3"
+      ],
+      "scope_decision": "Отнесено к P2 по смыслу управления выполнением; pass подтверждён в P3. Это явно учтённое межтематическое покрытие.",
+      "cross_part_support": [
+        "P3"
+      ],
+      "own_part_only_coverage": {
+        "ru": {
+          "status": "частично",
+          "reason": "В P2 объяснены break/continue, но объяснение pass находится в P3."
+        },
+        "en": {
+          "status": "частично",
+          "reason": "В P2 объяснены break/continue, но объяснение pass находится в P3."
+        }
+      }
+    },
+    {
+      "id": "P2-04",
+      "part_id": "P2",
+      "question": {
+        "ru": "Когда выполняется else у цикла, в том числе при пустом обходе, break и continue?",
+        "en": "When does a loop's else block run, including for an empty traversal, break, and continue?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/960812/",
+          "locator": "Во второй части: else у цикла"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#ru-loop-control",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Правило нормального завершения без break объяснено вместе с пустым обходом и continue; есть примеры влияния вложенности.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P2.md#en-loop-control",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Правило нормального завершения без break объяснено вместе с пустым обходом и continue; есть примеры влияния вложенности.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P2-Q10",
+            "tested_aspect": "Пустой цикл, continue и else"
+          },
+          {
+            "id": "P2-T02",
+            "tested_aspect": "Нормальное завершение и остановка маркером"
+          },
+          {
+            "id": "P2-T05",
+            "tested_aspect": "break внутреннего цикла и else"
+          }
+        ],
+        "reason": "Проверяются основные пути завершения и область действия.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P2-05",
+      "part_id": "P2",
+      "question": {
+        "ru": "Как получить последовательность Фибоначчи циклом, сохраняя два предыдущих значения?",
+        "en": "How can a loop generate Fibonacci numbers while keeping the two previous values?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Практические задания: Fibonacci"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Demonstrative questions: Fibonacci"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Tproger",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P2.md#ru-state-updates",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-accumulators",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснены сохранение состояния и одновременное присваивание; определения последовательности, начальных значений и перехода к следующему числу нет. Пример обмена двух имён не объясняет саму рекуррентную схему.",
+          "missing": "Нужен короткий разбор двух начальных значений, очередного перехода и границы количества/значения. Для QA это необязательное расширение, а не нарушение coverage.json."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P2.md#en-state-updates",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-accumulators",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснены сохранение состояния и одновременное присваивание; определения последовательности, начальных значений и перехода к следующему числу нет. Пример обмена двух имён не объясняет саму рекуррентную схему.",
+          "missing": "Нужен короткий разбор двух начальных значений, очередного перехода и границы количества/значения. Для QA это необязательное расширение, а не нарушение coverage.json."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Отдельной проверки Fibonacci нет. P2-Q04/P2-T04 проверяют только общее одновременное присваивание и не засчитываются как проверка этой задачи.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "missing": "Нужен короткий разбор двух начальных значений, очередного перехода и границы количества/значения. Для QA это необязательное расширение, а не нарушение coverage.json."
+    },
+    {
+      "id": "P2-06",
+      "part_id": "P2",
+      "question": {
+        "ru": "Как посчитать нули в конце десятичной записи факториала, не считая внутренние нули?",
+        "en": "How can you count trailing zeros in a factorial's decimal representation without counting internal zeros?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 25: trailing zeros of a factorial"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-DataCamp"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P2.md#ru-digits",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-loop-control",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-accumulators",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-math-reference",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть factorial, извлечение крайней цифры и остановка цикла; отсутствует объяснение, почему счётчик должен останавливаться на первой ненулевой цифре. Подсчёт всех нулей и конечных нулей — разные требования.",
+          "missing": "Нет конкретного условия остановки для конечной серии нулей и собственного примера с внутренним нулём."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P2.md#en-digits",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-loop-control",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-accumulators",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-math-reference",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть factorial, извлечение крайней цифры и остановка цикла; отсутствует объяснение, почему счётчик должен останавливаться на первой ненулевой цифре. Подсчёт всех нулей и конечных нулей — разные требования.",
+          "missing": "Нет конкретного условия остановки для конечной серии нулей и собственного примера с внутренним нулём."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "P2-T03 проверяет разбор цифр, но не trailing zeros; его ID не засчитывается как покрытие этой задачи.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D3",
+        "D6"
+      ],
+      "scope_decision": "Включена базовая версия через факториал и разбор цифр; формула по степеням пяти, требования оптимальной сложности и большие числа не требуются.",
+      "missing": "Нет конкретного условия остановки для конечной серии нулей и собственного примера с внутренним нулём."
+    },
+    {
+      "id": "P2-07",
+      "part_id": "P2",
+      "question": {
+        "ru": "Как перебрать пары индексов и найти наибольшее j - i при i < j и values[j] > values[i]?",
+        "en": "How can you examine index pairs to find the largest j - i where i < j and values[j] > values[i]?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 34: maximum index difference"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-DataCamp"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P2.md#ru-dependent-ranges",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-nested",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-search",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснены зависимый диапазон j > i и хранение лучшего результата. Не показаны выбор максимального расстояния именно среди подходящих пар и результат при отсутствии такой пары.",
+          "missing": "Для полного ответа нужен короткий разбор условия пары, обновления максимума и согласованного результата при отсутствии пары."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P2.md#en-dependent-ranges",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-nested",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-search",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснены зависимый диапазон j > i и хранение лучшего результата. Не показаны выбор максимального расстояния именно среди подходящих пар и результат при отсутствии такой пары.",
+          "missing": "Для полного ответа нужен короткий разбор условия пары, обновления максимума и согласованного результата при отсутствии пары."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "P2-Q14/P2-T05 проверяют зависимые пары и break, но не максимум j-i; это только предпосылки.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D3"
+      ],
+      "scope_decision": "Включён только прямой перебор вложенными циклами в рамках зависимых диапазонов. Оптимальный линейный алгоритм и новые структуры данных не требуются; пример — необязательная тренировка.",
+      "missing": "Для полного ответа нужен короткий разбор условия пары, обновления максимума и согласованного результата при отсутствии пары."
+    },
+    {
+      "id": "P3-01",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем изменяемый список отличается от неизменяемой строки и структуры кортежа?",
+        "en": "How does a mutable list differ from an immutable string and an immutable tuple structure?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 9: list versus tuple"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос о списке и кортеже"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопросы 5 и 31: mutability, list/tuple"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 1: mutable and immutable types"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопросы 2 и 4: list/tuple, mutability"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition/proficiency questions: list/tuple"
+        }
+      ],
+      "frequency": {
+        "collection_count": 6,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks",
+          "EN-Toptal",
+          "EN-DataCamp",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 5,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-index",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-return",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Показаны замена элемента и длины списка, невозможность замены символа строки и неизменяемая структура tuple. Не требуется хешируемость, память или оценка быстродействия.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-index",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-return",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Показаны замена элемента и длины списка, невозможность замены символа строки и неизменяемая структура tuple. Не требуется хешируемость, память или оценка быстродействия.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q01",
+            "tested_aspect": "Неизменяемость строки"
+          },
+          {
+            "id": "P3-Q08",
+            "tested_aspect": "Изменение общего списка"
+          },
+          {
+            "id": "P3-Q15",
+            "tested_aspect": "Возврат одного tuple"
+          }
+        ],
+        "reason": "Проверяются мутация списка и неизменяемость строки; структурная неизменяемость tuple отдельно не проверяется.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-02",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем сравнение через == отличается от is и как это показать на двух списках с одинаковыми элементами?",
+        "en": "How does == differ from is, and how can two lists with equal elements demonstrate the difference?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Различие == и is"
+        },
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/960812/",
+          "locator": "Во второй части: равенство и идентичность"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос == versus is"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 6: == versus is"
+        }
+      ],
+      "frequency": {
+        "collection_count": 4,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Tproger",
+          "RU-Yandex",
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 4,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P1.md#ru-comparisons",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-list-copy",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#ru-search",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-functions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть равенство значений, общие ссылки, is None и единичный пример идентичности функции. Нет явного общего определения is и сопоставления ==/is на одинаковых, но разных списках.",
+          "missing": "Нужен один явный абзац value equality против object identity и пример двух равных списков плюс alias. Не использовать интернирование строк или малых чисел как правило."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P1.md#en-comparisons",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-list-copy",
+              "role": "evidence"
+            },
+            {
+              "path": "P2.md#en-search",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-functions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть равенство значений, общие ссылки, is None и единичный пример идентичности функции. Нет явного общего определения is и сопоставления ==/is на одинаковых, но разных списках.",
+          "missing": "Нужен один явный абзац value equality против object identity и пример двух равных списков плюс alias. Не использовать интернирование строк или малых чисел как правило."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q08",
+            "tested_aspect": "Общий объект при alias и независимый внешний список при copy"
+          }
+        ],
+        "reason": "Банк проверяет общие ссылки, но не выбор оператора и контраст двух сравнений.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D2",
+        "D8"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "missing": "Нужен один явный абзац value equality против object identity и пример двух равных списков плюс alias. Не использовать интернирование строк или малых чисел как правило."
+    },
+    {
+      "id": "P3-03",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как соединить два списка и чем создание результата через + отличается от extend?",
+        "en": "How can two lists be combined, and how does using + differ from extend?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 1: соединение списков"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос о конкатенации списков"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 23: concatenate lists"
+        }
+      ],
+      "frequency": {
+        "collection_count": 3,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-list-methods",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Для + прямо указан новый список без изменения исходных; для extend объяснены добавление элементов в текущий список и результат None.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-list-methods",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Для + прямо указан новый список без изменения исходных; для extend объяснены добавление элементов в текущий список и результат None.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q09",
+            "tested_aspect": "extend и добавление отдельных элементов"
+          },
+          {
+            "id": "P3-T02",
+            "tested_aspect": "Изменение списка через extend"
+          }
+        ],
+        "reason": "extend проверяется; прямое сравнение нового списка через + и мутации не проверяется.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-04",
+      "part_id": "P3",
+      "question": {
+        "ru": "Почему повторение вложенного списка может создать общие внутренние объекты и как построить независимые строки?",
+        "en": "Why can repeating a nested list share inner objects, and how can independent rows be created?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первая часть: повторение ссылок вложенных списков"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 13: repeated nested list"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex",
+          "EN-Toptal"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-list-copy",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-nested-comprehensions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Разобраны shared = [[]] * 2 и создание [] на каждой итерации включения; показано различие наблюдаемых изменений.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-list-copy",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-nested-comprehensions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Разобраны shared = [[]] * 2 и создание [] на каждой итерации включения; показано различие наблюдаемых изменений.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q08",
+            "tested_aspect": "Общий вложенный объект после поверхностного копирования"
+          }
+        ],
+        "reason": "Общие вложенные ссылки проверяются, но конкретная ловушка повторения списка и её исправление не проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "normalization_note": "Для конкретного вопроса об общих внутренних объектах засчитаны только RU3 и EN2. Простое повторение списка из RU2/RU4 приведено как смежное, без увеличения частоты.",
+      "related_sources_not_counted": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 2 подтверждает только базовое повторение"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос о повторении без самостоятельного подтверждения вложенной ловушки"
+        }
+      ]
+    },
+    {
+      "id": "P3-05",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как проверить, есть ли значение в списке?",
+        "en": "How can you check whether a value is present in a list?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 3: принадлежность списку"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Дано in/not in и прямо сказано о наличии равного элемента; приведены успешная и неуспешная проверки.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Дано in/not in и прямо сказано о наличии равного элемента; приведены успешная и неуспешная проверки.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Есть только в статье: в банках есть in для строк, но нет проверки принадлежности значения списку.",
+        "article_only": true,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-06",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как развернуть список на месте и как получить отдельный список в обратном порядке?",
+        "en": "How can a list be reversed in place, and how can a separate reversed list be obtained?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 4: разворот"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос о развороте списка"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 19: разворот списка — [::-1] создаёт отдельный список, list.reverse() изменяет текущий"
+        }
+      ],
+      "frequency": {
+        "collection_count": 3,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-Toptal"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-list-methods",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-slices",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "reverse меняет текущий список и возвращает None; [::-1] даёт отдельный внешний список. Шаг среза объяснён отдельно.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-list-methods",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-slices",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: reverse меняет текущий список и возвращает None; [::-1] даёт отдельный внешний список. Шаг среза объяснён отдельно.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Есть только в статье: исходные банки не требуют различать reverse() и обратный срез списка.",
+        "article_only": true,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "normalization_note": "RU2 и RU4 остаются одной консервативной семьёй; EN2, вопрос 19, даёт вторую. Минимум 3 подборки / 2 семьи подтверждают сопоставление нового списка через срез и reverse() на месте."
+    },
+    {
+      "id": "P3-07",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем append отличается от extend и какой результат возвращают эти методы?",
+        "en": "How do append and extend differ, and what do these methods return?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 5: append versus extend"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 24: append versus extend"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-list-methods",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснено добавление одного объекта против элементов iterable и возврат None; список как один вложенный элемент отделён от расширения.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-list-methods",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснено добавление одного объекта против элементов iterable и возврат None; список как один вложенный элемент отделён от расширения.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-Q09",
+            "tested_aspect": "extend без вложенного списка и append возвращает None"
+          },
+          {
+            "id": "P3-T02",
+            "tested_aspect": "append, extend и наблюдаемый результат"
+          }
+        ],
+        "reason": "Проверяются различие добавления и результат методов.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-08",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем удаление через remove, pop и del отличается по выбору элемента и возвращаемому результату?",
+        "en": "How do remove, pop, and del differ in how they select an element and what they return?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 8: удаление элементов"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 25: remove, pop, del"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-list-methods",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Таблица и примеры объясняют первое равное значение, индекс, возвращаемый удалённый объект и del как инструкцию; описаны ошибки отсутствия/границы.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-list-methods",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Таблица и примеры объясняют первое равное значение, индекс, возвращаемый удалённый объект и del как инструкцию; описаны ошибки отсутствия/границы.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q09",
+            "tested_aspect": "remove первого вхождения и результат pop"
+          },
+          {
+            "id": "P3-T02",
+            "tested_aspect": "remove и pop в общей последовательности действий"
+          }
+        ],
+        "reason": "remove/pop проверяются; del в банке не проверяется.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-09",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как работают отрицательные индексы и срезы и чем выход за границу индекса отличается от широкого среза?",
+        "en": "How do negative indices and slices work, and how does an out-of-range index differ from a wide slice?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 30: slicing"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопросы 10 и 18: slices and bounds"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition questions: slicing and negative indices"
+        }
+      ],
+      "frequency": {
+        "collection_count": 3,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks",
+          "EN-Toptal",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 3,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-index",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-slices",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснены индекс с конца, IndexError, исключённый stop и безопасное усечение границы среза; для списка правила связаны со строками.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-index",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-slices",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснены индекс с конца, IndexError, исключённый stop и безопасное усечение границы среза; для списка правила связаны со строками.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-Q01",
+            "tested_aspect": "Отрицательный индекс и пустая строка"
+          },
+          {
+            "id": "P3-Q02",
+            "tested_aspect": "Безопасный [:5] не доказывает длину"
+          },
+          {
+            "id": "P3-T01",
+            "tested_aspect": "Индекс и срез строки"
+          }
+        ],
+        "reason": "Проверяются центральные граничные различия; не заявляется исчерпывающая проверка всех шагов среза.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-10",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как записать преобразование и отбор элементов списочным включением?",
+        "en": "How can a list comprehension express a transformation and a filter?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 7: цикл и comprehension"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 26: list comprehensions"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 17: comprehension over a list"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 5: list comprehension"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition questions: list comprehensions"
+        }
+      ],
+      "frequency": {
+        "collection_count": 5,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks",
+          "EN-Toptal",
+          "EN-DataCamp",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 5,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-comprehensions",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-nested-comprehensions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Различены результирующее выражение, цикл и фильтр после for; есть объяснение нового списка и независимого создания вложенных элементов.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-comprehensions",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-nested-comprehensions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Различены результирующее выражение, цикл и фильтр после for; есть объяснение нового списка и независимого создания вложенных элементов.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-Q11",
+            "tested_aspect": "Условное выражение и фильтр"
+          },
+          {
+            "id": "P3-T03",
+            "tested_aspect": "Отбор и преобразование строк в числа"
+          }
+        ],
+        "reason": "И синтаксическое различие, и практическое преобразование действительно проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-11",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как удалить повторы из списка и заранее решить, требуется ли сохранить исходный порядок?",
+        "en": "How can duplicates be removed from a list, and how should the required output order be decided?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 6: удаление повторов"
+        },
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос об удалении дублей"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-comprehensions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть обход, новый список и in, но нет объяснения накопления первого вхождения и зависимости решения от требования к порядку. Упоминание сохранения порядка самим list не объясняет дедупликацию.",
+          "missing": "Нужен короткий собственный пример с повторами и результатом в порядке первых вхождений; set/dict вводить не требуется."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-comprehensions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть обход, новый список и in, но нет объяснения накопления первого вхождения и зависимости решения от требования к порядку. Упоминание сохранения порядка самим list не объясняет дедупликацию.",
+          "missing": "Нужен короткий собственный пример с повторами и результатом в порядке первых вхождений; set/dict вводить не требуется."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Ни один исходный пункт не проверяет дедупликацию; в статье есть только необходимые операции.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ],
+      "scope_decision": "Включена простая дедупликация произвольного списка с явным требованием порядка. DataCamp Q27 — сортированный массив, изменение на месте и возврат k — иной контракт, поэтому его не считаем подтверждением этой группы.",
+      "missing": "Нужен короткий собственный пример с повторами и результатом в порядке первых вхождений; set/dict вводить не требуется."
+    },
+    {
+      "id": "P3-12",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем поверхностная копия вложенного списка отличается от глубокой и когда изменения останутся общими?",
+        "en": "How does a shallow copy of a nested list differ from a deep copy, and when will changes remain shared?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 34: shallow versus deep copy"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 16: shallow/deep copying"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 10: shallow/deep copying"
+        }
+      ],
+      "frequency": {
+        "collection_count": 3,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks",
+          "EN-Toptal",
+          "EN-DataCamp"
+        ],
+        "conservative_family_count": 3,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P3.md#ru-list-copy",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Присваивание, новый внешний список и общий внутренний объект объяснены на выполняемом примере. Фраза «без рекурсивного копирования» не объясняет сам deepcopy и не даёт построить полное сравнение способов.",
+          "missing": "Нужны определение deepcopy для вложенных списков и короткий контраст после изменения внутреннего списка; не нужны реализация memo, произвольные классы и циклы ссылок."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P3.md#en-list-copy",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Присваивание, новый внешний список и общий внутренний объект объяснены на выполняемом примере. Фраза «без рекурсивного копирования» не объясняет сам deepcopy и не даёт построить полное сравнение способов.",
+          "missing": "Нужны определение deepcopy для вложенных списков и короткий контраст после изменения внутреннего списка; не нужны реализация memo, произвольные классы и циклы ссылок."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q08",
+            "tested_aspect": "alias, отдельный внешний список и общий вложенный объект"
+          }
+        ],
+        "reason": "Поверхностная копия проверяется; глубокая копия и выбор способа не проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D5"
+      ],
+      "scope_decision": "Пограничная группа включена: это непосредственное продолжение согласованной темы копирования списков и независимости QA-данных. Включение явно ограничено вложенными списками простых значений.",
+      "missing": "Нужны определение deepcopy для вложенных списков и короткий контраст после изменения внутреннего списка; не нужны реализация memo, произвольные классы и циклы ссылок."
+    },
+    {
+      "id": "P3-13",
+      "part_id": "P3",
+      "question": {
+        "ru": "Почему переприсваивание параметра не меняет имя у вызывающего кода, а изменение переданного списка видно снаружи?",
+        "en": "Why does rebinding a parameter leave the caller's name unchanged, while mutating a passed list is visible to the caller?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Передача аргументов"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 18: argument passing"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Proficiency questions: passing arguments"
+        }
+      ],
+      "frequency": {
+        "collection_count": 3,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Tproger",
+          "EN-GeeksforGeeks",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 3,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-function-arguments",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Прямо объяснено связывание параметра с тем же объектом; пример adjust отделяет изменение целого, append общего списка и локальную перепривязку списка.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-function-arguments",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Прямо объяснено связывание параметра с тем же объектом; пример adjust отделяет изменение целого, append общего списка и локальную перепривязку списка.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "Есть только в статье: общие списки есть в P3-Q08/P3-T02, но ни один пункт не передаёт их в функцию и не проверяет поведение параметра.",
+        "article_only": true,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D8"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-14",
+      "part_id": "P3",
+      "question": {
+        "ru": "Почему список по умолчанию может сохранять изменения между вызовами и как помогает значение None?",
+        "en": "Why can a default list retain changes between calls, and how does using None help?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первый раздел «Изменяемые типы данных в параметрах по умолчанию»: повторные вызовы add_item и исправление через None"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 12: mutable default across calls"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex",
+          "EN-Toptal"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-functions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В статье прямо указаны однократное вычисление default, накопление состояния между вызовами и создание нового списка в теле при None. Этого объяснения достаточно для ответа, хотя отдельной трассировки двух вызовов нет.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-functions",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: В статье прямо указаны однократное вычисление default, накопление состояния между вызовами и создание нового списка в теле при None. Этого объяснения достаточно для ответа, хотя отдельной трассировки двух вызовов нет.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q13",
+            "tested_aspect": "Однократное вычисление значения по умолчанию"
+          }
+        ],
+        "reason": "Момент вычисления проверяется; накопление в нескольких вызовах и исправление через None в банке не проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "normalization_note": "Минимум подтверждений в прочитанных разделах: RU3/Яндекс Практикум (add_item, повторные вызовы и None) и EN2/Toptal. Оснований исключать RU3 как перепечатку не установлено. Похожая задача Simplilearn по-прежнему не увеличивает частоту."
+    },
+    {
+      "id": "P3-15",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как различаются локальное и глобальное имя и когда присваивание приводит к UnboundLocalError?",
+        "en": "How do local and global names differ, and when can assignment cause UnboundLocalError?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первая часть: функция и область имён"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопросы 19/21: local/global scope"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопросы 4/6: globals и local/global часть scope"
+        },
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Definition questions: scope"
+        }
+      ],
+      "frequency": {
+        "collection_count": 4,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex",
+          "EN-GeeksforGeeks",
+          "EN-Toptal",
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 4,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-scope",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть чтение глобального имени, локальное затенение, роль global и чтение до локального присваивания. Также отличено изменение содержимого списка от перепривязки глобального имени.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-scope",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть чтение глобального имени, локальное затенение, роль global и чтение до локального присваивания. Также отличено изменение содержимого списка от перепривязки глобального имени.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-Q14",
+            "tested_aspect": "Причина UnboundLocalError при +="
+          },
+          {
+            "id": "P3-T04",
+            "tested_aspect": "Локальное имя, global и состояние вызова"
+          }
+        ],
+        "reason": "Проверяются присваивание, локальность и глобальное изменение; вложенные enclosing/nonlocal не входят в нормализованный вопрос.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D8",
+        "D3"
+      ],
+      "scope_decision": "Включены только согласованные local/global. Полное правило LEGB, nonlocal и замыкания не засчитываются как пробел Python 1."
+    },
+    {
+      "id": "P3-16",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем имя функции без скобок отличается от вызова и зачем передавать функцию как аргумент?",
+        "en": "How does a function name without parentheses differ from a call, and why pass a function as an argument?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопрос func versus func()"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 16: function as an argument"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative",
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-functions",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-sorting",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Показано связывание второго имени с функцией и вызов через него; key=len демонстрирует передачу функции, а не результата len(...).",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-functions",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-sorting",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Показано связывание второго имени с функцией и вызов через него; key=len демонстрирует передачу функции, а не результата len(...).",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q13",
+            "tested_aspect": "Определение функции и момент исполнения тела"
+          }
+        ],
+        "reason": "Отличие def от вызова проверяется; передача объекта функции как аргумента и ошибочный key=len(...) не проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D3",
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-17",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как проверить буквенный, цифровой или буквенно-цифровой состав строки и почему цифровая проверка не заменяет int?",
+        "en": "How can a string be checked for letters, digits, or alphanumeric content, and why is a digit check not a substitute for int?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU4",
+          "url": "https://blog.skillfactory.ru/voprosy-s-sobesedovaniy-po-python/",
+          "locator": "Вопросы об isalpha, isnumeric и isalnum"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Lists-Conservative"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-string-checks",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Есть таблица методов, Unicode-различия isdecimal/isdigit/isnumeric, правило пустой строки и пример цифрового символа, не принимаемого int.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-string-checks",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Есть таблица методов, Unicode-различия isdecimal/isdigit/isnumeric, правило пустой строки и пример цифрового символа, не принимаемого int.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "частично",
+        "matches": [
+          {
+            "id": "P3-Q04",
+            "tested_aspect": "isdigit не гарантирует преобразование int"
+          },
+          {
+            "id": "P3-T01",
+            "tested_aspect": "isdigit и islower"
+          }
+        ],
+        "reason": "Связь цифровой классификации с преобразованием проверяется; isalpha/isalnum и полное различие трёх цифровых методов не проверяются.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-18",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как заменить все обычные пробелы в строке выбранным символом, сохранив исходную строку?",
+        "en": "How can every ordinary space in a string be replaced with a chosen character while preserving the original string?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 23: replace spaces"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-DataCamp"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-string-transform",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "replace объяснён как создание новой строки с заменой подстроки; отдельно сказано о неизменяемости источника. Применение к обычному пробелу следует из явно объяснённого метода, а не требует нового алгоритма.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-string-transform",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: replace объяснён как создание новой строки с заменой подстроки; отдельно сказано о неизменяемости источника. Применение к обычному пробелу следует из явно объяснённого метода, а не требует нового алгоритма.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-T01",
+            "tested_aspect": "replace и неизменившаяся исходная строка"
+          }
+        ],
+        "reason": "Проверяется операция замены; конкретный символ в задаче отличается и не является новым знанием.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-19",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как получить строку в нижнем регистре и что при этом происходит с исходным значением?",
+        "en": "How can a lowercase string be obtained, and what happens to the original value?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN4",
+          "url": "https://uk.indeed.com/career-advice/interviewing/python-interview-questions",
+          "locator": "Demonstrative questions: lowercase conversion"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-Indeed"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-string-transform",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Метод lower объяснён вместе с неизменяемостью строк и присваиванием результата новому имени.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-string-transform",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Метод lower объяснён вместе с неизменяемостью строк и присваиванием результата новому имени.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-T01",
+            "tested_aspect": "lower и сохранение исходной строки"
+          }
+        ],
+        "reason": "Проверяются преобразование регистра и источник.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-20",
+      "part_id": "P3",
+      "question": {
+        "ru": "Как условное выражение выбирает значение и чем оно отличается от фильтра в списочном включении?",
+        "en": "How does a conditional expression choose a value, and how does it differ from a comprehension filter?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Вопрос об условном выражении"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 35: ternary operator"
+        }
+      ],
+      "frequency": {
+        "collection_count": 2,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Tproger",
+          "EN-DataCamp"
+        ],
+        "conservative_family_count": 2,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": true
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-comprehensions",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#ru-branching",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Сопоставлены выбор одной из двух меток перед for и исключение элемента через if после for; P1 объясняет ветвления.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-comprehensions",
+              "role": "evidence"
+            },
+            {
+              "path": "P1.md#en-branching",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Сопоставлены выбор одной из двух меток перед for и исключение элемента через if после for; P1 объясняет ветвления.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-Q11",
+            "tested_aspect": "Условное выражение против фильтра"
+          }
+        ],
+        "reason": "Оба случая противопоставлены непосредственно.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D2"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "normalization_note": "Источники подтверждают условное выражение; сравнение с фильтром — собственная конкретизация в пределах того же правила, а не отдельный счётчик вопроса."
+    },
+    {
+      "id": "P3-21",
+      "part_id": "P3",
+      "question": {
+        "ru": "Чем list.sort отличается от sorted по изменению данных и возвращаемому результату?",
+        "en": "How do list.sort and sorted differ in mutation and return value?"
+      },
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 39: sort versus sorted"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "EN-GeeksforGeeks"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#ru-sorting",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Различены изменение списка с результатом None и новый список; дополнительно объяснены key, стабильность и reverse.",
+          "missing": null
+        },
+        "en": {
+          "status": "полностью",
+          "anchors": [
+            {
+              "path": "P3.md#en-sorting",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Различены изменение списка с результатом None и новый список; дополнительно объяснены key, стабильность и reverse.",
+          "missing": null
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "полностью",
+        "matches": [
+          {
+            "id": "P3-Q12",
+            "tested_aspect": "sort, sorted и стабильность"
+          },
+          {
+            "id": "P3-T03",
+            "tested_aspect": "Получение отсортированного списка"
+          },
+          {
+            "id": "P3-T05",
+            "tested_aspect": "Стабильный key=len"
+          }
+        ],
+        "reason": "Центральное различие проверяется прямо; дополнительные задания проверяют применение сортировки.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика."
+    },
+    {
+      "id": "P3-22",
+      "part_id": "P3",
+      "question": {
+        "ru": "Почему list += может изменить список, видимый через другое имя, а list = list + ... — перепривязать только одно имя?",
+        "en": "Why can list += change a list seen through another name, while list = list + ... rebinds only one name?"
+      },
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первая часть: a = a + b versus a += b"
+        }
+      ],
+      "frequency": {
+        "collection_count": 1,
+        "collection_denominator": 8,
+        "conservative_family_ids": [
+          "RU-Yandex"
+        ],
+        "conservative_family_count": 1,
+        "conservative_family_denominator": 7,
+        "repeated_in_independent_sample": false
+      },
+      "article_coverage": {
+        "ru": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P3.md#ru-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-list-copy",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#ru-function-arguments",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "Объяснены новый список через +, alias и мутация методами; пример += относится к int. Специальное поведение += для списка и его контраст с перепривязкой не объяснены.",
+          "missing": "Нужен небольшой парный пример с alias, демонстрирующий исходный список после += и после присваивания суммы."
+        },
+        "en": {
+          "status": "частично",
+          "anchors": [
+            {
+              "path": "P3.md#en-lists",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-list-copy",
+              "role": "evidence"
+            },
+            {
+              "path": "P3.md#en-function-arguments",
+              "role": "evidence"
+            }
+          ],
+          "evidence": "В английской версии: Объяснены новый список через +, alias и мутация методами; пример += относится к int. Специальное поведение += для списка и его контраст с перепривязкой не объяснены.",
+          "missing": "Нужен небольшой парный пример с alias, демонстрирующий исходный список после += и после присваивания суммы."
+        },
+        "language_difference": "Существенного различия для этого вопроса не обнаружено."
+      },
+      "bank_coverage": {
+        "status": "отсутствует",
+        "matches": [],
+        "reason": "P3-Q08/P3-T02 проверяют alias и методы, но не операции += и + на общем списке; отдельной проверки нет.",
+        "article_only": false,
+        "languages_checked": [
+          "ru",
+          "en"
+        ]
+      },
+      "technical_source_ids": [
+        "D8"
+      ],
+      "scope_decision": "Включено: соответствует согласованной базовой области подтопика.",
+      "missing": "Нужен небольшой парный пример с alias, демонстрирующий исходный список после += и после присваивания суммы."
+    }
+  ],
+  "adjacent_topics_excluded_from_main_denominator": [
+    {
+      "id": "A1",
+      "topic": "*args/**kwargs, positional-only и keyword-only параметры",
+      "observed_in": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Вопрос о вариативных аргументах"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 17"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 2"
+        }
+      ],
+      "decision": "Вне основного знаменателя: coverage.json ограничивает базовые функции определением, обычными параметрами, именованными/позиционными аргументами и default. Отсутствие *args/**kwargs не считается дефектом Python 1.",
+      "article_context": [
+        "P3.md#ru-functions",
+        "P3.md#en-functions"
+      ],
+      "bank_decision": "P3-Q13 проверяет только базовые параметры; расширение потребовало бы отдельного решения пользователя."
+    },
+    {
+      "id": "A2",
+      "topic": "zip и enumerate",
+      "observed_in": [
+        {
+          "source_id": "RU2",
+          "url": "https://skillbox.ru/media/code/spiski_v_python_11_voprosov_kotorye_mogut_zadat_na_sobesedovanii/",
+          "locator": "Пункт 10: парный обход через zip"
+        }
+      ],
+      "decision": "Вне основного знаменателя: выбранный курс не требует этих средств; параллельный обход не приравнивается к объяснённым вложенным циклам. Отдельный вопрос enumerate в прочитанной выборке не установлен.",
+      "article_context": [
+        "P2.md#ru-for",
+        "P2.md#en-for"
+      ],
+      "bank_decision": "Не проверяются; это смежная возможность, не пробел согласованного охвата."
+    },
+    {
+      "id": "A3",
+      "topic": "lambda, замыкания, полное LEGB и nonlocal",
+      "observed_in": [
+        {
+          "source_id": "RU1",
+          "url": "https://tproger.ru/articles/python-intervyu--chto-sprawivayut-i-kak-uspewno-otvetit",
+          "locator": "Вопрос о lambda"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопросы 20/21: LEGB/nonlocal"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопросы 3/6/11: lambda, scope, late binding"
+        }
+      ],
+      "decision": "Вне знаменателя. В P3-15 учитываются только локальные/глобальные имена. Не переносим весь более широкий вопрос об областях видимости в базовый расчёт.",
+      "article_context": [
+        "P3.md#ru-scope",
+        "P3.md#en-scope"
+      ],
+      "bank_decision": "P3-Q14/P3-T04 не доказывают владение замыканиями или nonlocal."
+    },
+    {
+      "id": "A4",
+      "topic": "Timsort, внутреннее устройство и сложность сортировки",
+      "observed_in": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Вопрос 38: sorting algorithm"
+        }
+      ],
+      "decision": "Вне знаменателя: согласованы использование sort/sorted и обзор пузырька, выбора и вставок; внутренний алгоритм Python — отдельная область.",
+      "article_context": [
+        "P3.md#ru-sorting-algorithms",
+        "P3.md#en-sorting-algorithms"
+      ],
+      "bank_decision": "Нельзя объявлять покрытие Timsort по вопросу P3-Q12 о стабильности."
+    },
+    {
+      "id": "A5",
+      "topic": "set/dict, хеширование, генераторы, ООП, декораторы, async/GIL/потоки и фреймворки",
+      "observed_in": [
+        {
+          "source_id": "EN1",
+          "url": "https://www.geeksforgeeks.org/python/python-interview-questions/",
+          "locator": "Разделы за пределами выбранных базовых тем"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Разделы за пределами базового списка"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопросы о других областях"
+        }
+      ],
+      "decision": "Исключены по заданным границам. Django, pytest, fixtures, Playwright и иные языки не входят в проценты и не называются пробелами.",
+      "article_context": [],
+      "bank_decision": "Не оценивались."
+    },
+    {
+      "id": "A6",
+      "topic": "Дедупликация отсортированного массива на месте с возвратом k",
+      "observed_in": [
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 27"
+        }
+      ],
+      "decision": "Отдельный контракт, не независимое подтверждение P3-11. Не включён в основной список, чтобы не раздваивать одну тему и не превращать аудит в набор алгоритмических задач.",
+      "article_context": [
+        "P3.md#ru-lists",
+        "P3.md#en-lists"
+      ],
+      "bank_decision": "Не проверяется; конкретный контракт не требуется coverage.json."
+    },
+    {
+      "id": "A7",
+      "topic": "Word segmentation, coin change и другие алгоритмические задачи со специальными требованиями",
+      "observed_in": [
+        {
+          "source_id": "EN3",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Практический раздел 26–34"
+        }
+      ],
+      "decision": "Динамическое программирование и специальные алгоритмы исключены. P2-07 включает только прямой базовый перебор пар, без требования оптимального алгоритма.",
+      "article_context": [],
+      "bank_decision": "Не оценивались."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "Высокий",
+      "groups": [
+        "P3-02"
+      ],
+      "target": [
+        "P3.md#ru-list-copy",
+        "P3.md#en-list-copy"
+      ],
+      "action": "После объяснения alias дать явное сравнение == (значение) и is (тот же объект). Собственный пример: два отдельно созданных списка [201] и третье имя для первого; сопоставить результаты до изменения.",
+      "bank_action": "Уточнить P3-Q08: добавить проверку равенства двух отдельных списков и идентичности alias; не полагаться на интернирование строк/чисел.",
+      "reason": "4 подборки / 4 консервативные семьи, RU+EN. Полезно при сравнении фактических и ожидаемых данных.",
+      "technical_source_ids": [
+        "D2",
+        "D8"
+      ]
+    },
+    {
+      "id": "R2",
+      "priority": "Высокий",
+      "groups": [
+        "P3-12"
+      ],
+      "target": [
+        "P3.md#ru-list-copy",
+        "P3.md#en-list-copy"
+      ],
+      "action": "После примера общей вложенной структуры объяснить deepcopy и показать отдельную глубокую копию [[201]]. Изменить внутренний список у исходника и сравнить shallow/deep. Ограничить обещание вложенными списками простых значений.",
+      "bank_action": "Подготовить вариант P3-Q08 с различием alias/shallow/deep, сохраняя текущую проверку общего внутреннего списка.",
+      "reason": "3 EN-подборки из разных учтённых семей. Прямое продолжение копирования и изоляции тестовых данных; подробности устройства copy не нужны.",
+      "technical_source_ids": [
+        "D5"
+      ]
+    },
+    {
+      "id": "R3",
+      "priority": "Высокий для банка; статья уже полная",
+      "groups": [
+        "P3-13"
+      ],
+      "target": [
+        "P3.md#ru-function-arguments",
+        "P3.md#en-function-arguments"
+      ],
+      "action": "Объяснение и пример adjust уже достаточны; переписывать статью не нужно.",
+      "bank_action": "Рассмотреть вариант P3-T04 с параметром списка: append, затем локальное присваивание; отдельно спросить состояние исходного списка. Не заменять текущую проверку global без оценки потери охвата.",
+      "reason": "3 семьи, RU+EN. Существенное знание сейчас есть только в статье.",
+      "technical_source_ids": [
+        "D8"
+      ]
+    },
+    {
+      "id": "R4",
+      "priority": "Средний",
+      "groups": [
+        "P3-22"
+      ],
+      "target": [
+        "P3.md#ru-list-copy",
+        "P3.md#en-list-copy"
+      ],
+      "action": "Добавить два независимых коротких фрагмента с values=[201] и alias=values: values += [404] и values = values + [404]. Объяснить изменение общего списка против привязки одного имени к новому.",
+      "bank_action": "Дополнительный вариант P3-Q08 или P3-T02 на наблюдение через alias; согласовать объём, чтобы не перегрузить пункт.",
+      "reason": "Одна RU-подборка, поэтому не называем вопрос повторяющимся. Полезность для QA-данных даёт средний приоритет.",
+      "technical_source_ids": [
+        "D8"
+      ]
+    },
+    {
+      "id": "R5",
+      "priority": "Средний для банка; статья уже полная",
+      "groups": [
+        "P3-14",
+        "P3-04"
+      ],
+      "target": [
+        "P3.md#ru-functions",
+        "P3.md#en-functions",
+        "P3.md#ru-list-copy",
+        "P3.md#en-list-copy"
+      ],
+      "action": "Не считать mutable default или повторение вложенных ссылок пробелом статьи: оба механизма объяснены.",
+      "bank_action": "Для P3-Q13 подготовить свой пример двух вызовов с изменяемым default и None-вариантом. Для P3-Q08 — короткий вариант повторённого вложенного списка. Не переносить примеры сайтов.",
+      "reason": "Минимум подтверждений mutable default: RU3 и EN2 — 2 подборки / 2 семьи, RU+EN; nested repetition также подтверждён двумя семьями RU+EN. Статьи полные, но банки проверяют предпосылки, а не полный сценарий.",
+      "technical_source_ids": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "R6",
+      "priority": "Средний/по решению редактора",
+      "groups": [
+        "P1-06"
+      ],
+      "target": [
+        "P1.md#ru-logic",
+        "P1.md#en-logic"
+      ],
+      "action": "После списка ложных значений добавить 2–3 предложения о bool как подтипе int и о том, что равенство True с 1 не доказывает ожидаемый тип данных. Пример ограничить скалярными значениями, без set/dict.",
+      "bank_action": "Рассмотреть уточнение P1-Q07 или отдельную будущую проверку точного типа; не заменять правило валидации одним числовым равенством.",
+      "reason": "Единственная полностью отсутствующая группа, но только одно RU-подтверждение. Для QA полезно различать bool и числовое поле.",
+      "technical_source_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "R7",
+      "priority": "Низкий/необязательный пример",
+      "groups": [
+        "P3-11"
+      ],
+      "target": [
+        "P3.md#ru-lists",
+        "P3.md#en-lists"
+      ],
+      "action": "Дать небольшой пример удаления повторов с сохранением первого появления через новый список и in. Сначала сформулировать требование к порядку, без ввода set/dict.",
+      "bank_action": "Необязательная вариация P3-T03 с повторяющимися кодами; согласовать новый ожидаемый результат и сохранение порядка.",
+      "reason": "2 RU-публикации, но 1 консервативная семья; независимое повторение не установлено.",
+      "technical_source_ids": [
+        "D1",
+        "D4"
+      ]
+    },
+    {
+      "id": "R8",
+      "priority": "Низкий/необязательная тренировка",
+      "groups": [
+        "P2-05",
+        "P2-06",
+        "P2-07"
+      ],
+      "target": [
+        "P2.md#ru-state-updates",
+        "P2.md#en-state-updates",
+        "P2.md#ru-digits",
+        "P2.md#en-digits",
+        "P2.md#ru-dependent-ranges",
+        "P2.md#en-dependent-ranges"
+      ],
+      "action": "Если нужен дополнительный пример, выбрать один: Fibonacci с двумя начальными значениями и трассировкой; остановка счёта конечных нулей на первой ненулевой цифре; максимум расстояния подходящей пары и явно согласованный результат отсутствия. Не добавлять все три автоматически.",
+      "bank_action": "Вариант P2-Q04/P2-T04 для одновременного обновления либо P2-T03 для конечной серии либо P2-Q14/P2-T05 для лучшей пары. Существующие пункты сейчас не засчитываются как проверки этих задач.",
+      "reason": "Fibonacci: 2 семьи RU+EN; две остальные задачи — по одной EN-подборке. Конкретные алгоритмические сюжеты не являются обязательствами coverage.json.",
+      "technical_source_ids": [
+        "D1",
+        "D3",
+        "D6"
+      ]
+    }
+  ],
+  "original_file_sha256": [
+    {
+      "file": "COURSE_READING.md",
+      "sha256": "b20f1ca32cb1399335079e1dee7934df559648132054fd649463f20c77631842"
+    },
+    {
+      "file": "coverage.json",
+      "sha256": "955f77f128ef767e445ccee7eef7a998d96ff281376b9af7e546faaa60249327"
+    },
+    {
+      "file": "P1.exercises.md",
+      "sha256": "3d0c438f1d7eb30d41e2d24b7594d79d0aa5958e908a43e744927fa32f7b8a96"
+    },
+    {
+      "file": "P1.md",
+      "sha256": "4c96f91287a32ed0a459ceeb53c08a6ad6f57f11d1a15a73c643210dc276163b"
+    },
+    {
+      "file": "P1.questions.json",
+      "sha256": "e47bc383f39fc1bc8762eaef0ff6c853a91ebe4476b22fb4809f2d463fcc761b"
+    },
+    {
+      "file": "P1.tasks.json",
+      "sha256": "a1454db9330a44f980972ee2d47c36d9ecd7562401a2dfca8b041dfb68866f1a"
+    },
+    {
+      "file": "P2.exercises.md",
+      "sha256": "dc9fb436076b24afb822234946e07127be69f3b8551620e3cf08d619592455c3"
+    },
+    {
+      "file": "P2.md",
+      "sha256": "4ddc2773fc75958f2afb85851a18807e3e2d81ede02b42c7e6ab829e0e0b436a"
+    },
+    {
+      "file": "P2.questions.json",
+      "sha256": "843024cfc3027891383b4c057cc00a56fc47c41f4a26d0c9a6da42ce08382df8"
+    },
+    {
+      "file": "P2.tasks.json",
+      "sha256": "5a951781d7a7ca69b916353b3f74e033c5ebb2696d6d2eb3460e3aabb5ca78be"
+    },
+    {
+      "file": "P3.exercises.md",
+      "sha256": "c446f7fcad7778bc0976912e44ee0762edd25e83782308bdbf37d0d83e2abeda"
+    },
+    {
+      "file": "P3.md",
+      "sha256": "69af68b6ff28f4e5597f2a93d9a6ecc8b75253c5ac868c6528689432dd3d8ce1"
+    },
+    {
+      "file": "P3.questions.json",
+      "sha256": "966e7f7fdfd7ee9826df1a783feb4bc114dec0f4cc68b1532644a8427fe2f3dc"
+    },
+    {
+      "file": "P3.tasks.json",
+      "sha256": "92f369ffb36dc52cb7b521bef1d57b5df04b9069b1f86094348540ad88e2d873"
+    },
+    {
+      "file": "README.md",
+      "sha256": "a30941482da03314c4adf36c8e85b2b476eaff223a1896e4199bc489653a5970"
+    },
+    {
+      "file": "render_exercises.py",
+      "sha256": "e93e8773c1991a7fdbf57a2f7b5aa8fe4b5f759603c4c6d05e1753cd46160279"
+    },
+    {
+      "file": "REVIEW.md",
+      "sha256": "4336cd1f31e2bc24bd63b4a7cda1e2ac2c3a4ee41d6402959b848ff090f2846c"
+    },
+    {
+      "file": "verification.json",
+      "sha256": "fb6afd3c19b9939d971765c8b21dcbfc8ae7db40e4e5d4a3cc965dbce2b676b0"
+    },
+    {
+      "file": "verify_content.py",
+      "sha256": "eeb9146e9e372412f59fa90ab3d12fc4d2ffb2323dcdf629674bcc0fa6837de6"
+    }
+  ],
+  "verification": {
+    "reference_validation": "PASS — якоря и 60 bank IDs прочитаны из исходных файлов; все ссылки матрицы разрешаются",
+    "source_integrity_before_save": "PASS — 19 файлов совпадают с исходными SHA-256",
+    "application_tests": "NOT_RUN — задача не меняет приложение",
+    "git_ci_database": "NOT_RUN — вне согласованной задачи",
+    "checks_performed_after_save": [
+      "JSON parse и полнота RU/EN",
+      "Уникальность IDs, источники и формулы частот",
+      "Якоря и IDs банков",
+      "Пересчёт итогов",
+      "Сохранность 19 исходных файлов",
+      "Наличие только трёх новых отчётов"
+    ],
+    "post_save_validation": {
+      "status": "PASS",
+      "engine": "PowerShell / System.Text.Json",
+      "unique_groups": 40,
+      "article_anchor_references": 148,
+      "bank_id_references": 58,
+      "local_markdown_links": 232,
+      "original_file_hashes_unchanged": 19,
+      "only_three_new_reports": true,
+      "json_duplicate_keys": 0,
+      "repeated_subset_groups": 20,
+      "repeated_subset_full": 17,
+      "repeated_subset_partial": 3,
+      "repeated_subset_absent": 0
+    },
+    "environment_limitation": "Первоначальный запуск системного python.exe завершился ошибкой доступа к launcher; равнозначные проверки выполнены PowerShell/.NET, без установки инструментов.",
+    "addressed_source_correction": {
+      "status": "PASS",
+      "checked_on": "2026-12-09",
+      "corrections": [
+        {
+          "group_id": "P3-14",
+          "source_id": "RU3",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первый раздел: повторные вызовы add_item и None"
+        },
+        {
+          "group_id": "P3-06",
+          "source_id": "EN2",
+          "url": "https://www.toptal.com/developers/python/interview-questions",
+          "locator": "Вопрос 19: [::-1] и list.reverse()"
+        }
+      ],
+      "reason": "Исправлены два установленных пропуска в уже включённых источниках. Новые страницы/подборки не добавлены, оценки статей и банков не менялись.",
+      "repeated_groups": 20
+    }
+  },
+  "repeated_groups_summary": {
+    "selection_rule": "frequency.conservative_family_count >= 2",
+    "denominator": 20,
+    "group_ids": [
+      "P1-01",
+      "P1-02",
+      "P1-04",
+      "P2-03",
+      "P2-05",
+      "P3-01",
+      "P3-02",
+      "P3-03",
+      "P3-04",
+      "P3-06",
+      "P3-07",
+      "P3-08",
+      "P3-09",
+      "P3-10",
+      "P3-12",
+      "P3-13",
+      "P3-14",
+      "P3-15",
+      "P3-16",
+      "P3-20"
+    ],
+    "formula": "Число полностью покрытых групп среди групп с >=2 подтверждёнными семьями / число таких групп × 100. Это отдельное невзвешенное подмножество; частичное не считается полным.",
+    "interpretation": "Отбор основан на минимуме подтверждений в прочитанных разделах. Отсутствие ссылки источника не доказывает отсутствия вопроса на всей странице; срез не является окончательным перечнем всех повторений.",
+    "by_part": {
+      "P1": {
+        "denominator": 3,
+        "group_ids": [
+          "P1-01",
+          "P1-02",
+          "P1-04"
+        ],
+        "articles": {
+          "ru": {
+            "полностью": 3,
+            "частично": 0,
+            "отсутствует": 0
+          },
+          "en": {
+            "полностью": 3,
+            "частично": 0,
+            "отсутствует": 0
+          }
+        },
+        "bank": {
+          "полностью": 0,
+          "частично": 2,
+          "отсутствует": 1
+        },
+        "full_article_percent": 100
+      },
+      "P2": {
+        "denominator": 2,
+        "group_ids": [
+          "P2-03",
+          "P2-05"
+        ],
+        "articles": {
+          "ru": {
+            "полностью": 1,
+            "частично": 1,
+            "отсутствует": 0
+          },
+          "en": {
+            "полностью": 1,
+            "частично": 1,
+            "отсутствует": 0
+          }
+        },
+        "bank": {
+          "полностью": 1,
+          "частично": 0,
+          "отсутствует": 1
+        },
+        "full_article_percent": 50
+      },
+      "P3": {
+        "denominator": 15,
+        "group_ids": [
+          "P3-01",
+          "P3-02",
+          "P3-03",
+          "P3-04",
+          "P3-06",
+          "P3-07",
+          "P3-08",
+          "P3-09",
+          "P3-10",
+          "P3-12",
+          "P3-13",
+          "P3-14",
+          "P3-15",
+          "P3-16",
+          "P3-20"
+        ],
+        "articles": {
+          "ru": {
+            "полностью": 13,
+            "частично": 2,
+            "отсутствует": 0
+          },
+          "en": {
+            "полностью": 13,
+            "частично": 2,
+            "отсутствует": 0
+          }
+        },
+        "bank": {
+          "полностью": 5,
+          "частично": 8,
+          "отсутствует": 2
+        },
+        "full_article_percent": 86.66666666666667
+      },
+      "all": {
+        "denominator": 20,
+        "group_ids": [
+          "P1-01",
+          "P1-02",
+          "P1-04",
+          "P2-03",
+          "P2-05",
+          "P3-01",
+          "P3-02",
+          "P3-03",
+          "P3-04",
+          "P3-06",
+          "P3-07",
+          "P3-08",
+          "P3-09",
+          "P3-10",
+          "P3-12",
+          "P3-13",
+          "P3-14",
+          "P3-15",
+          "P3-16",
+          "P3-20"
+        ],
+        "articles": {
+          "ru": {
+            "полностью": 17,
+            "частично": 3,
+            "отсутствует": 0
+          },
+          "en": {
+            "полностью": 17,
+            "частично": 3,
+            "отсутствует": 0
+          }
+        },
+        "bank": {
+          "полностью": 6,
+          "частично": 10,
+          "отсутствует": 4
+        },
+        "full_article_percent": 85
+      }
+    },
+    "own_part_only_sensitivity": {
+      "note": "P2-03 использует pass из P3; при требовании объяснения в одном Pn он становится частичным.",
+      "full": 16,
+      "partial": 4,
+      "absent": 0,
+      "denominator": 20,
+      "full_percent": 80
+    }
+  }
+}
+

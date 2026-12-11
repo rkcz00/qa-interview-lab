@@ -1,5 +1,9 @@
 # Прогресс, reset и подтверждение ответов — QIL-033/QIL-042
 
+## Расширение Python 1: режимы тем
+
+Для новых sectioned-тем действует [утверждённый контракт](SECTIONED_COURSE.md#completion-mastery-и-reset): N Published-разделов, r прочитанных; M — тесты Published-разделов и Published-задачи этих разделов, S — успешные компоненты. Completion=30*r/N+70*S/M с нулевым вкладом при N=0/M=0; Python 1: N=3, M=18. Mastery требует Read всех разделов и лучшего submitted ≥80% по каждому их тесту. Practice не влияет на mastery. Completion API добавляет sectioned scope и детали sections; старые поля остаются совместимыми. Ниже правило одного общего теста и максимум одной задачи описывает legacy_topic. Reset/generation/Answer/Finish общие для обоих режимов.
+
 Статус: backend completion/reset QIL-034, UI QIL-035 и Answer/Finish QIL-038/QIL-040 реализованы; [backend](COMPLETION_BACKEND.md), [UI](COMPLETION_UI.md), [test flow](ANSWER_FINISH.md). Reset остаётся 200 + GET; Practice входит в completion, но не mastery.
 
 QIL-042, 27 ноября 2026: утверждён отдельный reader и section-level progress по [TOPIC_SECTIONS_SPEC](TOPIC_SECTIONS_SPEC.md). QIL-043 реализует новую модель, дробный вклад статьи, динамические Read/mastery и Read-гейт нового Test/Practice start; [переход и provenance](SECTION_PROGRESS_BACKEND.md). После минимального перехода QIL-043 отдельные страницы реализует QIL-044: оглавление без тел/записи и один reader с marker текущего раздела. [UI и проверки](SECTION_READER_UI.md). Прежние JSON Progress/CompletionProgress/Result, activity-правила и Answer/Finish не расширяются.

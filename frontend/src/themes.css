@@ -28,6 +28,9 @@
   --color-progress-track: #dde5f0;
   --color-code: #edf1f7;
   --color-code-text: #263946;
+  --color-inline-bg: #e0eaf8;
+  --color-inline-text: #213d65;
+  --color-inline-border: #6b82a5;
   --color-backdrop: #1a263b80;
   --theme-color-scheme: light;
 }
@@ -61,6 +64,9 @@
   --color-progress-track: #394a5d;
   --color-code: #202d3b;
   --color-code-text: #d6e5f1;
+  --color-inline-bg: #2c455d;
+  --color-inline-text: #e1f1ff;
+  --color-inline-border: #7ea2c3;
   --color-backdrop: #09111bd9;
   --theme-color-scheme: dark;
 }

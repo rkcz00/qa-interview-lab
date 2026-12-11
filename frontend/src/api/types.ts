@@ -40,12 +40,14 @@ export interface SectionReadSummary {
   read_at: string | null
 }
 export interface TopicReading extends TopicSummary {
+  assessment_mode?: 'sectioned'
   language: Language
   progress_generation: string
   reading: ReadingState
   sections: SectionReadSummary[]
 }
 export interface SectionArticle {
+  assessment_mode?: 'sectioned'
   topic_id: string
   topic_title: string
   language: Language
@@ -97,6 +99,8 @@ export interface PublicQuestion {
 }
 
 export interface PendingAttempt {
+  section_id?: string
+  section_title?: string
   attempt_id: string
   topic_id: string
   status: 'in_progress'
@@ -111,6 +115,8 @@ export interface Result {
 }
 
 export interface SubmittedAttempt {
+  section_id?: string
+  section_title?: string
   attempt_id: string
   topic_id: string
   topic_title: string
@@ -125,6 +131,7 @@ export type Attempt = PendingAttempt | SubmittedAttempt
 export type PracticeNormalization = 'lf_trim_outer_v1' | 'lf_exact_v1'
 export type PracticeBlock = 'article_not_read' | 'test_not_submitted'
 export interface PracticePreview {
+  section_id?: string
   topic_id: string
   task_id: string
   practice_kind: 'single_correct_answer'
@@ -148,6 +155,8 @@ export interface PublicPracticeTask {
   answer_max_length: 5000
 }
 export interface PendingPractice {
+  section_id?: string
+  section_title?: string
   submission_id: string
   topic_id: string
   task_id: string
@@ -156,6 +165,8 @@ export interface PendingPractice {
   task: PublicPracticeTask
 }
 export interface SubmittedPractice {
+  section_id?: string
+  section_title?: string
   submission_id: string
   topic_id: string
   task_id: string
@@ -182,12 +193,27 @@ export interface Progress {
 export type ActivityStatus = 'unattempted' | 'failed' | 'passed'
 
 export interface TopicCompletion {
+  assessment_mode?: 'sectioned'
+  sections?: SectionCompletion[]
   topic_id: string
   article_read_at: string | null
   test: { status: ActivityStatus; best_result: Result | null }
   practice: { task_id: string; status: ActivityStatus } | null
   completion_progress: number
   mastered: boolean
+}
+
+export interface SectionCompletion {
+  section_id: string
+  article_read_at: string | null
+  test: { status: ActivityStatus; best_result: Result | null }
+  practice: { task_id: string; status: ActivityStatus }[]
+}
+export interface SectionPractice {
+  topic_id: string
+  section_id: string
+  language: Language
+  tasks: (PracticePreview & { position: number; status: ActivityStatus; submission_id: string | null })[]
 }
 
 export interface CompletionProgress {

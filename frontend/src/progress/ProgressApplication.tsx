@@ -36,15 +36,23 @@ function ProgressContent({ navigate }: { navigate: Navigate }) {
             <p className="topic-completion-percentage">{text.topicPercentage}: {formatPercentage(topic.completion_progress)}</p>
             <dl className="completion-statuses">
               <div><dt>{text.article}</dt><dd>{topic.article_read_at === null ? text.unread : text.read}</dd></div>
-              <div><dt>{text.test}</dt><dd><span className={`activity-status activity-status--${topic.test.status}`}>{text.activity[topic.test.status]}</span>
+              <div><dt>{topic.sections ? 'Тесты разделов' : text.test}</dt><dd>{topic.sections ?
+                <span>{topic.sections.filter(section => section.test.status === 'passed').length} из {topic.sections.length} тестов успешно</span> :
+                <span className={`activity-status activity-status--${topic.test.status}`}>{text.activity[topic.test.status]}</span>}
                 {topic.test.best_result !== null && <p className="help-text test-result-counts">
                   {text.best(topic.test.best_result.correct_count, topic.test.best_result.total_count)} ({formatPercentage(topic.test.best_result.percentage)})
                 </p>}
               </dd></div>
-              <div><dt>{text.practice}</dt><dd>{topic.practice === null ? text.noPractice :
+              <div><dt>{text.practice}</dt><dd>{topic.assessment_mode === 'sectioned' ? 'Задачи каждого раздела — ниже' : topic.practice === null ? text.noPractice :
                 <span className={`activity-status activity-status--${topic.practice.status}`}>{text.activity[topic.practice.status]}</span>}</dd></div>
               <div><dt>{text.mastery}</dt><dd>{topic.mastered ? text.mastered : text.notMastered}</dd></div>
             </dl>
+            {topic.sections && <ol className="section-progress-list">{topic.sections.map((section, index) => <li key={section.section_id}>
+              <NavigationLink to={`/topics/${encodeURIComponent(topic.topic_id)}/sections/${encodeURIComponent(section.section_id)}`} navigate={navigate}>Раздел {index + 1}</NavigationLink>
+              <p>{section.article_read_at ? text.read : text.unread}. Тест: {text.activity[section.test.status]}</p>
+              {section.test.best_result && <p className="help-text">{text.best(section.test.best_result.correct_count, section.test.best_result.total_count)}</p>}
+              <ul>{section.practice.map((task, number) => <li key={task.task_id}>Задача {number + 1}: {text.activity[task.status]}</li>)}</ul>
+            </li>)}</ol>}
           </li>)}
         </ul>
       </section>}

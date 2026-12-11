@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "python_version": "3.14.2",
+  "parts": [
+    {
+      "part_id": "P1",
+      "questions": 15,
+      "tasks": 5,
+      "article_examples_both_languages": 30,
+      "article_sections_per_language": 12,
+      "article_coverage_labels": 6,
+      "assessment_coverage_labels": 6,
+      "article_topics_without_a_dedicated_assessment_label": [],
+      "approx_words_including_code": {
+        "ru": 2741,
+        "en": 3102
+      },
+      "status": "PASS"
+    },
+    {
+      "part_id": "P2",
+      "questions": 15,
+      "tasks": 5,
+      "article_examples_both_languages": 38,
+      "article_sections_per_language": 17,
+      "article_coverage_labels": 10,
+      "assessment_coverage_labels": 10,
+      "article_topics_without_a_dedicated_assessment_label": [],
+      "approx_words_including_code": {
+        "ru": 3145,
+        "en": 3562
+      },
+      "status": "PASS"
+    },
+    {
+      "part_id": "P3",
+      "questions": 15,
+      "tasks": 5,
+      "article_examples_both_languages": 84,
+      "article_sections_per_language": 27,
+      "article_coverage_labels": 22,
+      "assessment_coverage_labels": 22,
+      "article_topics_without_a_dedicated_assessment_label": [],
+      "approx_words_including_code": {
+        "ru": 6798,
+        "en": 7578
+      },
+      "status": "PASS"
+    }
+  ],
+  "scope": "Editorial checks only; content meaning and translation reviewed separately, no app/DB/CI acceptance."
+}

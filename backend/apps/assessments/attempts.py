@@ -13,10 +13,11 @@ def _texts_by_language(translations, field):
     return {row.language: getattr(row, field) for row in rows}
 
 
-def build_snapshot(topic):
+def build_snapshot(topic, section=None):
     """Capture the score keys and both languages while the topic row is locked."""
     questions = []
-    for question in topic.questions.all():
+    rows = topic.questions.all() if section is None else topic.questions.filter(section=section)
+    for question in rows:
         key = QuestionKey.from_question(question)
         questions.append({
             "question_id": key.question_id,
@@ -36,11 +37,14 @@ def build_snapshot(topic):
     if not questions:
         raise ValueError("An attempt requires at least one question.")
 
-    return {
+    snapshot = {
         "topic_id": str(topic.pk),
         "topic_titles": _texts_by_language(topic.translations.all(), "title"),
         "questions": questions,
     }
+    if section is not None:
+        snapshot.update(section_id=str(section.pk), section_titles=_texts_by_language(section.translations.all(), "title"))
+    return snapshot
 
 
 def grade_snapshot(snapshot, answers):

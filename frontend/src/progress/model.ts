@@ -28,6 +28,7 @@ export function progressView(catalog: readonly TopicSummary[], completion: Compl
     } },
     practice: topic.practice === null ? null : { task_id: topic.practice.task_id, status: topic.practice.status },
     completion_progress: topic.completion_progress, mastered: topic.mastered,
+    ...(topic.assessment_mode ? { assessment_mode: topic.assessment_mode, sections: topic.sections } : {}),
   }))
   return { topics, navigationTopics, total: topics.length, mastered: topics.filter(topic => topic.mastered).length,
     percentage: completion.overall_completion_progress, generation: completion.progress_generation }

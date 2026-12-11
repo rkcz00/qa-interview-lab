@@ -94,9 +94,9 @@ for (const theme of themeChoices) {
       assert.ok(match)
       for (const key of palette(match[1]).keys()) assert.ok(key.startsWith('--color-') || key === '--theme-color-scheme')
     }
-    assert.equal(colors.get('--font-article-family'), "'Segoe UI', Arial, sans-serif")
-    assert.equal(colors.get('--line-reading'), '1.85')
-    assert.equal(colors.get('--measure-reading'), '57ch')
+    assert.equal(colors.get('--font-article-family'), "'Roboto', Arial, sans-serif")
+    assert.equal(colors.get('--line-reading'), '1.6')
+    assert.equal(colors.get('--measure-reading'), '63.875rem')
     assert.notEqual(colors.get('--color-page'), '#000000')
   })
   for (const [fg, bg, minimum] of [
@@ -105,6 +105,7 @@ for (const theme of themeChoices) {
     ['link', 'page', 4.5], ['link', 'surface', 4.5], ['link-hover', 'page', 4.5],
     ['accent', 'accent-soft', 4.5], ['on-accent', 'accent', 4.5], ['on-accent', 'accent-hover', 4.5],
     ['disabled-text', 'disabled', 4.5], ['code-text', 'code', 4.5],
+    ['inline-text', 'inline-bg', 4.5], ['inline-border', 'inline-bg', 3],
     ['error', 'page', 4.5], ['error', 'error-bg', 4.5], ['success', 'page', 4.5], ['success', 'success-bg', 4.5],
     ['warning', 'warning-bg', 4.5], ['focus', 'page', 3], ['focus', 'surface', 3],
     ['control-border', 'page', 3], ['control-border', 'surface', 3],

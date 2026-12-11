@@ -165,7 +165,8 @@ def test_state_migration_preserves_existing_user_content_read_and_snapshots(bili
         MigrationExecutor(connection).migrate([("assessments", "0004_user_progress_state")])
         assert User.objects.filter(pk=user.pk).exists() and Topic.objects.filter(pk=bilingual_topic.pk).exists()
         assert TopicProgress.objects.get(pk=mark.pk).article_read_at == mark.article_read_at
-        assert Attempt.objects.get(pk=attempt.pk).content_snapshot == attempt.content_snapshot
+        historical = MigrationExecutor(connection).loader.project_state([("assessments", "0004_user_progress_state")]).apps
+        assert historical.get_model("assessments", "Attempt").objects.get(pk=attempt.pk).content_snapshot == attempt.content_snapshot
         assert PracticeSubmission.objects.get(pk=work.pk).task_snapshot == work.task_snapshot
         assert not UserProgressState.objects.exists()
     finally:

@@ -136,7 +136,8 @@ def test_all_palettes_auth_learning_test_practice_interviewer_progress_and_reset
     article = page.locator('.article-body')
     def readable(_):
         expect(article).to_have_attribute('lang', 'en')
-        check(article.evaluate("(e, mobile) => {const s=getComputedStyle(e); return s.fontFamily.includes('Segoe UI') && s.fontSize===(mobile?'18px':'20px') && Math.abs(parseFloat(s.lineHeight)-(mobile?32.4:37))<.02}", size['width'] < 761), 'Long articles keep the approved reading metrics')
+        page.evaluate('document.fonts.ready')
+        check(article.evaluate("e => {const s=getComputedStyle(e); return s.fontFamily.includes('Roboto') && document.fonts.check('16px Roboto', 'Пример example') && s.fontSize==='16px' && Math.abs(parseFloat(s.lineHeight)-25.6)<.02}"), 'Long articles keep the approved local Roboto metrics')
     palettes(page, 'reader', size, readable)
     page.reload()
     expect(article).to_have_attribute('lang', 'en')

@@ -62,10 +62,27 @@ def auth_app():
         pytest.fail("Auth E2E PostgreSQL connection failed; credentials were not logged", pytrace=False)
     created = False
     processes = []
+    resource_file = None
+    resource_directory = os.environ.get("QIL_TEST_RESOURCE_DIRECTORY")
+    if resource_directory:
+        directory = Path(resource_directory).resolve()
+        if not directory.is_relative_to((ROOT / ".cache").resolve()) or directory.is_symlink():
+            pytest.fail("Local resource registry must stay in the ignored project cache", pytrace=False)
+        directory.mkdir(parents=True, exist_ok=True)
+        resource_file = directory / (database + ".json")
+        if resource_file.exists():
+            pytest.fail("Resource ownership marker must be new", pytrace=False)
+
+    def record_resources(stage):
+        if resource_file:
+            resource_file.write_text(json.dumps({"task": "Python1-local-verification", "stage": stage,
+                "pytest_pid": os.getpid(), "database": database, "created": created,
+                "process_ids": [process.pid for process in processes]}), encoding="utf-8")
     try:
         with maintenance.cursor() as cursor:
             cursor.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database)))
         created = True
+        record_resources("database-created")
         backend_env = dict(os.environ, DJANGO_SETTINGS_MODULE="config.settings", DJANGO_DEBUG="true",
             DJANGO_ALLOWED_HOSTS="127.0.0.1,localhost", DJANGO_SECRET_KEY=secrets.token_urlsafe(48),
             POSTGRES_DB=database, POSTGRES_TEST_DB="unused_" + uuid4().hex,
@@ -111,6 +128,24 @@ def auth_app():
             return data
 
         owned_admin_topics = set()
+        owned_sectioned_topics = set()
+
+        def sectioned_data(action, topic_id=None):
+            if action == "cleanup" and topic_id not in owned_sectioned_topics:
+                pytest.fail("Sectioned cleanup requires a fixture-owned topic", pytrace=False)
+            command = [sys.executable, "-B", str(ROOT / "tests/e2e/sectioned_data.py"), database, action]
+            if topic_id:
+                command.append(topic_id)
+            result = subprocess.run(command, cwd=ROOT, env=backend_env, stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
+            if result.returncode:
+                pytest.fail("Sectioned data fixture failed; private diagnostics suppressed", pytrace=False)
+            payload = json.loads(result.stdout)
+            if action in {"create", "course"}:
+                owned_sectioned_topics.add(payload["id"])
+            if action == "cleanup":
+                owned_sectioned_topics.remove(topic_id)
+            return payload
 
         def content_admin_data(action, **payload):
             if action == "own" and set(payload) == {"topic_id"} and str(payload["topic_id"]).isdigit():
@@ -133,6 +168,7 @@ def auth_app():
         with backend_http([sys.executable, "-B", str(ROOT / "tests/api/harness.py"), database],
                 cwd=ROOT / "backend", env=backend_env) as (backend, backend_process):
             processes.append(backend_process)
+            record_resources("backend-started")
             # Vite only needs the public proxy address, never database or Django secrets.
             frontend_env = {key: value for key, value in os.environ.items()
                 if not key.startswith(("POSTGRES_", "DJANGO_", "VITE_"))}
@@ -140,9 +176,10 @@ def auth_app():
             with backend_http([node, str(ROOT / "frontend/tests/preview-server.mjs")],
                     cwd=ROOT / "frontend", env=frontend_env) as (frontend, frontend_process):
                 processes.append(frontend_process)
+                record_resources("frontend-started")
                 yield SimpleNamespace(url=str(frontend.base_url).rstrip("/"),
                     admin_url=str(backend.base_url).rstrip("/"), learning_data=learning_data,
-                    content_admin_data=content_admin_data, practice_data=practice_data)
+                    content_admin_data=content_admin_data, practice_data=practice_data, sectioned_data=sectioned_data)
     finally:
         try:
             if created:
@@ -154,6 +191,7 @@ def auth_app():
                         pytest.fail("Auth E2E database cleanup failed", pytrace=False)
             if any(process.poll() is None for process in processes):
                 pytest.fail("Auth E2E process cleanup failed", pytrace=False)
+            record_resources("cleaned")
             print("AUTH_E2E_CLEANUP=PASS database and owned processes")
         finally:
             maintenance.close()
@@ -192,3 +230,21 @@ def practice_topics(auth_app):
         yield data
     finally:
         auth_app.practice_data("cleanup", data["ids"])
+
+
+@pytest.fixture
+def sectioned_topic(auth_app):
+    data = auth_app.sectioned_data("create")
+    try:
+        yield data
+    finally:
+        auth_app.sectioned_data("cleanup", data["id"])
+
+
+@pytest.fixture
+def reviewed_course(auth_app):
+    data = auth_app.sectioned_data("course")
+    try:
+        yield data
+    finally:
+        auth_app.sectioned_data("cleanup", data["id"])

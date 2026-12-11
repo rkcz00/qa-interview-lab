@@ -93,7 +93,7 @@ def test_data_migration_requires_provenance_and_copies_only_original_section(mon
     executor = MigrationExecutor(connection)
     latest = executor.loader.graph.leaf_nodes()
     executor.migrate(latest)
-    base = [node for node in latest if node[0] not in {"learning", "assessments"}]
+    base = [node for node in latest if node[0] not in {"learning", "assessments", "practice"}] + [("practice", "0001_initial")]
     before = [*base, ("learning", "0002_topic_revision"), ("assessments", "0004_user_progress_state")]
     content_target = [*base, ("learning", "0003_topic_sections"), ("assessments", "0004_user_progress_state")]
     MigrationExecutor(connection).migrate(before)
@@ -138,7 +138,10 @@ def test_data_migration_requires_provenance_and_copies_only_original_section(mon
             original.delete()
         MigrationExecutor(connection).migrate(latest)
         new = MigrationExecutor(connection).loader.project_state(latest).apps
-        assert unchanged == {key: list(new.get_model(*key).objects.order_by("pk").values()) for key in tracked}
+        assert unchanged == {key: list(new.get_model(*key).objects.order_by("pk").values(
+            *[field.attname for field in old.get_model(*key)._meta.concrete_fields])) for key in tracked}
+        assert new.get_model("learning", "Topic").objects.get(pk=topic.pk).assessment_mode == "legacy_topic"
+        assert new.get_model("assessments", "Attempt").objects.get().section_id is None
         marks = list(new.get_model("assessments", "TopicSectionProgress").objects.values_list("user_id", "section_id", "read_at"))
         assert marks == ([(user.pk, original_id, first)] if original_exists else [])
         assert not new.get_model("assessments", "TopicSectionProgress").objects.filter(section_id=later.pk).exists()

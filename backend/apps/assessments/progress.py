@@ -1,8 +1,8 @@
 from django.contrib.postgres.expressions import ArraySubquery
-from django.db.models import Exists, OuterRef
+from django.db.models import Exists, F, OuterRef
 from django.db.models.functions import JSONObject
 
-from apps.learning.models import Topic
+from apps.learning.models import AssessmentMode, Topic, TopicSection, TopicStatus
 
 from .models import Attempt, AttemptStatus, TopicProgress, TopicSectionProgress
 from .reading import aggregate_read_at, with_reading
@@ -43,12 +43,17 @@ def user_progress(user_id):
     submitted = _submitted_attempts(user_id).filter(topic_id=OuterRef("pk"))
     legacy = TopicProgress.objects.filter(user_id=user_id, topic_id=OuterRef("pk"))
     marks = TopicSectionProgress.objects.filter(user_id=user_id, section__topic_id=OuterRef("pk"))
+    passed = Attempt.objects.filter(user_id=user_id, section_id=OuterRef("pk"), status=AttemptStatus.SUBMITTED).annotate(
+        points=F("correct_count") * 100).filter(points__gte=F("total_count") * 80)
+    unfinished = TopicSection.objects.filter(topic_id=OuterRef("pk"), status=TopicStatus.PUBLISHED).filter(~Exists(passed))
     rows = with_reading(Topic.objects.filter(Exists(submitted) | Exists(legacy) | Exists(marks)), user_id).annotate(
         counts=ArraySubquery(submitted.values(item=JSONObject(correct_count="correct_count", total_count="total_count"))),
-    ).order_by("pk").values("pk", "sections_total", "sections_read", "legacy_read_at", "latest_section_read_at", "counts")
+        sections_passed=~Exists(unfinished),
+    ).order_by("pk").values("pk", "sections_total", "sections_read", "legacy_read_at", "latest_section_read_at", "counts", "assessment_mode", "sections_passed")
     return [
-        summarize_progress(
+        {**summarize_progress(
             row["pk"], aggregate_read_at(row["sections_total"], row["sections_read"], row["legacy_read_at"], row["latest_section_read_at"]),
             ((item["correct_count"], item["total_count"]) for item in row["counts"]),
-        ) for row in rows
+        ), **({"best_result": None, "mastered": row["sections_total"] > 0 and row["sections_read"] == row["sections_total"] and row["sections_passed"]}
+            if row["assessment_mode"] == AssessmentMode.SECTIONED else {})} for row in rows
     ]
