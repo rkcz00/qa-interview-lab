@@ -1,0 +1,4782 @@
+{
+  "schema": "qil-python-coverage-v1",
+  "task_id": "QIL-PYTHON-CORE-CONSOLIDATION",
+  "status": "EDITORIAL_AUDIT_COMPLETE",
+  "course": "Python Core",
+  "catalogue": "catalogue.json",
+  "input_sha256": {
+    "catalogue.json": "03336d0eeeb8b77f42ebffbb2ac33650747093d636684badba559875709b599f",
+    "../../content/courses/python1/course.json": "74544ed9789c37b3babbcbbf5a43cba72788bbfb5ba334fbc41a9b79d08b3028",
+    "../../content/courses/python1/editorial/P1.md": "4b03d486a3d63f553d0fdf96b2295cbeb42cb66e5a3aa28b81cd7010bc6fee97",
+    "../../content/courses/python1/editorial/P2.md": "84b026a3b76a22f581d0a19f6f4acd1c6f3f073d2d1fe351f7016efb09d01107",
+    "../../content/courses/python1/editorial/P3.md": "cf653493789ca851ea9e84afebf8fd3271df428b1ac397bc07ebeeeb1b261c1e",
+    "../../content/courses/python2/course.json": "6668527d315f7f6c1affc6e0aac415a8216bb6e1859262b803d815f9b802bd36",
+    "../../content/courses/python2/editorial/P1.md": "6dc580402fa695b9aeb69d1b71564078d0ea1ce1f23bedb7bfbb4b40a549325c",
+    "../../content/courses/python2/editorial/P2.md": "21590d4aaed7c92b4a45186dbed4102fdeb968a13d465f1737fed42f8a8c7886",
+    "../../content/courses/python2/editorial/P3.md": "5ddc175db9c5ffece7418886d32a9cffcc47c80cbcf298a096fc58df46569318"
+  },
+  "method": {
+    "covered": "Ответ на все части выводится из статей на обоих языках, в том числе из нескольких разборов.",
+    "partial": "Есть объяснение самостоятельной части вопроса. Остальное требует нового материала.",
+    "not_covered": "Нет объяснения предмета вопроса. Базовые предпосылки не засчитываются.",
+    "evidence": "Пути от папки отчёта, строки с 1 включительно. reviewed_sections указывает на sections[].languages[ru/en] с полными границами проверки. support подтверждает тезис, contrast показывает границу смежного объяснения. Пустой passages означает отсутствие релевантного абзаца. Для отрицательного вывода проверены все шесть разделов.",
+    "basis": "Только статьи. Нет оценки банков, переноса в приложение или всех навыков QA."
+  },
+  "topics": [
+    {
+      "id": "AUT-T01",
+      "title": "Python Core",
+      "catalogue_title": "Язык, коллекции, функции и файлы",
+      "total": 19,
+      "covered": 19,
+      "partial": 0,
+      "not_covered": 0,
+      "subtopics": [
+        {
+          "id": "AUT-T01-values",
+          "title": "Значения и управление потоком"
+        },
+        {
+          "id": "AUT-T01-collections",
+          "title": "Коллекции и общие ссылки"
+        },
+        {
+          "id": "AUT-T01-functions",
+          "title": "Вызовы и обработка последовательностей"
+        },
+        {
+          "id": "AUT-T01-files",
+          "title": "Текст, байты и файлы"
+        }
+      ]
+    },
+    {
+      "id": "AUT-T02",
+      "title": "ООП и инженерные приёмы Python",
+      "catalogue_title": "ООП и инженерные приёмы Python",
+      "total": 17,
+      "covered": 1,
+      "partial": 5,
+      "not_covered": 11,
+      "subtopics": [
+        {
+          "id": "AUT-T02-objects",
+          "title": "Объекты, состояние и методы"
+        },
+        {
+          "id": "AUT-T02-design",
+          "title": "Наследование и композиция"
+        },
+        {
+          "id": "AUT-T02-data_models",
+          "title": "Типы и модели данных"
+        },
+        {
+          "id": "AUT-T02-errors",
+          "title": "Ошибки и управление ресурсами"
+        },
+        {
+          "id": "AUT-T02-execution",
+          "title": "Импорт, итераторы и обёртки"
+        }
+      ]
+    },
+    {
+      "id": "AUT-T03",
+      "title": "Организация тестов в pytest",
+      "catalogue_title": "Организация тестов в pytest",
+      "total": 19,
+      "covered": 0,
+      "partial": 1,
+      "not_covered": 18,
+      "subtopics": [
+        {
+          "id": "AUT-T03-collection",
+          "title": "Сбор и результаты проверок"
+        },
+        {
+          "id": "AUT-T03-fixture_lifetime",
+          "title": "Фикстуры, зависимости и очистка"
+        },
+        {
+          "id": "AUT-T03-cases",
+          "title": "Наборы данных и метки"
+        },
+        {
+          "id": "AUT-T03-isolation",
+          "title": "Изоляция и диагностика"
+        }
+      ]
+    },
+    {
+      "id": "AUT-T04",
+      "title": "Playwright для Python",
+      "catalogue_title": "Playwright для Python",
+      "total": 22,
+      "covered": 0,
+      "partial": 0,
+      "not_covered": 22,
+      "subtopics": [
+        {
+          "id": "AUT-T04-locators",
+          "title": "Локаторы и область поиска"
+        },
+        {
+          "id": "AUT-T04-waiting",
+          "title": "Действия, проверки и навигация"
+        },
+        {
+          "id": "AUT-T04-sessions",
+          "title": "Сессии и интеграция с pytest"
+        },
+        {
+          "id": "AUT-T04-network",
+          "title": "Сетевые события, подмены и API"
+        },
+        {
+          "id": "AUT-T04-maintenance",
+          "title": "Архитектура и воспроизводимость прогона"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "S01",
+      "course": "Python Core",
+      "origin_course": "PYTHON1",
+      "origin_section": "P1",
+      "origin_position": 10,
+      "file": "../../content/courses/python1/editorial/P1.md",
+      "course_file": "../../content/courses/python1/course.json",
+      "languages": {
+        "ru": {
+          "title": "Условия и типы данных",
+          "heading": "Русский",
+          "start": 3,
+          "end": 362
+        },
+        "en": {
+          "title": "Conditions and data types",
+          "heading": "English",
+          "start": 364,
+          "end": 723
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "course": "Python Core",
+      "origin_course": "PYTHON1",
+      "origin_section": "P2",
+      "origin_position": 20,
+      "file": "../../content/courses/python1/editorial/P2.md",
+      "course_file": "../../content/courses/python1/course.json",
+      "languages": {
+        "ru": {
+          "title": "Циклы и разбор кода",
+          "heading": "Русский",
+          "start": 3,
+          "end": 478
+        },
+        "en": {
+          "title": "Loops and code tracing",
+          "heading": "English",
+          "start": 480,
+          "end": 955
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "course": "Python Core",
+      "origin_course": "PYTHON1",
+      "origin_section": "P3",
+      "origin_position": 30,
+      "file": "../../content/courses/python1/editorial/P3.md",
+      "course_file": "../../content/courses/python1/course.json",
+      "languages": {
+        "ru": {
+          "title": "Строки, списки и функции",
+          "heading": "Русский",
+          "start": 3,
+          "end": 1104
+        },
+        "en": {
+          "title": "Strings, lists and functions",
+          "heading": "English",
+          "start": 1106,
+          "end": 2207
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "course": "Python Core",
+      "origin_course": "PYTHON2",
+      "origin_section": "P1",
+      "origin_position": 10,
+      "file": "../../content/courses/python2/editorial/P1.md",
+      "course_file": "../../content/courses/python2/course.json",
+      "languages": {
+        "ru": {
+          "title": "Коллекции и тестовые данные",
+          "heading": "Русский",
+          "start": 3,
+          "end": 420
+        },
+        "en": {
+          "title": "Collections and test data",
+          "heading": "English",
+          "start": 422,
+          "end": 839
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "course": "Python Core",
+      "origin_course": "PYTHON2",
+      "origin_section": "P2",
+      "origin_position": 20,
+      "file": "../../content/courses/python2/editorial/P2.md",
+      "course_file": "../../content/courses/python2/course.json",
+      "languages": {
+        "ru": {
+          "title": "Расширенные возможности функций",
+          "heading": "Русский",
+          "start": 3,
+          "end": 465
+        },
+        "en": {
+          "title": "Advanced functions",
+          "heading": "English",
+          "start": 467,
+          "end": 929
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "course": "Python Core",
+      "origin_course": "PYTHON2",
+      "origin_section": "P3",
+      "origin_position": 30,
+      "file": "../../content/courses/python2/editorial/P3.md",
+      "course_file": "../../content/courses/python2/course.json",
+      "languages": {
+        "ru": {
+          "title": "Стандартная библиотека и файлы",
+          "heading": "Русский",
+          "start": 3,
+          "end": 452
+        },
+        "en": {
+          "title": "Standard library and files",
+          "heading": "English",
+          "start": 454,
+          "end": 903
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "AUT-Q001",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-values",
+      "ru": "При a = [1], b = [1] и c = a чем будут отличаться проверки a == b, a is b и a is c?",
+      "en": "Given a = [1], b = [1] and c = a, how will a == b, a is b and a is c differ?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S03"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Два равных списка созданы отдельно, а alias обозначает тот же объект. Объяснены все три сравнения.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "ru-equality-identity",
+              "heading": "== и is: равные значения и один объект",
+              "start": 388,
+              "end": 408,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Equal lists are distinct objects and an alias shares identity. All three comparisons follow.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "en-equality-identity",
+              "heading": "== and is: equal values and the same object",
+              "start": 1491,
+              "end": 1511,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q002",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-values",
+      "ru": "Нулевой лимит допустим, а None означает, что лимит не задан. Чем опасна проверка if not limit и как её заменить?",
+      "en": "A zero limit is valid and None means no limit was supplied. What can go wrong with if not limit, and how would you replace it?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Ноль и None ложны. Проверка is None выделяет отсутствие, сохраняя допустимый ноль.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-presence",
+              "heading": "bool, None и отсутствие значения",
+              "start": 7,
+              "end": 28,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Zero and None are falsy. Testing is None singles out absence while retaining zero.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-presence",
+              "heading": "bool, None and absence",
+              "start": 426,
+              "end": 447,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q003",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-values",
+      "ru": "Какие номера проверок попадут в list(range(7, 0, -2)) и как вы определили последний номер?",
+      "en": "Which check numbers will list(range(7, 0, -2)) produce, and how did you determine the last one?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S02"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "При отрицательном шаге учитываются только значения выше stop. От 7 с шагом −2 последнее такое число равно 1.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "ru-range",
+              "heading": "range: исключённая правая граница и направление шага",
+              "start": 34,
+              "end": 61,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "A negative step keeps values above stop. Starting at 7 and stepping by −2 leaves 1 as the final value.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "en-range",
+              "heading": "range: the exclusive stop and step direction",
+              "start": 511,
+              "end": 538,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q004",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-values",
+      "ru": "Как организовать обход результатов, чтобы остановиться на первой ошибке и отдельно обработать случай без ошибок?",
+      "en": "How would you scan results, stopping at the first failure and handling a run with no failures separately?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S02"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "break прерывает поиск при совпадении. else цикла обрабатывает исчерпание без break, включая пустой вход.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "ru-loop-control",
+              "heading": "break, continue и else цикла",
+              "start": 265,
+              "end": 304,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "A match can break the loop. Loop else handles exhaustion without a break, even on empty input.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "en-loop-control",
+              "heading": "break, continue and a loop's else",
+              "start": 742,
+              "end": 781,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q005",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-collections",
+      "ru": "После rows = [[0]] * 3 выполняют rows[1][0] = 9. Что будет в rows и как создать независимые строки?",
+      "en": "After rows = [[0]] * 3, you run rows[1][0] = 9. What will rows contain, and how would you create independent rows?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Повторена ссылка на одну строку, поэтому 9 видна во всех трёх позициях. Включение создаёт строки заново.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-independent-rows",
+              "heading": "Повторение ссылок и независимые строки",
+              "start": 55,
+              "end": 77,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "All three references expose the same updated cell. A comprehension constructs a fresh row per iteration.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-independent-rows",
+              "heading": "Repeated references and independent rows",
+              "start": 474,
+              "end": 496,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q006",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-collections",
+      "ru": "Какие объекты останутся общими у словаря с вложенным списком и его поверхностной копии? Как изменится ответ для deepcopy?",
+      "en": "What will a dictionary containing a list share with its shallow copy? How would the answer change for deepcopy?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "dict.copy отделяет внешний словарь. Вложенный список остаётся общим. Для обычных данных deepcopy отделяет и вложенный контейнер. Вывод следует из двух разборов.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-nested-dicts",
+              "heading": "Вложенный payload и копирование",
+              "start": 373,
+              "end": 395,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-copying",
+              "heading": "Граница поверхностной копии",
+              "start": 79,
+              "end": 104,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "dict.copy separates the outer mapping while sharing nested values. For plain data deepcopy separates the nested list too. This combines two worked examples.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-nested-dicts",
+              "heading": "A nested payload and copying",
+              "start": 792,
+              "end": 814,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-copying",
+              "heading": "The boundary of a shallow copy",
+              "start": 498,
+              "end": 523,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q007",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-collections",
+      "ru": "Почему кортеж из строк подходит для ключа словаря, а кортеж со списком внутри вызывает ошибку при использовании в качестве ключа?",
+      "en": "Why can a tuple of strings serve as a dictionary key while using a tuple containing a list as a key raises an error?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Для ключа нужны хешируемые элементы на всех уровнях. Строки подходят, list мешает уже до изменения.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-hashability",
+              "heading": "Вложенная изменяемость и хешируемость",
+              "start": 157,
+              "end": 181,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Every tuple component must be hashable. Strings qualify, while a list fails even before mutation.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-hashability",
+              "heading": "Nested mutability and hashability",
+              "start": 576,
+              "end": 600,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q008",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-collections",
+      "ru": "Как проверить список ID на повторы? Что можно упустить, сравнивая только множества ожидаемых и фактических ID?",
+      "en": "How would you check a list of IDs for duplicates? What could you miss by comparing only sets of expected and actual IDs?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Сравниваются длины списка и множества. Равный состав множеств скрывает порядок и кратность ID.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-sets",
+              "heading": "Множество: уникальность без позиций",
+              "start": 183,
+              "end": 208,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-set-operations",
+              "heading": "Операции над наборами ожидаемых и фактических ID",
+              "start": 210,
+              "end": 234,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Comparing list and set lengths exposes duplicates. Equal membership hides order and multiplicity.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-sets",
+              "heading": "Set: uniqueness without positions",
+              "start": 602,
+              "end": 627,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-set-operations",
+              "heading": "Operations on expected and actual ID sets",
+              "start": 629,
+              "end": 653,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q009",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-collections",
+      "ru": "В записи может отсутствовать поле note или явно храниться None. Как различить эти случаи и когда уместен setdefault?",
+      "en": "A record may omit note or explicitly store None. How would you distinguish these cases, and when would setdefault be appropriate?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "in различает отсутствие и сохранённое None. setdefault удобен для инициализации отсутствующей группы и оставляет существующее значение.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-missing",
+              "heading": "get, индекс и None вместо отсутствия",
+              "start": 290,
+              "end": 316,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-defaults-counts",
+              "heading": "setdefault и накопление значений",
+              "start": 318,
+              "end": 342,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Membership distinguishes absence from explicit None. setdefault initializes a missing group and keeps existing values.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-missing",
+              "heading": "get, indexing and None versus absence",
+              "start": 709,
+              "end": 735,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-defaults-counts",
+              "heading": "setdefault and accumulating values",
+              "start": 737,
+              "end": 761,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q010",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-collections",
+      "ru": "В словарь добавили ключи b и a, затем удалили b и вставили его снова. В каком порядке пойдут ключи и почему?",
+      "en": "Keys b and a were inserted into a dictionary, then b was deleted and inserted again. In what order will the keys appear, and why?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Обновление сохраняет позицию, повторная вставка переносит ключ в конец. После удаления b порядок будет a, b.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-dict-order",
+              "heading": "Обновление, порядок и представления словаря",
+              "start": 344,
+              "end": 371,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Updating keeps a position and reinsertion moves a key to the end. Reinserting b gives a, b.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-dict-order",
+              "heading": "Updates, order and dictionary views",
+              "start": 763,
+              "end": 790,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q011",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-functions",
+      "ru": "Что собирают *args и **kwargs в определении функции и что распаковывают * и ** при её вызове?",
+      "en": "How do *args and **kwargs in a function definition differ from * and ** at a call site?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "В определении остаток собирается в tuple и dict. При вызове раскрываются элементы перебираемого объекта и именованные пары отображения.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-args",
+              "heading": "*args собирает позиционные аргументы",
+              "start": 118,
+              "end": 139,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-kwargs",
+              "heading": "**kwargs собирает дополнительные именованные аргументы",
+              "start": 141,
+              "end": 177,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-call-unpacking",
+              "heading": "* и ** при вызове распаковывают данные",
+              "start": 179,
+              "end": 210,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Definitions collect extra arguments into a tuple and a dict. Calls expand iterable items and mapping entries.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-args",
+              "heading": "*args collects positional arguments",
+              "start": 582,
+              "end": 603,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-kwargs",
+              "heading": "**kwargs collects additional keyword arguments",
+              "start": 605,
+              "end": 641,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-call-unpacking",
+              "heading": "Call-side * and ** unpack data",
+              "start": 643,
+              "end": 674,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q012",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-functions",
+      "ru": "Почему два вызова функции без аргумента могут пополнить один список по умолчанию? Как сохранить явно переданный пустой список?",
+      "en": "Why might two calls that omit an argument append to the same default list? How would you preserve an explicitly supplied empty list?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S03",
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Показаны накопление в одном списке и создание нового только при is None. Переданный пустой список сохраняет идентичность.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "ru-mutable-defaults",
+              "heading": "Изменяемое значение по умолчанию между вызовами",
+              "start": 839,
+              "end": 867,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-default-state",
+              "heading": "Default и состояние между вызовами",
+              "start": 93,
+              "end": 116,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "The examples trace accumulation and allocate a new list only for None, preserving an explicit empty list.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "en-mutable-defaults",
+              "heading": "A mutable default across calls",
+              "start": 1942,
+              "end": 1970,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-default-state",
+              "heading": "Defaults and state between calls",
+              "start": 557,
+              "end": 580,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q013",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-functions",
+      "ru": "Внутри функции цикл перебирает значения limit 200 и 400. На каждом шаге в список добавляют lambda: limit. Что вернут обе функции после цикла и почему?",
+      "en": "Inside a function, a loop over thresholds 200 and 400 appends lambda: limit to a list, where limit is the loop variable. What will both functions return after the loop, and why?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Обе функции читают общую связь limit после цикла. В примере сравнивают с 400, в вопросе возвращают само значение 400.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-scope-closures",
+              "heading": "LEGB, замыкание и позднее чтение имени",
+              "start": 416,
+              "end": 443,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Both functions look up the same binding after the loop. The example compares against 400, whereas the question returns 400 directly.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-scope-closures",
+              "heading": "LEGB, closures and late name lookup",
+              "start": 880,
+              "end": 907,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q014",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-functions",
+      "ru": "Как отсортировать список отчётов по длительности и сохранить исходный порядок отчётов с одинаковым временем?",
+      "en": "How would you sort reports by duration while retaining the original order of reports with equal durations?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Ключ извлекает длительность. Стабильность сохраняет относительный порядок двух записей при равных ключах.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-sorting-key",
+              "heading": "key= задаёт извлекаемое значение",
+              "start": 239,
+              "end": 262,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "The key extracts duration. Stable sorting keeps the relative order of equal-duration rows.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-sorting-key",
+              "heading": "key= defines the extracted value",
+              "start": 703,
+              "end": 726,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q015",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-functions",
+      "ru": "Как переход от map и filter к списковому включению повлияет на момент вычисления и возможность повторного обхода?",
+      "en": "How would replacing map and filter with a list comprehension affect evaluation timing and repeated traversal?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "map и filter вычисляют по запросу и исчерпываются. Списочное включение сразу создаёт повторно обходимый список.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-lazy-map-filter",
+              "heading": "map, filter и одноразовый ленивый обход",
+              "start": 286,
+              "end": 313,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "map and filter compute on demand and become exhausted. A list comprehension eagerly builds a reusable list.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-lazy-map-filter",
+              "heading": "map, filter and one-pass lazy traversal",
+              "start": 750,
+              "end": 777,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q016",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-functions",
+      "ru": "Как при попарном сравнении двух списков через zip заметить лишний элемент в конце одного из них?",
+      "en": "How would you detect an extra trailing item in one list when comparing two lists pairwise with zip?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Обычный zip скрывает хвост. Полный обход с strict=True обнаруживает разную длину, у списков можно заранее сверить длины.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-zip",
+              "heading": "zip соединяет позиции, strict проверяет длины",
+              "start": 367,
+              "end": 391,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Default zip hides a tail. Consuming strict zip detects unequal lengths. Lists also allow a length check up front.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-zip",
+              "heading": "zip pairs positions; strict checks lengths",
+              "start": 831,
+              "end": 855,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q017",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-files",
+      "ru": "Какой режим open выбрать для нового отчёта, если нельзя затереть существующий файл? Что выбрать для дозаписи?",
+      "en": "Which open mode would you choose for a new report if an existing file must be preserved? What would you use to append data?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S06"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Режим x отказывает при занятом имени без обрезания файла. Режим a дописывает в конец.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-open-modes",
+              "heading": "open и режимы r, w, a, x",
+              "start": 239,
+              "end": 264,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Exclusive creation with x preserves an existing file by failing. Mode a appends at the end.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-open-modes",
+              "heading": "open and modes r, w, a, x",
+              "start": 690,
+              "end": 715,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q018",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-files",
+      "ru": "Почему число байтов в отчёте UTF-8 может отличаться от длины прочитанной строки и как проверить именно байты?",
+      "en": "Why might the byte count of a UTF-8 report differ from the length of the decoded string, and how would you check the bytes themselves?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S06"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Одна кодовая точка может занимать несколько байтов UTF-8. Для проверки исходных байтов разобрано чтение rb без encoding.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-text-bytes",
+              "heading": "str, bytes и явная кодировка UTF-8",
+              "start": 214,
+              "end": 237,
+              "role": "support"
+            },
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-open-modes",
+              "heading": "open и режимы r, w, a, x",
+              "start": 239,
+              "end": 264,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "One code point can take multiple UTF-8 bytes. Reading in rb without encoding exposes original bytes.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-text-bytes",
+              "heading": "str, bytes and explicit UTF-8",
+              "start": 665,
+              "end": 688,
+              "role": "support"
+            },
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-open-modes",
+              "heading": "open and modes r, w, a, x",
+              "start": 690,
+              "end": 715,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q019",
+      "topic_id": "AUT-T01",
+      "subtopic_id": "AUT-T01-files",
+      "ru": "Как при чтении через readline() отличить пустую строку от конца файла и повторно прочитать её с позиции, сохранённой через tell()?",
+      "en": "When using readline(), how would you distinguish a blank line from the end of the file and read it again from a position saved with tell()?",
+      "scope": "expected_in_python_core",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S06"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "readline() отличает строку с переводом от пустого результата EOF. Показаны сохранение метки tell перед чтением и возврат через seek.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-reading-eof",
+              "heading": "read, readline, readlines и конец потока",
+              "start": 321,
+              "end": 346,
+              "role": "support"
+            },
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-position",
+              "heading": "seek(0), tell и непрозрачная позиция",
+              "start": 396,
+              "end": 426,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "readline() distinguishes a blank line with its terminator from empty EOF. A position saved with tell before reading can be restored by seek.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-reading-eof",
+              "heading": "read, readline, readlines and end of stream",
+              "start": 772,
+              "end": 797,
+              "role": "support"
+            },
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-position",
+              "heading": "seek(0), tell and an opaque position",
+              "start": 847,
+              "end": 877,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q020",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-objects",
+      "ru": "Что представляют собой класс и его экземпляр и как __init__ задаёт начальное состояние экземпляра?",
+      "en": "What are a class and an instance, and how does __init__ set up an instance’s initial state?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Показаны экземпляры Random с разным состоянием, без определения класса и инициализатора.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-random-state",
+              "heading": "Собственный Random и повторяемое состояние",
+              "start": 30,
+              "end": 52,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Random instances have state, but classes and initialization are not explained.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-random-state",
+              "heading": "A private Random and reproducible state",
+              "start": 481,
+              "end": 503,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-objects",
+        "action_ru": "На двух отчётах показать класс, экземпляр и начальные поля в __init__."
+      }
+    },
+    {
+      "id": "AUT-Q021",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-objects",
+      "ru": "Пусть check — экземпляр Check, а run — обычный метод. Как связаны вызовы check.run(data) и Check.run(check, data)? Что получит self?",
+      "en": "Suppose check is an instance of Check and run is a regular method. How are check.run(data) and Check.run(check, data) related? What does self receive?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Разобрана передача аргумента обычной функции. Привязка метода к экземпляру не показана.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-parameters",
+              "heading": "Параметр, аргумент и сигнатура",
+              "start": 7,
+              "end": 31,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Function arguments are explained without instance method binding.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-parameters",
+              "heading": "Parameter, argument and signature",
+              "start": 471,
+              "end": 495,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-objects",
+        "action_ru": "Сопоставить вызов через экземпляр и через класс, проследить передачу self."
+      }
+    },
+    {
+      "id": "AUT-Q022",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-objects",
+      "ru": "У класса Report есть атрибут errors = []. Один экземпляр добавил ошибку через self.errors.append. Когда её увидит другой экземпляр?",
+      "en": "Report has a class attribute errors = []. One instance adds an error using self.errors.append. When will another instance see it?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Общая ссылка объяснена для строк списка. Правил поиска атрибута у экземпляра и класса нет.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-independent-rows",
+              "heading": "Повторение ссылок и независимые строки",
+              "start": 55,
+              "end": 77,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Aliasing concerns list rows. Class and instance attribute lookup is missing.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-independent-rows",
+              "heading": "Repeated references and independent rows",
+              "start": 474,
+              "end": 496,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-objects",
+        "action_ru": "Сравнить общий атрибут класса, изменение на месте и отдельное поле экземпляра."
+      }
+    },
+    {
+      "id": "AUT-Q023",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-objects",
+      "ru": "Как выбрать между classmethod и staticmethod для двух задач — создания объекта из записи и проверки формата отдельного поля?",
+      "en": "How would you choose between a classmethod and a staticmethod for building an object from a record and for checking the format of a single field?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Функция как объект не объясняет привязку метода к классу.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-callables",
+              "heading": "Функция как объект и callback",
+              "start": 212,
+              "end": 237,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "First-class functions do not explain binding a method to a class.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-callables",
+              "heading": "Function objects and callbacks",
+              "start": 676,
+              "end": 701,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-objects",
+        "action_ru": "Сопоставить фабрику с cls и независимую проверку поля без cls или self."
+      }
+    },
+    {
+      "id": "AUT-Q024",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-objects",
+      "ru": "В объекте отчёта есть внутренний список результатов. Как открыть доступ к числу ошибок через @property и что означает начальное подчёркивание в имени списка?",
+      "en": "A report object holds an internal list of results. How would you expose the failure count via @property, and what does a leading underscore in the list name mean?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Есть определение функции, но нет управляемого доступа к атрибуту.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "ru-functions",
+              "heading": "Функции: определить действие и вызвать его",
+              "start": 783,
+              "end": 837,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Defining a function does not cover managed attribute access.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "en-functions",
+              "heading": "Functions: define an action and call it",
+              "start": 1886,
+              "end": 1940,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-objects",
+        "action_ru": "Показать вычисляемое свойство и соглашение об имени внутреннего списка."
+      }
+    },
+    {
+      "id": "AUT-Q025",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-design",
+      "ru": "Два вида отчётов реализуют render по-разному. Как общий код может работать с обоими и что здесь означает полиморфизм?",
+      "en": "Two report types implement render differently. How can shared code work with both, and what does polymorphism mean here?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Разобран контракт вызова callback. Общий метод разных типов и полиморфизм не рассматриваются.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-callables",
+              "heading": "Функция как объект и callback",
+              "start": 212,
+              "end": 237,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "A callback contract is explained without polymorphic method dispatch.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-callables",
+              "heading": "Function objects and callbacks",
+              "start": 676,
+              "end": 701,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-design",
+        "action_ru": "Разобрать единый вызов render для двух реализаций отчёта."
+      }
+    },
+    {
+      "id": "AUT-Q026",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-design",
+      "ru": "В иерархии D(B, C), B(A), C(A) все классы определяют run. Если D вызывает super().run(), а B делает то же самое, куда перейдёт вызов из B и почему?",
+      "en": "In the hierarchy D(B, C), B(A), C(A), all classes define run. If D calls super().run() and B does the same, where does the call from B go, and why?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "LEGB описывает имена в областях видимости. Поиск метода по иерархии отсутствует.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-scope-closures",
+              "heading": "LEGB, замыкание и позднее чтение имени",
+              "start": 416,
+              "end": 443,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "LEGB covers name lookup, not method resolution in a hierarchy.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-scope-closures",
+              "heading": "LEGB, closures and late name lookup",
+              "start": 880,
+              "end": 907,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-design",
+        "action_ru": "По MRO класса D проследить два последовательных вызова super."
+      }
+    },
+    {
+      "id": "AUT-Q027",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-design",
+      "ru": "Формат выгрузки отчёта нужно менять независимо от источника данных. Когда вы передадите форматтер отдельным объектом вместо создания подклассов отчёта?",
+      "en": "The report format must vary independently of the data source. When would you pass in a formatter object instead of creating report subclasses?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Передача функции показана без сопоставления композиции объектов с наследованием.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-callables",
+              "heading": "Функция как объект и callback",
+              "start": 212,
+              "end": 237,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Passing a function is shown without comparing composition and inheritance.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-callables",
+              "heading": "Function objects and callbacks",
+              "start": 676,
+              "end": 701,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-design",
+        "action_ru": "Сравнить передачу форматтера и иерархию подклассов при смене формата."
+      }
+    },
+    {
+      "id": "AUT-Q028",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-data_models",
+      "ru": "Функция с аннотацией status: int получила строку из JSON. Что может заметить статический анализатор и что придётся проверить при выполнении?",
+      "en": "A function annotated with status: int receives a string from JSON. What might a static checker catch, and what must be checked at runtime?",
+      "scope": "future_topic",
+      "status": "partial",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "partial",
+          "assessment": "Объяснены проверка фактического типа поля и разбор вложенного payload. Нет роли аннотации и границ статического анализа.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-presence",
+              "heading": "bool, None и отсутствие значения",
+              "start": 7,
+              "end": 28,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-nested-dicts",
+              "heading": "Вложенный payload и копирование",
+              "start": 373,
+              "end": 395,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "partial",
+          "assessment": "Runtime field type checks and nested payload validation are covered. Annotations and static checker limits are missing.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-presence",
+              "heading": "bool, None and absence",
+              "start": 426,
+              "end": 447,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-nested-dicts",
+              "heading": "A nested payload and copying",
+              "start": 792,
+              "end": 814,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-data_models",
+        "action_ru": "На строке из JSON разделить статически известный тип, аннотацию и проверку входа при выполнении."
+      }
+    },
+    {
+      "id": "AUT-Q029",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-data_models",
+      "ru": "Что сгенерирует @dataclass для модели тестового случая по умолчанию и как дать каждому экземпляру собственный список меток?",
+      "en": "What does @dataclass generate by default for a test case model, and how would you give each instance its own list of tags?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Создание списка при вызове функции не объясняет генерацию методов модели или полей экземпляра.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-default-state",
+              "heading": "Default и состояние между вызовами",
+              "start": 93,
+              "end": 116,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "A per-call list does not explain generated model methods or instance fields.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-default-state",
+              "heading": "Defaults and state between calls",
+              "start": 557,
+              "end": 580,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-data_models",
+        "action_ru": "Показать стандартные методы dataclass и отдельный список через field(default_factory=list)."
+      }
+    },
+    {
+      "id": "AUT-Q030",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-errors",
+      "ru": "Чем различаются ветви except, else и finally при чтении и разборе файла, если операция завершилась успешно или выбросила исключение?",
+      "en": "How do except, else and finally differ when reading and parsing a file succeeds or raises an exception?",
+      "scope": "future_topic",
+      "status": "partial",
+      "course": "Python Core",
+      "sections": [
+        "S01",
+        "S06"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "partial",
+          "assessment": "Показан перехват конкретной ошибки и закрытие потока при сбое. Нет разбора else и finally у try.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S01",
+              "file": "../../content/courses/python1/editorial/P1.md",
+              "anchor": "ru-conversions",
+              "heading": "Преобразование меняет тип и может потерять информацию",
+              "start": 187,
+              "end": 214,
+              "role": "support"
+            },
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-resource-lifetime",
+              "heading": "with и время жизни ресурса",
+              "start": 266,
+              "end": 294,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "partial",
+          "assessment": "Catching a named exception and closing a stream on error are shown. try branches else and finally are missing.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S01",
+              "file": "../../content/courses/python1/editorial/P1.md",
+              "anchor": "en-conversions",
+              "heading": "Conversion changes type and can lose information",
+              "start": 548,
+              "end": 575,
+              "role": "support"
+            },
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-resource-lifetime",
+              "heading": "with and resource lifetime",
+              "start": 717,
+              "end": 745,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-errors",
+        "action_ru": "Сравнить порядок ветвей при успехе, перехваченном и неперехваченном сбое разбора."
+      }
+    },
+    {
+      "id": "AUT-Q031",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-errors",
+      "ru": "Парсер перехватил ValueError. Когда стоит повторно выбросить его, а когда создать ошибку предметной области через raise … from …?",
+      "en": "A parser catches ValueError. When should it re-raise the same exception, and when should it raise a domain error using raise … from …?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Пример создаёт и ловит ValueError. Ни повторного выброса, ни связи причин в нём нет.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-resource-lifetime",
+              "heading": "with и время жизни ресурса",
+              "start": 266,
+              "end": 294,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "The example raises and catches ValueError without re-raising or explicit chaining.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-resource-lifetime",
+              "heading": "with and resource lifetime",
+              "start": 717,
+              "end": 745,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-errors",
+        "action_ru": "Сравнить сохранение исходной ошибки через raise и перевод в ошибку предметной области с указанием причины."
+      }
+    },
+    {
+      "id": "AUT-Q032",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-errors",
+      "ru": "Что делают __enter__ и __exit__ при входе в with и при ошибке внутри блока? Как можно выразить такой же жизненный цикл через contextmanager?",
+      "en": "What do __enter__ and __exit__ do on entering with and when the block raises an exception? How could you express the same lifecycle with contextmanager?",
+      "scope": "future_topic",
+      "status": "partial",
+      "course": "Python Core",
+      "sections": [
+        "S06"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "partial",
+          "assessment": "Разобраны выход из with при исключении и передача ошибки наружу. Сам протокол и contextmanager не показаны.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-resource-lifetime",
+              "heading": "with и время жизни ресурса",
+              "start": 266,
+              "end": 294,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "partial",
+          "assessment": "Cleanup and propagation on exceptional exit are shown. The protocol and contextmanager are missing.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-resource-lifetime",
+              "heading": "with and resource lifetime",
+              "start": 717,
+              "end": 745,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-errors",
+        "action_ru": "Показать вход, выход, обработку ошибки в __exit__ и аналог через contextmanager."
+      }
+    },
+    {
+      "id": "AUT-Q033",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-execution",
+      "ru": "После добавления в проект файла с именем стандартного модуля импорт начал работать иначе. Как выяснить, какой модуль загрузился и почему?",
+      "en": "After a file named after a standard module was added to the project, an import started behaving differently. How would you find out which module loaded and why?",
+      "scope": "future_topic",
+      "status": "partial",
+      "course": "Python Core",
+      "sections": [
+        "S06"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "partial",
+          "assessment": "Описан конфликт имени со стандартным модулем. Нет диагностики фактически загруженного модуля и порядка поиска.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-modules",
+              "heading": "Модуль, import и пространство имён",
+              "start": 7,
+              "end": 28,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "partial",
+          "assessment": "Local module shadowing is explained without inspecting the loaded module or search order.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-modules",
+              "heading": "Modules, import and namespaces",
+              "start": 458,
+              "end": 479,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-execution",
+        "action_ru": "Разобрать происхождение модуля через __spec__.origin, путь поиска и уже загруженные модули."
+      }
+    },
+    {
+      "id": "AUT-Q034",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-execution",
+      "ru": "Чем отличаются итерируемый объект, итератор и функция с yield? Когда такая функция начнёт выполнять своё тело?",
+      "en": "How do an iterable, an iterator and a function containing yield differ? When will that function start executing its body?",
+      "scope": "future_topic",
+      "status": "partial",
+      "course": "Python Core",
+      "sections": [
+        "S02",
+        "S05"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "partial",
+          "assessment": "Есть обход списка, next и исчерпание итератора. Не раскрыты iter и запуск тела функции с yield.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "ru-for",
+              "heading": "for: перебор элементов, а не неявный счётчик",
+              "start": 7,
+              "end": 32,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-lazy-map-filter",
+              "heading": "map, filter и одноразовый ленивый обход",
+              "start": 286,
+              "end": 313,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "partial",
+          "assessment": "List traversal, next and exhaustion are covered. The iterable protocol and generator function start are missing.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "en-for",
+              "heading": "for: visiting elements rather than an implicit counter",
+              "start": 484,
+              "end": 509,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-lazy-map-filter",
+              "heading": "map, filter and one-pass lazy traversal",
+              "start": 750,
+              "end": 777,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-execution",
+        "action_ru": "Проследить iter, первый next и остановку на yield отдельно от вызова функции."
+      }
+    },
+    {
+      "id": "AUT-Q035",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-execution",
+      "ru": "Пусть g = (n * 2 for n in [1, 2]). Что вернут next(g), затем list(g) и ещё один list(g)? Почему это не кортеж?",
+      "en": "Given g = (n * 2 for n in [1, 2]), what will next(g), then list(g), then another list(g) return? Why is g not a tuple?",
+      "scope": "future_topic",
+      "status": "covered",
+      "course": "Python Core",
+      "sections": [
+        "S05",
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "covered",
+          "assessment": "Разобраны генераторное выражение, запятая кортежа и потребление остатка. Последовательно получаются 2, [4], [].",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-refactoring",
+              "heading": "Сохранять контракт при сокращении кода",
+              "start": 445,
+              "end": 465,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-lazy-map-filter",
+              "heading": "map, filter и одноразовый ленивый обход",
+              "start": 286,
+              "end": 313,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-tuple-shape",
+              "heading": "Кортеж: фиксированная структура и запятая",
+              "start": 106,
+              "end": 127,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "covered",
+          "assessment": "Generator expressions, tuple commas and consumption of the remainder explain 2, [4], then [].",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-refactoring",
+              "heading": "Preserve the contract when shortening code",
+              "start": 909,
+              "end": 929,
+              "role": "support"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-lazy-map-filter",
+              "heading": "map, filter and one-pass lazy traversal",
+              "start": 750,
+              "end": 777,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-tuple-shape",
+              "heading": "Tuple: fixed structure and the comma",
+              "start": 525,
+              "end": 546,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": null
+    },
+    {
+      "id": "AUT-Q036",
+      "topic_id": "AUT-T02",
+      "subtopic_id": "AUT-T02-execution",
+      "ru": "Как написать декоратор для измерения времени вызова функции и зачем ему functools.wraps?",
+      "en": "How would you write a decorator to time a function call, and why would you use functools.wraps?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Функции высшего порядка и замыкания подготовлены, измеряющая обёртка и сохранение метаданных отсутствуют.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-callables",
+              "heading": "Функция как объект и callback",
+              "start": 212,
+              "end": 237,
+              "role": "contrast"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "ru-scope-closures",
+              "heading": "LEGB, замыкание и позднее чтение имени",
+              "start": 416,
+              "end": 443,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Higher-order functions and closures are prerequisites. Timing wrappers and metadata preservation are absent.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-callables",
+              "heading": "Function objects and callbacks",
+              "start": 676,
+              "end": 701,
+              "role": "contrast"
+            },
+            {
+              "section": "S05",
+              "file": "../../content/courses/python2/editorial/P2.md",
+              "anchor": "en-scope-closures",
+              "heading": "LEGB, closures and late name lookup",
+              "start": 880,
+              "end": 907,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T02-execution",
+        "action_ru": "Показать декоратор замера времени с передачей аргументов, результата и functools.wraps."
+      }
+    },
+    {
+      "id": "AUT-Q037",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-collection",
+      "ru": "pytest собрал ноль тестов из нового каталога. Какие имена файлов и функций вы проверите и как посмотрите результат сбора без запуска?",
+      "en": "pytest collected no tests from a new directory. Which file and function names would you check, and how would you inspect collection without running the tests?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет правил обнаружения тестов или просмотра коллекции.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No test discovery conventions or collection preview.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-collection",
+        "action_ru": "Показать шаблоны имён и диагностику через --collect-only."
+      }
+    },
+    {
+      "id": "AUT-Q038",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-collection",
+      "ru": "Как записать проверку двух списков через assert, чтобы при падении было видно различие между фактическим и ожидаемым результатом?",
+      "en": "How would you use assert to compare two lists so that a failure shows the difference between the actual and expected results?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Есть сравнение списков, но нет assert и объяснения отчёта pytest.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "ru-equality-identity",
+              "heading": "== и is: равные значения и один объект",
+              "start": 388,
+              "end": 408,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "List equality is covered without assert or pytest failure reporting.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S03",
+              "file": "../../content/courses/python1/editorial/P3.md",
+              "anchor": "en-equality-identity",
+              "heading": "== and is: equal values and the same object",
+              "start": 1491,
+              "end": 1511,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-collection",
+        "action_ru": "Сравнить два списка в assert и разобрать вывод различий."
+      }
+    },
+    {
+      "id": "AUT-Q039",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-collection",
+      "ru": "Проверяем, что разбор даты завершается ValueError с указанием поля. Как применить pytest.raises и какие действия оставить за пределами блока?",
+      "en": "A date parser should raise ValueError naming the field. How would you use pytest.raises, and which actions would you keep outside the block?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Перехват ValueError в примере не объясняет границы проверки исключения в тесте.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S01",
+              "file": "../../content/courses/python1/editorial/P1.md",
+              "anchor": "ru-conversions",
+              "heading": "Преобразование меняет тип и может потерять информацию",
+              "start": 187,
+              "end": 214,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Catching ValueError does not teach a scoped exception assertion.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S01",
+              "file": "../../content/courses/python1/editorial/P1.md",
+              "anchor": "en-conversions",
+              "heading": "Conversion changes type and can lose information",
+              "start": 548,
+              "end": 575,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-collection",
+        "action_ru": "Разобрать pytest.raises с match и отделить подготовку от проверяемого вызова."
+      }
+    },
+    {
+      "id": "AUT-Q040",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Как pytest находит фикстуру по параметру теста и как одна фикстура может запросить другую?",
+      "en": "How does pytest find a fixture from a test parameter, and how can one fixture request another?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Фикстурой названы данные примера. Механизм разрешения зависимостей pytest не вводится.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-report-pipeline",
+              "heading": "Небольшой отчёт по фиксированному текстовому формату",
+              "start": 428,
+              "end": 452,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Fixture refers to sample data. pytest dependency resolution is absent.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-report-pipeline",
+              "heading": "A small report from a fixed text format",
+              "start": 879,
+              "end": 903,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Проследить поиск по имени параметра и зависимость двух фикстур."
+      }
+    },
+    {
+      "id": "AUT-Q041",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Фикстуры A и B запрашивают одну фикстуру данных со scope='function' без параметризации. Сколько раз pytest выполнит её в одном тесте с A и B и почему?",
+      "en": "Fixtures A and B request the same non-parametrized function-scoped data fixture. How many times will it be created in a single test using A and B, and why?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет кэша результата фикстуры в пределах теста.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No within-test fixture result caching.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Показать два пути к одной фикстуре и число вызовов."
+      }
+    },
+    {
+      "id": "AUT-Q042",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Как выбрать scope для клиента с затратной инициализацией и изменяемых данных сценария? Какие риски появятся при совместном использовании между тестами?",
+      "en": "How would you choose scopes for a client with costly initialization and mutable scenario data? What risks arise if tests share them?",
+      "scope": "future_topic",
+      "status": "partial",
+      "course": "Python Core",
+      "sections": [
+        "S04"
+      ],
+      "evidence": {
+        "ru": {
+          "status": "partial",
+          "assessment": "Описан риск общего изменяемого состояния у нескольких случаев, включая порчу ожидаемых данных. Нет выбора scope клиента и данных в pytest.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-nested-dicts",
+              "heading": "Вложенный payload и копирование",
+              "start": 373,
+              "end": 395,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-copying",
+              "heading": "Граница поверхностной копии",
+              "start": 79,
+              "end": 104,
+              "role": "support"
+            }
+          ]
+        },
+        "en": {
+          "status": "partial",
+          "assessment": "Shared mutable data across cases can corrupt expected values. Choosing pytest client and data scopes is missing.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-nested-dicts",
+              "heading": "A nested payload and copying",
+              "start": 792,
+              "end": 814,
+              "role": "support"
+            },
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-copying",
+              "heading": "The boundary of a shallow copy",
+              "start": 498,
+              "end": 523,
+              "role": "support"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Сравнить срок жизни дорогого клиента и изменяемых данных, показать утечку состояния между тестами."
+      }
+    },
+    {
+      "id": "AUT-Q043",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Почему фикстура уровня session не может зависеть от фикстуры уровня function и как разделить подготовку ресурсов?",
+      "en": "Why can’t a session-scoped fixture depend on a function-scoped one, and how would you split resource setup?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет правил совместимости областей жизни фикстур.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No fixture scope dependency rules.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Показать конфликт session и function, разделить создание клиента и данные случая."
+      }
+    },
+    {
+      "id": "AUT-Q044",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Фикстура B зависит от A, обе дошли до yield, затем упал assert. Как пройдёт очистка и в каком порядке?",
+      "en": "Fixture B depends on A, both reached yield, and then an assertion failed. What cleanup will run, and in what order?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Закрытие одного потока в with не задаёт порядок очистки фикстур.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-resource-lifetime",
+              "heading": "with и время жизни ресурса",
+              "start": 266,
+              "end": 294,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Closing a single stream does not define fixture teardown order.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-resource-lifetime",
+              "heading": "with and resource lifetime",
+              "start": 717,
+              "end": 745,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Разобрать обратный порядок очистки после yield при падении проверки."
+      }
+    },
+    {
+      "id": "AUT-Q045",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Фикстура создала файл, но упала до yield при создании второго ресурса. Как организовать очистку уже созданного файла?",
+      "en": "A fixture created a file but failed before yield while setting up a second resource. How would you ensure the first file gets cleaned up?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Поток закрывается при ошибке, но регистрации очистки частично созданной фикстуры нет.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-resource-lifetime",
+              "heading": "with и время жизни ресурса",
+              "start": 266,
+              "end": 294,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Stream cleanup on error does not cover partial fixture setup.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-resource-lifetime",
+              "heading": "with and resource lifetime",
+              "start": 717,
+              "end": 745,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Показать отдельные этапы создания ресурсов и регистрацию очистки до следующего риска."
+      }
+    },
+    {
+      "id": "AUT-Q046",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Как разместить фикстуру в conftest.py, чтобы она была доступна тестам одного каталога и его подкаталогов? Что произойдёт при локальном переопределении?",
+      "en": "Where would you put a conftest.py fixture for tests in a directory and its subdirectories? What happens if a test module overrides it locally?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет правил видимости conftest.py и локальной замены.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No conftest.py visibility or override rules.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Разобрать поиск фикстур в дереве каталогов и локальное переопределение."
+      }
+    },
+    {
+      "id": "AUT-Q047",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-fixture_lifetime",
+      "ru": "Как определить, на какие тесты действует фикстура с autouse=True? Чем такая зависимость менее заметна при чтении теста?",
+      "en": "How can you tell which tests a fixture with autouse=True affects? What makes the dependency less obvious when reading a test?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не объяснено автоматическое подключение фикстуры к тестам.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No automatic fixture activation rules.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-fixture_lifetime",
+        "action_ru": "Сопоставить область действия autouse и явную зависимость."
+      }
+    },
+    {
+      "id": "AUT-Q048",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-cases",
+      "ru": "Как оформить таблицу входных значений и ожидаемых результатов через parametrize и пометить только один известный дефект?",
+      "en": "How would you use parametrize for a table of inputs and expected results and mark only one case with a known defect?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Таблица входов представлена списком, без генерации тестов и индивидуальных меток.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "ru-nested-lists",
+              "heading": "Вложенный список как таблица проверок",
+              "start": 30,
+              "end": 53,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Tabular inputs are lists without generated cases or per-case marks.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S04",
+              "file": "../../content/courses/python2/editorial/P1.md",
+              "anchor": "en-nested-lists",
+              "heading": "A nested list as a table of checks",
+              "start": 449,
+              "end": 472,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-cases",
+        "action_ru": "Показать таблицу parametrize и метку отдельного pytest.param."
+      }
+    },
+    {
+      "id": "AUT-Q049",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-cases",
+      "ru": "Как изменится число тестовых случаев, если вместо трёх пар передать два независимых набора по три значения через два декоратора parametrize?",
+      "en": "How will the number of collected cases change if you replace three pairs with two independent sets of three values using two parametrize decorators?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Вложенный обход объясняет комбинации, но не поведение двух декораторов pytest.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "ru-nested",
+              "heading": "Вложенные циклы: комбинации и области выхода",
+              "start": 333,
+              "end": 373,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Nested loops illustrate combinations without pytest decorator semantics.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S02",
+              "file": "../../content/courses/python1/editorial/P2.md",
+              "anchor": "en-nested",
+              "heading": "Nested loops: combinations and exit scope",
+              "start": 810,
+              "end": 850,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-cases",
+        "action_ru": "Сравнить коллекцию трёх пар с произведением двух наборов по три значения."
+      }
+    },
+    {
+      "id": "AUT-Q050",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-cases",
+      "ru": "Когда лучше параметризовать саму фикстуру через params, а когда передать наборы данных прямо тесту?",
+      "en": "When would you parametrize a fixture using params, and when would you pass data sets directly to the test?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет выбора между параметрами фикстуры и теста.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No comparison of fixture and test parametrization.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-cases",
+        "action_ru": "Сопоставить варианты ресурса через params и входы сценария через parametrize."
+      }
+    },
+    {
+      "id": "AUT-Q051",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-cases",
+      "ru": "Как зарегистрировать метку smoke и отобрать тесты по этой метке? Чем такой отбор отличается от фильтра -k?",
+      "en": "How would you register a smoke marker and select tests carrying it? How does that differ from filtering with -k?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет регистрации и фильтрации тестовых меток.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No test marker registration or filtering.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-cases",
+        "action_ru": "Разделить регистрацию smoke, выбор по -m и фильтр -k."
+      }
+    },
+    {
+      "id": "AUT-Q052",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-cases",
+      "ru": "Когда выбрать skip, а когда xfail? Как изменится результат прогона при неожиданном успехе с xfail(strict=True)?",
+      "en": "When would you use skip versus xfail? How does an unexpected pass with xfail(strict=True) affect the run?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет статусов пропуска и ожидаемого падения.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Skip and expected-failure outcomes are absent.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-cases",
+        "action_ru": "Разобрать skip, xfail и неожиданный успех при strict=True."
+      }
+    },
+    {
+      "id": "AUT-Q053",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-isolation",
+      "ru": "Тест должен работать без обращения к внешнему сервису. Где применить monkeypatch, чтобы заменить именно используемую функцию и не повлиять на следующий тест?",
+      "en": "A test must run without contacting an external service. Where would you apply monkeypatch to replace the function actually used without affecting the next test?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Привязка импортированных имён объяснена без временной замены и восстановления в тесте.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-modules",
+              "heading": "Модуль, import и пространство имён",
+              "start": 7,
+              "end": 28,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Import bindings are shown without temporary replacement and restoration.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-modules",
+              "heading": "Modules, import and namespaces",
+              "start": 458,
+              "end": 479,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-isolation",
+        "action_ru": "Показать monkeypatch в месте поиска функции и восстановление после теста."
+      }
+    },
+    {
+      "id": "AUT-Q054",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-isolation",
+      "ru": "Упал один параметризованный случай. Как запустить только его и остановиться в отладчике в точке ошибки?",
+      "en": "One parametrized case failed. How would you rerun only that case and enter the debugger at the failure?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет адресации отдельного случая или запуска отладчика.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No case selection by node ID or debugger invocation.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-isolation",
+        "action_ru": "Выбрать параметризованный node ID и разобрать остановку с --pdb."
+      }
+    },
+    {
+      "id": "AUT-Q055",
+      "topic_id": "AUT-T03",
+      "subtopic_id": "AUT-T03-isolation",
+      "ru": "Два теста записывают отчёт с одним и тем же именем. Как использовать tmp_path, чтобы результаты не зависели от порядка запуска?",
+      "en": "Two tests write reports with the same filename. How would you use tmp_path to keep the results independent of test order?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Упомянута временная папка примера. Получение отдельного пути от pytest не показано.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "ru-open-modes",
+              "heading": "open и режимы r, w, a, x",
+              "start": 239,
+              "end": 264,
+              "role": "contrast"
+            }
+          ]
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "A temporary directory is mentioned without a pytest-provided path.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": [
+            {
+              "section": "S06",
+              "file": "../../content/courses/python2/editorial/P3.md",
+              "anchor": "en-open-modes",
+              "heading": "open and modes r, w, a, x",
+              "start": 690,
+              "end": 715,
+              "role": "contrast"
+            }
+          ]
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T03-isolation",
+        "action_ru": "Показать tmp_path в двух тестах с одинаковым именем отчёта."
+      }
+    },
+    {
+      "id": "AUT-Q056",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-locators",
+      "ru": "Как выбрать между get_by_role с доступным именем, get_by_label и get_by_test_id для кнопки и поля формы?",
+      "en": "How would you choose between get_by_role with an accessible name, get_by_label and get_by_test_id for a button and a form field?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет поиска элементов по роли, подписи или тестовому ID.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No role, label or test ID lookup.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-locators",
+        "action_ru": "На форме сопоставить доступное имя кнопки, подпись поля и тестовый ID."
+      }
+    },
+    {
+      "id": "AUT-Q057",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-locators",
+      "ru": "Кнопку перерисовали между двумя действиями. Что произойдёт при повторном использовании того же Locator и почему?",
+      "en": "A button is re-rendered between two actions. What happens when you reuse the same Locator, and why?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не описан повторный поиск узла после перерисовки.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No locator resolution across rerenders.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-locators",
+        "action_ru": "Проследить два действия одним Locator при замене узла."
+      }
+    },
+    {
+      "id": "AUT-Q058",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-locators",
+      "ru": "В каждой строке таблицы есть кнопка «Изменить». Как выбрать кнопку нужной записи и объяснить ошибку при нескольких совпадениях?",
+      "en": "Every table row has an Edit button. How would you select the button for a specific record and explain an error caused by multiple matches?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет ограничения поиска строкой таблицы и проверки единственности.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No row scoping or strict locator matching.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-locators",
+        "action_ru": "Сузить поиск до записи и разобрать неоднозначный клик."
+      }
+    },
+    {
+      "id": "AUT-Q059",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-locators",
+      "ru": "Поле оплаты находится внутри iframe. Как ограничить поиск нужным фреймом, если похожее поле есть на основной странице?",
+      "en": "A payment field is inside an iframe. How would you scope the search to that frame if the main page contains a similar field?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет перехода к поиску внутри фрейма.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No lookup within a frame.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-locators",
+        "action_ru": "Разобрать frame_locator на двух одноимённых полях."
+      }
+    },
+    {
+      "id": "AUT-Q060",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-waiting",
+      "ru": "Кнопка видна, но её перекрывает баннер. Какие условия проверит locator.click() и почему действие может завершиться по таймауту?",
+      "en": "A button is visible but covered by a banner. What conditions does locator.click() check, and why might it time out?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет условий доступности элемента для клика.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No actionability checks for clicks.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-waiting",
+        "action_ru": "Показать перекрытие кнопки и диагностику таймаута click."
+      }
+    },
+    {
+      "id": "AUT-Q061",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-waiting",
+      "ru": "Сообщение появляется с задержкой. Почему assert message.is_visible() и expect(message).to_be_visible() могут дать разные результаты?",
+      "en": "A message appears after a delay. Why might assert message.is_visible() and expect(message).to_be_visible() produce different results?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет сравнения разовой проверки видимости и ожидания expect.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No comparison of instant visibility checks and retrying expect.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-waiting",
+        "action_ru": "Сравнить is_visible и to_be_visible при задержке сообщения."
+      }
+    },
+    {
+      "id": "AUT-Q062",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-waiting",
+      "ru": "После входа происходят два перенаправления. Как дождаться нужного URL и готовности личного кабинета без фиксированной паузы?",
+      "en": "Sign-in triggers two redirects. How would you wait for the intended URL and a usable dashboard without a fixed delay?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не объяснено ожидание адреса и готовности экрана.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No wait for a target URL and usable screen.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-waiting",
+        "action_ru": "Разделить wait_for_url после редиректов и проверку элемента кабинета."
+      }
+    },
+    {
+      "id": "AUT-Q063",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-waiting",
+      "ru": "После загрузки страницы первый клик иногда не даёт результата, хотя кнопка уже доступна. Как проверить, успел ли интерфейс подключить обработчики событий?",
+      "en": "The first click after page load sometimes has no effect even though the button is enabled. How would you check whether the UI had attached its event handlers?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет разбора подключения обработчиков при загрузке страницы.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No discussion of event handler readiness during page load.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-waiting",
+        "action_ru": "Отделить доступность кнопки от готовности приложения обрабатывать клик."
+      }
+    },
+    {
+      "id": "AUT-Q064",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-waiting",
+      "ru": "Ссылка открывает новую вкладку. В каком порядке вы установите ожидание события, нажмёте ссылку и получите объект новой страницы?",
+      "en": "A link opens a new tab. In what order would you start waiting for the event, click the link and obtain the new page object?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не разобрано ожидание события открытия вкладки.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No waiting for a new tab event.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-waiting",
+        "action_ru": "Показать порядок установки ожидания popup, клика и получения страницы."
+      }
+    },
+    {
+      "id": "AUT-Q065",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-sessions",
+      "ru": "Чем различаются Browser, BrowserContext и Page? Как в одном браузере проверить двух пользователей с независимыми сессиями?",
+      "en": "How do Browser, BrowserContext and Page differ? How would you test two users with independent sessions in one browser?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет модели браузерных контекстов и независимых пользователей.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No browser context model or user session isolation.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-sessions",
+        "action_ru": "Сопоставить Browser, BrowserContext и Page на сценарии двух пользователей."
+      }
+    },
+    {
+      "id": "AUT-Q066",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-sessions",
+      "ru": "Как переиспользовать вход через storage_state, сохраняя изоляцию тестов, и почему файл состояния требует защиты?",
+      "en": "How would you reuse sign-in via storage_state while keeping tests isolated, and why does the state file need protection?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не разобрано сохранённое состояние входа в браузере.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No persisted browser authentication state.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-sessions",
+        "action_ru": "Разобрать загрузку storage_state в новый контекст и защиту файла."
+      }
+    },
+    {
+      "id": "AUT-Q067",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-sessions",
+      "ru": "Какие объекты предоставляет плагин pytest-playwright через browser, context и page, как долго они живут и когда запросить new_context?",
+      "en": "What do the browser, context and page fixtures from pytest-playwright provide, how long do they live, and when would you request new_context?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет набора и сроков жизни фикстур pytest-playwright.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No pytest-playwright fixture set or lifetimes.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-sessions",
+        "action_ru": "Сравнить browser, context, page и создание дополнительного контекста."
+      }
+    },
+    {
+      "id": "AUT-Q068",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-sessions",
+      "ru": "Сценарий запускается внутри работающего цикла asyncio. Как выбрать между sync_api и async_api и что изменится в вызове page.goto?",
+      "en": "A scenario runs inside an active asyncio event loop. How would you choose between sync_api and async_api, and what changes when calling page.goto?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет цикла событий и двух интерфейсов Playwright для Python.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No event loop or Playwright sync and async Python APIs.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-sessions",
+        "action_ru": "Сопоставить вызов page.goto в двух интерфейсах внутри сценария с asyncio."
+      }
+    },
+    {
+      "id": "AUT-Q069",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-network",
+      "ru": "Кнопка «Сохранить» отправляет запрос. Как с помощью page.expect_response связать конкретный ответ с кликом и отдельно проверить изменение на странице?",
+      "en": "A Save button sends a request. How would you use page.expect_response to associate the specific response with the click and separately verify the page update?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет связи действия на странице с сетевым ответом.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No association between a UI action and a network response.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-network",
+        "action_ru": "Показать expect_response с отбором запроса и отдельной проверкой интерфейса."
+      }
+    },
+    {
+      "id": "AUT-Q070",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-network",
+      "ru": "Как с помощью page.route и route.fulfill показать в интерфейсе ошибку 503, не дожидаясь сбоя сервиса? Что такой тест не проверяет?",
+      "en": "How would you use page.route and route.fulfill to show a 503 error in the UI without waiting for a service outage? What does this test leave unverified?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Числовые статусы в данных не объясняют перехват трафика.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "Numeric status data does not teach traffic interception.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-network",
+        "action_ru": "Смоделировать 503 через route.fulfill и обозначить границы проверки."
+      }
+    },
+    {
+      "id": "AUT-Q071",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-network",
+      "ru": "Когда стоит изменить часть настоящего ответа через route.fetch, а когда лучше полностью подменить ответ? Какие зависимости остаются в каждом случае?",
+      "en": "When would you modify part of a real response with route.fetch rather than replace the whole response? What dependencies remain in each case?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не рассмотрены модификация ответа и полная подмена.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No comparison of response modification and replacement.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-network",
+        "action_ru": "Сопоставить route.fetch и полную подмену по зависимости от сервиса."
+      }
+    },
+    {
+      "id": "AUT-Q072",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-network",
+      "ru": "Как различается работа с cookies у page.request и отдельного APIRequestContext, созданного через playwright.request.new_context()?",
+      "en": "How does cookie handling differ between page.request and a separate APIRequestContext created with playwright.request.new_context()?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Не описано хранение cookies в контекстах запросов.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No cookie storage semantics for request contexts.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-network",
+        "action_ru": "Сравнить page.request и отдельный APIRequestContext."
+      }
+    },
+    {
+      "id": "AUT-Q073",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-network",
+      "ru": "Как через APIRequestContext подготовить запись, изменить её через интерфейс и проверить, что сервер сохранил изменение?",
+      "en": "How would you use APIRequestContext to prepare a record, edit it through the UI and verify that the server persisted the change?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет сквозного сценария с запросами и браузером.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No combined API and browser workflow.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-network",
+        "action_ru": "Связать создание через API, правку в UI и проверку сохранённой записи."
+      }
+    },
+    {
+      "id": "AUT-Q074",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-maintenance",
+      "ru": "Как разделить локаторы, действия и проверку ожидаемого результата между объектом страницы входа и самим тестом?",
+      "en": "How would you divide locators, actions and the expected result check between a login page object and the test itself?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет распределения обязанностей между объектом страницы и тестом.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No page object versus test responsibility split.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-maintenance",
+        "action_ru": "Разнести локаторы, вход и проверку ожидаемого результата."
+      }
+    },
+    {
+      "id": "AUT-Q075",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-maintenance",
+      "ru": "При запуске через pytest-xdist два процесса меняют одну тестовую учётную запись. Почему фикстура уровня session не устраняет конфликт и как разделить данные?",
+      "en": "When running with pytest-xdist, two workers modify the same test account. Why doesn’t a session fixture solve this, and how would you separate their data?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет процессов pytest-xdist или изоляции учётных записей.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No pytest-xdist workers or account isolation.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-maintenance",
+        "action_ru": "Разобрать границу session в процессе и отдельные данные для каждого процесса."
+      }
+    },
+    {
+      "id": "AUT-Q076",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-maintenance",
+      "ru": "Как через pytest-playwright запустить один сценарий в Chromium, Firefox и WebKit и что должно быть подготовлено для такого запуска в CI?",
+      "en": "How would you run one scenario in Chromium, Firefox and WebKit with pytest-playwright, and what needs to be in place for that run in CI?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет запуска браузерной матрицы в CI.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No browser matrix execution in CI.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-maintenance",
+        "action_ru": "Показать выбор трёх движков через pytest-playwright и предусловия запуска."
+      }
+    },
+    {
+      "id": "AUT-Q077",
+      "topic_id": "AUT-T04",
+      "subtopic_id": "AUT-T04-maintenance",
+      "ru": "Тест иногда падает только в WebKit на CI. Что вы сравните в трассировках успешного и неудачного прогона и как проверите гипотезу в Inspector?",
+      "en": "A test sometimes fails only in WebKit on CI. What would you compare in traces of a passing and a failing run, and how would you test your hypothesis in Inspector?",
+      "scope": "future_topic",
+      "status": "not_covered",
+      "course": "Python Core",
+      "sections": [],
+      "evidence": {
+        "ru": {
+          "status": "not_covered",
+          "assessment": "Нет сравнения трассировок и проверки гипотезы в Inspector.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        },
+        "en": {
+          "status": "not_covered",
+          "assessment": "No trace comparison or hypothesis testing in Inspector.",
+          "reviewed_sections": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "passages": []
+        }
+      },
+      "recommendation": {
+        "target": "AUT-T04-maintenance",
+        "action_ru": "Сравнить шаги, состояние страницы и сетевые события двух прогонов WebKit."
+      }
+    }
+  ]
+}

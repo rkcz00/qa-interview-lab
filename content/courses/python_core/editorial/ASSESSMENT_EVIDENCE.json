@@ -1,0 +1,471 @@
+{
+  "schema": "qil-python-core-assessment-evidence-v1",
+  "items": [
+    {
+      "code": "P1",
+      "type": "question",
+      "position": 160,
+      "evidence": {
+        "ru": [
+          "S01.md#ru-running"
+        ],
+        "en": [
+          "S01.md#en-running"
+        ]
+      },
+      "rationale": {
+        "ru": "Скрипт разбирается целиком. В новом запуске нет состояния другого REPL и его автоматического отображения выражений.",
+        "en": "The script is parsed as a whole. A fresh run lacks another REPL’s state and automatic expression display."
+      },
+      "correct_positions": [
+        20,
+        40
+      ]
+    },
+    {
+      "code": "P1",
+      "type": "question",
+      "position": 170,
+      "evidence": {
+        "ru": [
+          "S01.md#ru-syntax-io"
+        ],
+        "en": [
+          "S01.md#en-syntax-io"
+        ]
+      },
+      "rationale": {
+        "ru": "Ввод убирает перевод строки и сохраняет цифру как текст.",
+        "en": "Input removes the newline and retains the digit as text."
+      },
+      "correct_positions": [
+        30
+      ]
+    },
+    {
+      "code": "P1",
+      "type": "question",
+      "position": 180,
+      "evidence": {
+        "ru": [
+          "S01.md#ru-assumptions"
+        ],
+        "en": [
+          "S01.md#en-assumptions"
+        ]
+      },
+      "rationale": {
+        "ru": "Стандартное выполнение допускает AssertionError, а оптимизация может убрать всю инструкцию. Для обязательного правила нужна явная ветка.",
+        "en": "Normal execution can raise AssertionError, while optimization can remove the statement. A mandatory rule needs explicit control flow."
+      },
+      "correct_positions": [
+        20
+      ]
+    },
+    {
+      "code": "P2",
+      "type": "question",
+      "position": 160,
+      "evidence": {
+        "ru": [
+          "S02.md#ru-iteration"
+        ],
+        "en": [
+          "S02.md#en-iteration"
+        ]
+      },
+      "rationale": {
+        "ru": "Повторный iter не перематывает итератор. Запасное значение действует только после исчерпания.",
+        "en": "Applying iter again does not rewind the iterator. The default applies only after exhaustion."
+      },
+      "correct_positions": [
+        10,
+        30
+      ]
+    },
+    {
+      "code": "P3",
+      "type": "question",
+      "position": 160,
+      "evidence": {
+        "ru": [
+          "S03.md#ru-mutation-loop"
+        ],
+        "en": [
+          "S03.md#en-mutation-loop"
+        ]
+      },
+      "rationale": {
+        "ru": "Индекс продолжает расти после сдвига. Построение нового списка оставляет вход для обхода неизменным.",
+        "en": "The index advances after the shift. Building a new list leaves the traversal input intact."
+      },
+      "correct_positions": [
+        40
+      ]
+    },
+    {
+      "code": "P4",
+      "type": "question",
+      "position": 160,
+      "evidence": {
+        "ru": [
+          "S04.md#ru-data-choice"
+        ],
+        "en": [
+          "S04.md#en-data-choice"
+        ]
+      },
+      "rationale": {
+        "ru": "Пример A,B,A и B,B,A сохраняет размер и состав, но меняет кратность. Прямая проверка списков также отклонит допустимую перестановку.",
+        "en": "A,B,A and B,B,A keep size and membership while changing counts. Direct list equality would also reject a valid permutation."
+      },
+      "correct_positions": [
+        20
+      ]
+    },
+    {
+      "code": "P5",
+      "type": "question",
+      "position": 160,
+      "evidence": {
+        "ru": [
+          "S05.md#ru-generator-function"
+        ],
+        "en": [
+          "S05.md#en-generator-function"
+        ]
+      },
+      "rationale": {
+        "ru": "Вызов создаёт генератор. Первый запрос запускает тело до первого yield.",
+        "en": "The call creates a generator. The first request runs the body up to its first yield."
+      },
+      "correct_positions": [
+        30
+      ]
+    },
+    {
+      "code": "P5",
+      "type": "question",
+      "position": 170,
+      "evidence": {
+        "ru": [
+          "S05.md#ru-nonlocal-binding"
+        ],
+        "en": [
+          "S05.md#en-nonlocal-binding"
+        ]
+      },
+      "rationale": {
+        "ru": "nonlocal выбирает существующую внешнюю привязку. global относится к модулю. Локальная переменная независима и требует инициализации до чтения.",
+        "en": "nonlocal selects an existing enclosing binding. global targets the module. A local variable is separate and must be initialized before reading."
+      },
+      "correct_positions": [
+        10
+      ]
+    },
+    {
+      "code": "P6",
+      "type": "question",
+      "position": 160,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-entry-point",
+          "S06.md#ru-environment"
+        ],
+        "en": [
+          "S06.md#en-entry-point",
+          "S06.md#en-environment"
+        ]
+      },
+      "rationale": {
+        "ru": "Импорт выполняет код верхнего уровня с именем модуля. При запуске через -m срабатывает защита __main__.",
+        "en": "Import runs top-level code under the module name. Launching with -m activates the __main__ guard."
+      },
+      "correct_positions": [
+        10,
+        40
+      ]
+    },
+    {
+      "code": "P6",
+      "type": "question",
+      "position": 170,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-environment"
+        ],
+        "en": [
+          "S06.md#en-environment"
+        ]
+      },
+      "rationale": {
+        "ru": "Команда привязана к выбранному интерпретатору. Создание и активация окружения — отдельные операции.",
+        "en": "The command uses the selected interpreter. Environment creation and activation are separate operations."
+      },
+      "correct_positions": [
+        30
+      ]
+    },
+    {
+      "code": "P6",
+      "type": "question",
+      "position": 180,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-error-flow",
+          "S06.md#ru-raise-errors"
+        ],
+        "en": [
+          "S06.md#en-error-flow",
+          "S06.md#en-raise-errors"
+        ]
+      },
+      "rationale": {
+        "ru": "Успех ведёт в else. Неверный текст перехватывается, неподходящий тип выходит наружу после finally.",
+        "en": "Success enters else. Invalid text is caught, while the wrong type propagates after finally."
+      },
+      "correct_positions": [
+        20,
+        40
+      ]
+    },
+    {
+      "code": "P6",
+      "type": "question",
+      "position": 190,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-paths"
+        ],
+        "en": [
+          "S06.md#en-paths"
+        ]
+      },
+      "rationale": {
+        "ru": "Составление пути не работает с содержимым файла. Удаляется только последнее расширение при вычислении stem.",
+        "en": "Building a path does not access file contents. Only the last suffix is stripped when computing stem."
+      },
+      "correct_positions": [
+        20
+      ]
+    },
+    {
+      "code": "P6",
+      "type": "question",
+      "position": 200,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-json-values",
+          "S06.md#ru-json-contract"
+        ],
+        "en": [
+          "S06.md#en-json-values",
+          "S06.md#en-json-contract"
+        ]
+      },
+      "rationale": {
+        "ru": "Разбор и контракт проверяются отдельно. null оставляет None, массив становится списком, true сохраняет тип bool.",
+        "en": "Parsing and contract validation are separate. null leaves None, arrays become lists, and true has type bool."
+      },
+      "correct_positions": [
+        10,
+        30
+      ]
+    },
+    {
+      "code": "P1",
+      "type": "task",
+      "position": 60,
+      "evidence": {
+        "ru": [
+          "S01.md#ru-bindings",
+          "S01.md#ru-syntax-io"
+        ],
+        "en": [
+          "S01.md#en-bindings",
+          "S01.md#en-syntax-io"
+        ]
+      },
+      "rationale": {
+        "ru": "Изменён общий элемент, затем заменена только связь a.",
+        "en": "The shared item changes and then only a is rebound."
+      }
+    },
+    {
+      "code": "P2",
+      "type": "task",
+      "position": 60,
+      "evidence": {
+        "ru": [
+          "S02.md#ru-iteration"
+        ],
+        "en": [
+          "S02.md#en-iteration"
+        ]
+      },
+      "rationale": {
+        "ru": "Ноль является первым элементом, 7 забирает цикл. После конца используется 9.",
+        "en": "Zero is the first item, the loop takes 7 and exhaustion yields the default 9."
+      }
+    },
+    {
+      "code": "P5",
+      "type": "task",
+      "position": 60,
+      "evidence": {
+        "ru": [
+          "S05.md#ru-generator-function",
+          "S05.md#ru-lazy-map-filter"
+        ],
+        "en": [
+          "S05.md#en-generator-function",
+          "S05.md#en-lazy-map-filter"
+        ]
+      },
+      "rationale": {
+        "ru": "Создание не запускает тело. Первый запрос останавливается на 4, list возобновляет выполнение.",
+        "en": "Creation does not start the body. The first request suspends at 4 and list resumes it."
+      }
+    },
+    {
+      "code": "P6",
+      "type": "task",
+      "position": 60,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-error-flow",
+          "S06.md#ru-raise-errors"
+        ],
+        "en": [
+          "S06.md#en-error-flow",
+          "S06.md#en-raise-errors"
+        ]
+      },
+      "rationale": {
+        "ru": "Ноль ведёт в except, двойка в else. Обе ветви проходят finally.",
+        "en": "Zero takes except, two takes else and both run finally."
+      }
+    },
+    {
+      "code": "P6",
+      "type": "task",
+      "position": 70,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-json-values",
+          "S06.md#ru-json-contract"
+        ],
+        "en": [
+          "S06.md#en-json-values",
+          "S06.md#en-json-contract"
+        ]
+      },
+      "rationale": {
+        "ru": "Ключ строковый. Только null становится None, только 0 имеет точный тип int.",
+        "en": "The key is text. Only null becomes None and only 0 has exact type int."
+      }
+    },
+    {
+      "code": "P1",
+      "type": "term",
+      "position": 170,
+      "evidence": {
+        "ru": [
+          "S01.md#ru-running"
+        ],
+        "en": [
+          "S01.md#en-running"
+        ]
+      },
+      "rationale": {
+        "ru": "Внутренние инструкции, в которые CPython компилирует исходный код для выполнения. Формат может зависеть от версии.",
+        "en": "Internal instructions compiled from source by CPython for execution. Their format can depend on the version."
+      }
+    },
+    {
+      "code": "P2",
+      "type": "term",
+      "position": 180,
+      "evidence": {
+        "ru": [
+          "S02.md#ru-iteration"
+        ],
+        "en": [
+          "S02.md#en-iteration"
+        ]
+      },
+      "rationale": {
+        "ru": "Источник, из которого iter получает итератор. Возможность начать независимый повторный обход зависит от источника.",
+        "en": "A source from which iter obtains an iterator. The source determines whether independent repeated traversal is possible."
+      }
+    },
+    {
+      "code": "P5",
+      "type": "term",
+      "position": 190,
+      "evidence": {
+        "ru": [
+          "S05.md#ru-generator-function"
+        ],
+        "en": [
+          "S05.md#en-generator-function"
+        ]
+      },
+      "rationale": {
+        "ru": "Функция def с yield в собственном теле. Вызов возвращает генератор, тело начинает работать при запросе значения.",
+        "en": "A function defined with def containing yield in its own body. A call returns a generator whose body starts on demand."
+      }
+    },
+    {
+      "code": "P6",
+      "type": "term",
+      "position": 200,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-environment"
+        ],
+        "en": [
+          "S06.md#en-environment"
+        ]
+      },
+      "rationale": {
+        "ru": "Окружение проекта с выбранным Python и отдельным набором установленных пакетов.",
+        "en": "A project environment with a selected Python interpreter and a separate set of installed packages."
+      }
+    },
+    {
+      "code": "P6",
+      "type": "term",
+      "position": 210,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-error-flow"
+        ],
+        "en": [
+          "S06.md#en-error-flow"
+        ]
+      },
+      "rationale": {
+        "ru": "Сигнал об отклонении от обычного пути выполнения. Подходящий обработчик может перехватить исключение, иначе оно распространяется дальше.",
+        "en": "A signal that interrupts normal control flow. A matching handler can catch it, otherwise it propagates."
+      }
+    },
+    {
+      "code": "P6",
+      "type": "term",
+      "position": 220,
+      "evidence": {
+        "ru": [
+          "S06.md#ru-json-values"
+        ],
+        "en": [
+          "S06.md#en-json-values"
+        ]
+      },
+      "rationale": {
+        "ru": "Преобразование данных в представление для хранения или передачи, например в текст JSON.",
+        "en": "Converting data to a representation for storage or transfer, such as JSON text."
+      }
+    }
+  ]
+}

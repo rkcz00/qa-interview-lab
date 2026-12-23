@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "course_code": "PYTHON2",
+  "python_version": "3.14.2",
+  "implementation": "cpython",
+  "hash_seeds": [
+    "0",
+    "1",
+    "13579"
+  ],
+  "parts": [
+    {
+      "part_id": "P1",
+      "status": "PASS",
+      "article_sections_per_language": 16,
+      "prose_words": {
+        "ru": 2752,
+        "en": 3065
+      },
+      "article_examples_both_languages": 32,
+      "runtime_processes": 111,
+      "bank_status": "PASS",
+      "questions": 15,
+      "tasks": 5,
+      "assessment_coverage_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ]
+    },
+    {
+      "part_id": "P2",
+      "status": "PASS",
+      "article_sections_per_language": 17,
+      "prose_words": {
+        "ru": 2827,
+        "en": 3063
+      },
+      "article_examples_both_languages": 36,
+      "runtime_processes": 123,
+      "bank_status": "PASS",
+      "questions": 15,
+      "tasks": 5,
+      "assessment_coverage_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "part_id": "P3",
+      "status": "PASS",
+      "article_sections_per_language": 17,
+      "prose_words": {
+        "ru": 2938,
+        "en": 3001
+      },
+      "article_examples_both_languages": 34,
+      "runtime_processes": 117,
+      "bank_status": "PASS",
+      "questions": 15,
+      "tasks": 5,
+      "assessment_coverage_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17"
+      ]
+    }
+  ],
+  "hash_seed_probe": "PASS: environment respected and probe hashes differ",
+  "hash_seed_probe_processes": 3,
+  "complete_package_check": true,
+  "package": {
+    "glossary_terms": 15,
+    "matrix_summary": {
+      "included_corpora": 6,
+      "ru_corpora": 3,
+      "en_corpora": 3,
+      "groups": 24,
+      "by_part": {
+        "P1": 9,
+        "P2": 10,
+        "P3": 5
+      },
+      "repeated_groups": 14,
+      "ru_and_en_groups": 12,
+      "single_observation_groups": 10
+    },
+    "course_only_topics": 23,
+    "local_markdown_links": 82
+  },
+  "content_runtime_processes": 351,
+  "semantic_review_reference": "REVIEW.md",
+  "scope": "Automated structure, links, metadata and original snippet execution. Semantic review is recorded separately in REVIEW.md; human acceptance and application import NOT_RUN.",
+  "source_sha256": {
+    "COURSE_READING.md": "6e7680f16c1a731846d98d133e045cd1efa41fd489d4953d5648a4d8ef29cd01",
+    "coverage.json": "a63c446187034faaca3055b5fa2dd619d709dd3c98f54084300f89ecbf808366",
+    "glossary.json": "00536d8f80605d7ca6c58a74c7d41c050cbd39ae481b3a9330d810d6d53ad8f7",
+    "interview_question_matrix.json": "c5f5ffa97f053cd473c1a8e8478370d09c6ab9a11d59cefe4e3dfb025fdcf8bf",
+    "INTERVIEW_SOURCES.md": "4fd89387efb2d7b55c0806c240a1bfe997cfcec918a3f942c3570feeb3979ab0",
+    "P1.md": "6dc580402fa695b9aeb69d1b71564078d0ea1ce1f23bedb7bfbb4b40a549325c",
+    "P1.questions.json": "d007a2a005c416e327c7872273ddce9f195390e41ddf7e3b3ca4e9289dd797a8",
+    "P1.tasks.json": "c1b011ab0d5dc18fea7223f79e8da21aaf684c0870fc4be44ccd7c08f565a74d",
+    "P2.md": "21590d4aaed7c92b4a45186dbed4102fdeb968a13d465f1737fed42f8a8c7886",
+    "P2.questions.json": "7553ee4442f91d0e0b8d412914140d35b00b62361d6e88d6238633ede487dda4",
+    "P2.tasks.json": "039631118fac73a9505304e1e7ae4506a760c5cfc14e40233d806a59c98437ba",
+    "P3.md": "5ddc175db9c5ffece7418886d32a9cffcc47c80cbcf298a096fc58df46569318",
+    "P3.questions.json": "2cee7679f9e9819afeb40b85b0aafa6c5f8d9815affa955023f340a1fc8d322e",
+    "P3.tasks.json": "2c2fe18b45e43930720f337eabb847ff3d998505e19f73d4968edff1398b4663",
+    "PLAN.md": "3cb4b1316c2b0d163815620965c3c8b0f0d73053241d9b135e546751e657b82f",
+    "README.md": "d670b5d652ef45a6943dda688361a44b51060e31f53598dd6a3cbe5513598e83",
+    "REVIEW.md": "9df0f238986f233389d6059544ddacaf7c4ea3a36fc6d0528aac872b865736c9",
+    "verify_content.py": "247593f4a5704a90dbdead0c97e6b683675a61d52f491f56a15ca88b67a08ebf"
+  },
+  "source_manifest_sha256": "8014a08917593dc8768bebfbbfbdd3f8e01502978779dc89a4e8c0f9a07835aa"
+}

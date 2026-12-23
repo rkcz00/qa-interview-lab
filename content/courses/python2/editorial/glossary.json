@@ -1,0 +1,327 @@
+{
+  "schema": "qil-course-glossary-v1",
+  "terms": [
+    {
+      "position": 10,
+      "translations": {
+        "ru": {
+          "name": "Хешируемость",
+          "definition": "Свойство объекта иметь стабильный в течение жизни хеш и согласованное равенство: равным объектам нужен одинаковый хеш. Требуется ключам dict и элементам set; кортеж со списком не обладает им."
+        },
+        "en": {
+          "name": "Hashability",
+          "definition": "The property of having a lifetime-stable hash and compatible equality: equal objects need equal hashes. Required for dict keys and set elements; a tuple containing a list does not qualify."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-hashability"
+        ],
+        "en": [
+          "P1.md#en-hashability"
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "translations": {
+        "ru": {
+          "name": "Поверхностная копия",
+          "definition": "Новый внешний контейнер, сохраняющий ссылки на исходные элементы. Вложенные изменяемые объекты могут оставаться общими, поэтому их мутация видна через обе структуры."
+        },
+        "en": {
+          "name": "Shallow copy",
+          "definition": "A new outer container retaining references to original elements. Nested mutable objects may remain shared, making their mutation visible through both structures."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-copying"
+        ],
+        "en": [
+          "P1.md#en-copying"
+        ]
+      }
+    },
+    {
+      "position": 30,
+      "translations": {
+        "ru": {
+          "name": "Кортеж",
+          "definition": "Упорядоченная последовательность с неизменяемой структурой. Вложенный список остаётся изменяемым; хешируемость зависит от элементов. Одноэлементная запись требует запятой."
+        },
+        "en": {
+          "name": "Tuple",
+          "definition": "An ordered sequence with an immutable structure. An inner list remains mutable, and hashability depends on elements. A singleton form requires a comma."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-tuple-shape",
+          "P1.md#ru-hashability"
+        ],
+        "en": [
+          "P1.md#en-tuple-shape",
+          "P1.md#en-hashability"
+        ]
+      }
+    },
+    {
+      "position": 40,
+      "translations": {
+        "ru": {
+          "name": "Множество",
+          "definition": "Коллекция различных хешируемых значений без индексов и гарантированного порядка обхода. Удобна для принадлежности и операций над наборами, но теряет повторы и порядок исходной последовательности."
+        },
+        "en": {
+          "name": "Set",
+          "definition": "A collection of distinct hashable values without indexing or guaranteed iteration order. Useful for membership and set operations, but loses source duplicates and order."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-sets"
+        ],
+        "en": [
+          "P1.md#en-sets"
+        ]
+      }
+    },
+    {
+      "position": 50,
+      "translations": {
+        "ru": {
+          "name": "Словарь",
+          "definition": "Изменяемое отображение хешируемых ключей в значения. В Python 3.14 сохраняет порядок вставки; он не является сортировкой. Обход самого dict выдаёт ключи."
+        },
+        "en": {
+          "name": "Dictionary",
+          "definition": "A mutable mapping from hashable keys to values. Python 3.14 preserves insertion order, which is not sorted order. Iterating over dict itself yields keys."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-dict-order",
+          "P1.md#ru-dict-keys"
+        ],
+        "en": [
+          "P1.md#en-dict-order",
+          "P1.md#en-dict-keys"
+        ]
+      }
+    },
+    {
+      "position": 60,
+      "translations": {
+        "ru": {
+          "name": "Параметр только по имени",
+          "definition": "Параметр, который связывается при вызове только по имени. Объявляется после отдельной * или *args; может быть обязательным или иметь значение по умолчанию."
+        },
+        "en": {
+          "name": "Keyword-only parameter",
+          "definition": "A parameter bound only by keyword at a call. Declared after a standalone * or *args; it can be required or have a default."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-markers",
+          "P2.md#ru-args"
+        ],
+        "en": [
+          "P2.md#en-markers",
+          "P2.md#en-args"
+        ]
+      }
+    },
+    {
+      "position": 70,
+      "translations": {
+        "ru": {
+          "name": "Распаковка аргументов",
+          "definition": "Применение * к iterable и ** к mapping при вызове для передачи позиционных и именованных аргументов. Ключи ** должны быть строками; правила сигнатуры и конфликтов сохраняются."
+        },
+        "en": {
+          "name": "Argument unpacking",
+          "definition": "Using * on an iterable and ** on a mapping at a call to supply positional and keyword arguments. ** keys must be strings; signature and conflict rules still apply."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-call-unpacking"
+        ],
+        "en": [
+          "P2.md#en-call-unpacking"
+        ]
+      }
+    },
+    {
+      "position": 80,
+      "translations": {
+        "ru": {
+          "name": "Функция высшего порядка",
+          "definition": "Функция, принимающая другую функцию или возвращающая её. Передаётся объект функции без скобок; совместимость аргументов и результата callback определяется контрактом."
+        },
+        "en": {
+          "name": "Higher-order function",
+          "definition": "A function accepting or returning another function. Pass the function object without parentheses; callback argument and result compatibility belongs to its contract."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-callables"
+        ],
+        "en": [
+          "P2.md#en-callables"
+        ]
+      }
+    },
+    {
+      "position": 90,
+      "translations": {
+        "ru": {
+          "name": "Итератор",
+          "definition": "Объект, выдающий элементы по запросу и сохраняющий продвижение по входу. После исчерпания не начинает заново; map/filter/zip/enumerate дают такой одноразовый обход."
+        },
+        "en": {
+          "name": "Iterator",
+          "definition": "An object yielding elements on request while retaining traversal progress. It does not restart after exhaustion; map/filter/zip/enumerate provide such one-pass traversal."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-lazy-map-filter"
+        ],
+        "en": [
+          "P2.md#en-lazy-map-filter"
+        ]
+      }
+    },
+    {
+      "position": 100,
+      "translations": {
+        "ru": {
+          "name": "Замыкание",
+          "definition": "Внутренняя функция, сохраняющая доступ к именам внешней функции. Общая связь может читаться позднее с последним значением; отдельный вызов фабрики может создать независимую связь."
+        },
+        "en": {
+          "name": "Closure",
+          "definition": "An inner function retaining access to names from an outer function. A shared binding may later yield its final value; a separate factory call can create an independent binding."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-scope-closures"
+        ],
+        "en": [
+          "P2.md#en-scope-closures"
+        ]
+      }
+    },
+    {
+      "position": 110,
+      "translations": {
+        "ru": {
+          "name": "Seed генератора",
+          "definition": "Начальные данные для воспроизводимого состояния псевдослучайного генератора. Для повтора сценария важны также входы, порядок вызовов и версия среды."
+        },
+        "en": {
+          "name": "Generator seed",
+          "definition": "Input establishing reproducible pseudorandom generator state. Reproducing a scenario also depends on inputs, call order and environment version."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-random-state"
+        ],
+        "en": [
+          "P3.md#en-random-state"
+        ]
+      }
+    },
+    {
+      "position": 120,
+      "translations": {
+        "ru": {
+          "name": "Контекст Decimal",
+          "definition": "Правила десятичной арифметики: значащая точность, округление и сигналы. localcontext временно меняет их и восстанавливает прежние после блока."
+        },
+        "en": {
+          "name": "Decimal context",
+          "definition": "Rules for decimal arithmetic: significant-digit precision, rounding and signals. localcontext changes them temporarily and restores previous settings on block exit."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-decimal-context"
+        ],
+        "en": [
+          "P3.md#en-decimal-context"
+        ]
+      }
+    },
+    {
+      "position": 130,
+      "translations": {
+        "ru": {
+          "name": "Кодировка",
+          "definition": "Правило преобразования текста в байты и обратно. UTF-8 может хранить одну кодовую точку несколькими байтами; encode создаёт bytes, decode возвращает str."
+        },
+        "en": {
+          "name": "Encoding",
+          "definition": "A rule converting text to bytes and back. UTF-8 can encode one code point using multiple bytes; encode produces bytes and decode returns str."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-text-bytes"
+        ],
+        "en": [
+          "P3.md#en-text-bytes"
+        ]
+      }
+    },
+    {
+      "position": 140,
+      "translations": {
+        "ru": {
+          "name": "Текстовый поток",
+          "definition": "Объект последовательного чтения или записи str с текущей позицией и правилами окончаний строк. StringIO хранит такой буфер в памяти; его default newline отличается от open."
+        },
+        "en": {
+          "name": "Text stream",
+          "definition": "An object for sequential str I/O with current position and newline rules. StringIO keeps such a buffer in memory; its default newline differs from open."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-memory-streams"
+        ],
+        "en": [
+          "P3.md#en-memory-streams"
+        ]
+      }
+    },
+    {
+      "position": 150,
+      "translations": {
+        "ru": {
+          "name": "Конец потока",
+          "definition": "Состояние, в котором больше нет данных для чтения. readline() без нулевого ограничения возвращает ''; пустая строка данных с LF даёт '\\n'. Нулевой размер чтения сам по себе не проверяет EOF."
+        },
+        "en": {
+          "name": "End of stream (EOF)",
+          "definition": "A state with no remaining data to read. readline() without a zero limit returns ''; a blank LF data line yields '\\n'. A zero-size read does not itself test EOF."
+        }
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-reading-eof"
+        ],
+        "en": [
+          "P3.md#en-reading-eof"
+        ]
+      }
+    }
+  ]
+}
+

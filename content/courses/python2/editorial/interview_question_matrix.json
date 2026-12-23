@@ -1,0 +1,2206 @@
+{
+  "schema": "qil-interview-topic-map-v1",
+  "course_code": "PYTHON2",
+  "status": "EDITORIAL_MAPPED",
+  "first_accessed_on": "2026-12-14",
+  "targeted_recheck_on": "2026-12-15",
+  "method": {
+    "corpus_description": "Шесть страниц: RU1/RU2/RU3 и EN1/EN2/EN3; конкретные прочитанные разделы, не сплошной аудит всего содержания.",
+    "counting_unit": "Минимум разных включённых корпусов с наблюдением темы. Прямой вопрос, объяснительный раздел и применение помечаются observation_kind. Повторы одной страницы считаются один раз.",
+    "independence_limit": "RU1 — перевод; исходник отдельно не считается. Исчерпывающая независимость происхождения остальных вопросов не установлена.",
+    "negative_inference": "Отсутствие source ID не доказывает отсутствия вопроса на всей странице.",
+    "article_rating": "Complete — есть самостоятельное объяснение в обоих языках. Это редакторская оценка, не вывод из одного существующего якоря. Проверка ссылок сама по себе не доказывает смысл.",
+    "assessment_rating": "IDs проверяют только описанные в assessment_scope аспекты; их наличие не означает проверки каждой детали статьи или всего внешнего вопроса.",
+    "popularity_claim": "Нет рейтинга рынка и утверждения о самых задаваемых вопросах. Частоты — нижняя граница наблюдений выбранного корпуса."
+  },
+  "sources": [
+    {
+      "id": "RU1",
+      "language": "ru",
+      "publisher": "Habr / VK",
+      "author": "Андрей Пшеничнов (@pxeno), публикация-перевод",
+      "url": "https://habr.com/ru/companies/vk/articles/506824/",
+      "title": "Полный список вопросов с собеседований по Python для дата-сайентистов и инженеров",
+      "included": true,
+      "first_accessed_on": "2026-12-14",
+      "targeted_recheck_on": "2026-12-15",
+      "read_scope": "Выбранные тела вопросов 1, 8–12, 15, 18, 23, 27, 29–30, 34, 38–39, 42, 44, 49, 52. В матрице используются только названные подтверждения; остальная страница не объявляется полностью проверенной.",
+      "lineage": "Страница отмечена как перевод материала Chris / Towards Data Science. Оригинал отдельно не учитывается; независимость всех шести корпусов исчерпывающе не исследовалась.",
+      "cautions": [
+        "Словарь ошибочно назван неупорядоченным в ответах 27/39.",
+        "range в ответе 5 ошибочно назван списком.",
+        "Не переносим безусловные оценки сложности/скорости и обобщение deepcopy на любые объекты.",
+        "В извлечённом тексте не подтверждены kwargs/lambda как самостоятельные вопросы; им не приписана частота RU1."
+      ]
+    },
+    {
+      "id": "RU2",
+      "language": "ru",
+      "publisher": "Habr / Яндекс Практикум",
+      "author": "Евгений Бартенев",
+      "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+      "title": "Особенности Python, о которых вас точно спросят на техническом собеседовании",
+      "included": true,
+      "first_accessed_on": "2026-12-14",
+      "targeted_recheck_on": "2026-12-15",
+      "read_scope": "Разделы о mutable default и None, повторении вложенных списков, truthy/falsy и None, пространствах имён и позднем чтении имени в lambda. Заголовок сайта о частоте интервью не принимается за статистику.",
+      "lineage": "Отдельная авторская статья; тот же хост Habr, другой издатель и текст. Нет отдельного учёта её перепечаток.",
+      "cautions": [
+        "Lambda, читающая переменную цикла на уровне модуля, читает global, а не enclosing closure. Наш пример closure находится внутри outer.",
+        "deepcopy повторённой строки не создаёт независимую строку для каждой позиции: внутреннее разделение ссылок сохраняется.",
+        "Утверждения об операторах для всех изменяемых типов не обобщаем на dict."
+      ]
+    },
+    {
+      "id": "RU3",
+      "language": "ru",
+      "publisher": "SmartiQA",
+      "author": null,
+      "url": "https://smartiqa.ru/python-workbook/file",
+      "title": "Задачник по Python. Тема 14. Работа с файлами",
+      "included": true,
+      "first_accessed_on": "2026-12-14",
+      "targeted_recheck_on": "2026-12-15",
+      "read_scope": "Введение с методами чтения/записи и пять видимых вопросов; в матрице только введение и вопросы 1–3. os/Pillow из вопросов 4–5 вне объёма. Решения практических задач не используются.",
+      "lineage": "Отдельный издатель; происхождение каждого вопроса не установлено. Учитывается как учебный банк, а не отчёт о реальных собеседованиях.",
+      "cautions": [
+        "Описание x перепутано с перезаписью; по Python 3.14 x создаёт новый файл и отклоняет существующий.",
+        "open возвращает файловый объект, а не строку пути; with закрывает ресурс, но не гарантирует удаление объекта из памяти.",
+        "readline возвращает строку, а не печатает её."
+      ]
+    },
+    {
+      "id": "EN1",
+      "language": "en",
+      "publisher": "Real Python",
+      "author": "James Timmins",
+      "url": "https://realpython.com/python-coding-interview-tips/",
+      "title": "How to Stand Out in a Python Coding Interview",
+      "included": true,
+      "first_accessed_on": "2026-12-14",
+      "targeted_recheck_on": "2026-12-15",
+      "read_scope": "Разделы enumerate/start; map/filter versus comprehension; sorted/key/lambda; unique sets; get/setdefault; string ASCII constants и all. Это статья с интервью-сюжетами, а не нумерованный MCQ-банк.",
+      "lineage": "Отдельный издатель. Связь со всеми прочими корпусами не исследована исчерпывающе; цитата Guido не является дополнительным источником частоты.",
+      "cautions": [
+        "Предпочтение включений — совет автора, не гарантия скорости и не универсальная замена ленивого обхода.",
+        "Наши примеры, данные и вопросы написаны заново."
+      ]
+    },
+    {
+      "id": "EN2",
+      "language": "en",
+      "publisher": "DataCamp",
+      "author": "Abid Ali Awan",
+      "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+      "title": "The 41 Top Python Interview Questions & Answers For 2026",
+      "included": true,
+      "first_accessed_on": "2026-12-14",
+      "targeted_recheck_on": "2026-12-15",
+      "read_scope": "Тела вопросов 2/4 (list/tuple, mutability), 5 (comprehensions), 8 (KeyError/get/in), 10 (copy), 13 (with), 33 и FAQ lambda. OOP/GIL/async/фреймворки/алгоритмы за границами этого пакета не включены.",
+      "lineage": "Отдельный издатель; происхождение каждого задания не установлено. Повторы основного текста в FAQ не дают второго подтверждения.",
+      "cautions": [
+        "Безусловные оценки скорости list/tuple и map/for не переносим.",
+        "Для lambda правильный термин — одно выражение; формулировку one statement из Q33 не используем.",
+        "Глубокая копия ограничена нашими вложенными встроенными коллекциями простых значений."
+      ]
+    },
+    {
+      "id": "EN3",
+      "language": "en",
+      "publisher": "GeeksforGeeks",
+      "author": null,
+      "url": "https://www.geeksforgeeks.org/quizzes/python-file-handling-quiz/",
+      "title": "Python File Handling Quiz",
+      "included": true,
+      "first_accessed_on": "2026-12-14",
+      "targeted_recheck_on": "2026-12-15",
+      "read_scope": "Все десять видимых вопросов 1–10. Для матрицы использованы 2–6, 8–10; проверка существования пути из 7 исключена. Фраза интерфейса о 20 вопросах не означает прочтение двадцати.",
+      "lineage": "Отдельный издатель; происхождение каждого вопроса не установлено. Это банк учебных вопросов, не измерение частоты на интервью.",
+      "cautions": [
+        "Никакие фрагменты сайта не запускались; ключи собственного банка сверены по docs 3.14 и собственным примерам."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "I01",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C01"
+      ],
+      "question": {
+        "ru": "Почему None, False, 0 и пустая коллекция требуют разных проверок?",
+        "en": "Why do None, False, zero and an empty collection need different checks?"
+      },
+      "source_ids": [
+        "RU2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Раздел о пустых и непустых объектах",
+          "confirmed_aspect": "Falsy включает разные значения; допустимый ноль нельзя автоматически заменять отсутствием.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/library/functions.html#bool"
+      ],
+      "normative_summary": {
+        "ru": "None — отдельное значение отсутствия по контракту; логическая ложность не означает None или ожидаемый тип.",
+        "en": "None is a distinct value used for absence by contract; falsiness does not establish None or the expected type."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-presence"
+        ],
+        "en": [
+          "P1.md#en-presence"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Даны определения bool/None, сравнение is None и bool, пример с допустимым нулём и предупреждение о bool/int.",
+        "en": "Defines bool/None, compares is None with bool, demonstrates a valid zero and warns about bool/int."
+      },
+      "assessment_ids": [
+        "P1-Q01",
+        "P1-Q11"
+      ],
+      "assessment_scope": {
+        "ru": "Q01 проверяет смысл None/False/0; Q11 — равные ключи True и 1. Это выборочные стороны, не валидатор любого payload.",
+        "en": "Q01 checks the meaning of None/False/zero; Q11 checks equal keys True and 1. These are selected aspects, not a validator for every payload."
+      },
+      "details_not_claimed_as_repeated": [
+        "Равенство и хеширование bool/int — наше нормативное уточнение, не отдельное подтверждение RU2."
+      ]
+    },
+    {
+      "id": "I02",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C05",
+        "C07"
+      ],
+      "question": {
+        "ru": "Чем различаются list и tuple?",
+        "en": "How do lists and tuples differ?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопросы 1 и 23",
+          "confirmed_aspect": "Различие list/tuple и изменяемых/неизменяемых объектов.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопросы 2 и 4",
+          "confirmed_aspect": "List/tuple и mutability.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/datastructures.html",
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ],
+      "normative_summary": {
+        "ru": "Структура tuple неизменяема; вложенный list остаётся изменяемым. Хешируемость tuple зависит от элементов, а singleton требует запятой.",
+        "en": "A tuple structure is immutable, but an inner list remains mutable. Tuple hashability depends on its elements, and a singleton requires a comma."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-tuple-shape",
+          "P1.md#ru-hashability"
+        ],
+        "en": [
+          "P1.md#en-tuple-shape",
+          "P1.md#en-hashability"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Объяснены смена элемента против изменения вложенного объекта, singleton и условие допустимого ключа с конкретными примерами.",
+        "en": "Explains replacing an element versus mutating a nested object, singleton syntax and valid dictionary keys through examples."
+      },
+      "assessment_ids": [
+        "P1-Q05",
+        "P1-Q07",
+        "P1-T02"
+      ],
+      "assessment_scope": {
+        "ru": "Проверяются запятая, вложенная мутабельность и ключ с list. Общие заявления сайтов о скорости не используются.",
+        "en": "Checks the comma, nested mutability and a key containing a list. Generic performance claims from the sites are not used."
+      },
+      "details_not_claimed_as_repeated": [
+        "Вложенная мутабельность и условие hashability — углубление статьи; два источника подтверждают общую тему list/tuple."
+      ]
+    },
+    {
+      "id": "I03",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C04"
+      ],
+      "question": {
+        "ru": "Чем поверхностная копия отличается от глубокой для вложенных коллекций?",
+        "en": "How does a shallow copy differ from a deep copy for nested collections?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 18",
+          "confirmed_aspect": "Разница alias, shallow и deep на вложенном списке.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 10",
+          "confirmed_aspect": "Копирование вложенных изменяемых объектов.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/copy.html"
+      ],
+      "normative_summary": {
+        "ru": "Поверхностная копия создаёт внешний контейнер с общими вложенными ссылками. Deepcopy отделяет копируемый граф от исходного, сохраняя внутреннее разделение ссылок.",
+        "en": "A shallow copy creates an outer container with shared nested references. Deepcopy separates the copied graph from the source while preserving internal sharing."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-copying"
+        ],
+        "en": [
+          "P1.md#en-copying"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Сопоставлены alias, copy и deepcopy; разобраны изменения внутренней ячейки и оговорено сохранение общих ссылок внутри копии.",
+        "en": "Compares aliasing, copy and deepcopy; explains an inner-cell mutation and retained sharing inside the copied graph."
+      },
+      "assessment_ids": [
+        "P1-Q04",
+        "P1-T05"
+      ],
+      "assessment_scope": {
+        "ru": "Q04 проверяет свойства обоих копирований; T05 демонстрирует поверхностный copy вложенного dict. T05 отдельно не исполняет deepcopy.",
+        "en": "Q04 checks both copying rules; T05 demonstrates shallow copying of a nested dict. T05 does not itself execute deepcopy."
+      },
+      "details_not_claimed_as_repeated": [
+        "Сохранение внутреннего sharing уточнено по copy docs; частота этого уточнения отдельно не измерялась."
+      ]
+    },
+    {
+      "id": "I04",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C03"
+      ],
+      "question": {
+        "ru": "Почему изменение одной строки повторённого вложенного списка видно в остальных строках?",
+        "en": "Why can changing one row of a repeated nested list affect the other rows?"
+      },
+      "source_ids": [
+        "RU2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Раздел об умножении списков и ссылках",
+          "confirmed_aspect": "Повторённая строка и независимые строки через включение.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/datastructures.html",
+        "https://docs.python.org/3.14/library/copy.html",
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ],
+      "normative_summary": {
+        "ru": "Повторение списка копирует ссылки на его элементы. Независимые строки нужно создавать отдельно; deepcopy не превращает общую строку в разные строки.",
+        "en": "List repetition repeats element references. Independent rows must be created separately; deepcopy does not turn a shared row into separate rows."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-independent-rows",
+          "P1.md#ru-copying"
+        ],
+        "en": [
+          "P1.md#en-independent-rows",
+          "P1.md#en-copying"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Собственный пример показывает точное изменение общей строки и сравнение с независимым созданием; ограничение deepcopy дано явно.",
+        "en": "An original example shows the exact shared-row mutation, contrasts independent creation and states the deepcopy limitation."
+      },
+      "assessment_ids": [
+        "P1-Q03",
+        "P1-Q04",
+        "P1-T01"
+      ],
+      "assessment_scope": {
+        "ru": "Проверяются общий внутренний список, отдельные строки и предел обещания deepcopy.",
+        "en": "Checks a shared inner list, separate rows and the limits of deepcopy."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I05",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C08",
+        "C09"
+      ],
+      "question": {
+        "ru": "Как использовать set для поиска уникальных значений и проверки состава данных?",
+        "en": "How can a set find unique values and check the contents of data?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 34",
+          "confirmed_aspect": "Удаление повторов преобразованием в set, с потерей исходного порядка.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Store Unique Values With Sets",
+          "confirmed_aspect": "Сбор уникальных значений в set.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/tutorial/datastructures.html"
+      ],
+      "normative_summary": {
+        "ru": "Set хранит уникальные хешируемые элементы без порядка вставки; разности выделяют отсутствующие и лишние значения, но не сохраняют кратность.",
+        "en": "A set stores unique hashable elements without insertion order; differences find missing and extra values but do not preserve multiplicity."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-sets",
+          "P1.md#ru-set-operations"
+        ],
+        "en": [
+          "P1.md#en-sets",
+          "P1.md#en-set-operations"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Объяснены membership, уникальность, len и операции expected/actual; отдельно отмечена потеря порядка и числа повторов.",
+        "en": "Explains membership, uniqueness, len and expected/actual operations, including loss of order and duplicate counts."
+      },
+      "assessment_ids": [
+        "P1-Q08",
+        "P1-Q09",
+        "P1-T03"
+      ],
+      "assessment_scope": {
+        "ru": "Проверяются повторы и отсутствующие ID; T03 печатает отсортированный результат, не порядок set.",
+        "en": "Checks duplicates and missing IDs; T03 prints a sorted result rather than set order."
+      },
+      "details_not_claimed_as_repeated": [
+        "Операции разности и QA-контракт расширяют общую тему уникальности; не все источники задают каждую операцию."
+      ]
+    },
+    {
+      "id": "I06",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C12"
+      ],
+      "question": {
+        "ru": "Как читать ключ dict и обработать его отсутствие?",
+        "en": "How do you read a dictionary key and handle its absence?"
+      },
+      "source_ids": [
+        "EN1",
+        "EN2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Use Default Values in Dictionaries With .get() and .setdefault()",
+          "confirmed_aspect": "get возвращает значение или default без обязательного индекса.",
+          "observation_kind": "teaching_section"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 8",
+          "confirmed_aspect": "KeyError, get и проверка in.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ],
+      "normative_summary": {
+        "ru": "Индекс отсутствующего ключа вызывает KeyError; get возвращает default и не добавляет ключ. Сохранённый None отличается от отсутствующего ключа.",
+        "en": "Indexing a missing key raises KeyError; get returns a default without inserting a key. A stored None differs from a missing key."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-missing"
+        ],
+        "en": [
+          "P1.md#en-missing"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Показаны индекс/get/in, их различное поведение при None и границы цепочки get для вложенных данных.",
+        "en": "Shows indexing/get/in, their different behavior with None and limits of chained get on nested data."
+      },
+      "assessment_ids": [
+        "P1-Q12",
+        "P1-T04"
+      ],
+      "assessment_scope": {
+        "ru": "Q12 различает get, индекс и in; T04 использует сохранённый None. Не проверяются все варианты вложенной валидации.",
+        "en": "Q12 distinguishes get, indexing and in; T04 uses a stored None. Not every nested-validation case is assessed."
+      },
+      "details_not_claimed_as_repeated": [
+        "None versus missing объяснено глубже общего вопроса о KeyError."
+      ]
+    },
+    {
+      "id": "I07",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C13"
+      ],
+      "question": {
+        "ru": "Когда setdefault изменяет словарь и что он возвращает?",
+        "en": "When does setdefault change a dictionary, and what does it return?"
+      },
+      "source_ids": [
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Use Default Values in Dictionaries With .get() and .setdefault()",
+          "confirmed_aspect": "setdefault добавляет default только для отсутствующего ключа.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ],
+      "normative_summary": {
+        "ru": "Setdefault возвращает существующее значение либо сохраняет и возвращает default для отсутствующего ключа. Значение None не считается отсутствием.",
+        "en": "Setdefault returns the existing value or inserts and returns the default for a missing key. None is not a missing key."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-defaults-counts"
+        ],
+        "en": [
+          "P1.md#en-defaults-counts"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Есть отличие get, пример сохранённого None и накопление статистики статусов.",
+        "en": "Contrasts get, demonstrates a stored None and accumulates status counts."
+      },
+      "assessment_ids": [
+        "P1-Q13",
+        "P1-T04"
+      ],
+      "assessment_scope": {
+        "ru": "Проверяются существующий None и накопление; отдельная производительность setdefault не оценивается.",
+        "en": "Checks an existing None and accumulation; setdefault performance is not assessed."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I08",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C14"
+      ],
+      "question": {
+        "ru": "Чем порядок словаря отличается от сортировки его пар?",
+        "en": "How does dictionary order differ from sorting its items?"
+      },
+      "source_ids": [
+        "RU1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопросы 39 и 49",
+          "confirmed_aspect": "Сортировка items и получение ключей; объяснение порядка в старом ответе ошибочно.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/library/functions.html#sorted"
+      ],
+      "normative_summary": {
+        "ru": "Dict сохраняет порядок вставки; замена значения не переносит ключ. Sorted(items) даёт новый отсортированный список пар.",
+        "en": "Dict preserves insertion order; replacing a value does not move its key. Sorted(items) produces a new sorted list of pairs."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-dict-order"
+        ],
+        "en": [
+          "P1.md#en-dict-order"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Есть update, удаление/повторная вставка, динамическое view, snapshot пар и sorted(items) с точным результатом.",
+        "en": "Explains update, removal/reinsertion, a dynamic view, a pair snapshot and sorted(items) with exact output."
+      },
+      "assessment_ids": [
+        "P1-Q14",
+        "P1-T04"
+      ],
+      "assessment_scope": {
+        "ru": "Банк проверяет порядок и view. Отдельной задачи на sorted(items) нет; пример есть в статье.",
+        "en": "The bank checks order and views. There is no separate sorted(items) task; the article contains an example."
+      },
+      "details_not_claimed_as_repeated": [
+        "Устаревший ответ RU1 не становится нормативным подтверждением неупорядоченности."
+      ]
+    },
+    {
+      "id": "I09",
+      "part_id": "P1",
+      "coverage_ids": [
+        "C16"
+      ],
+      "question": {
+        "ru": "Как построить словарь с помощью включения?",
+        "en": "How do you build a dictionary with a comprehension?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 52",
+          "confirmed_aspect": "Dict comprehension из пар значение/индекс.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 5, Dictionary",
+          "confirmed_aspect": "Синтаксис dict comprehension.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/datastructures.html",
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ],
+      "normative_summary": {
+        "ru": "Dict comprehension вычисляет пары ключ/значение при обходе; при равных ключах более позднее значение заменяет прежнее. Set comprehension создаёт set.",
+        "en": "A dict comprehension evaluates key/value pairs during traversal; a later value replaces an earlier equal key. A set comprehension creates a set."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-comprehensions"
+        ],
+        "en": [
+          "P1.md#en-comprehensions"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Определены обе формы, порядок for/if и повторяющиеся ключи, дан QA-пример отфильтрованных данных.",
+        "en": "Defines both forms, for/if order and repeated keys, using a QA data-filtering example."
+      },
+      "assessment_ids": [
+        "P1-Q15",
+        "P1-T05"
+      ],
+      "assessment_scope": {
+        "ru": "Проверяются включение и фильтр в готовом коде; bank не проверяет все возможные коллизии ключей.",
+        "en": "Checks a comprehension and filter in supplied code; the bank does not test every possible key collision."
+      },
+      "details_not_claimed_as_repeated": [
+        "Два подтверждения относятся к dict comprehension; частота set comprehension отдельно не установлена."
+      ]
+    },
+    {
+      "id": "I10",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F08"
+      ],
+      "question": {
+        "ru": "Чем передача функции отличается от передачи результата её вызова?",
+        "en": "How does passing a function differ from passing its call result?"
+      },
+      "source_ids": [
+        "RU1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 8",
+          "confirmed_aspect": "Имя функции и вызов со скобками.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html#more-on-defining-functions",
+        "https://docs.python.org/3.14/library/functions.html#callable"
+      ],
+      "normative_summary": {
+        "ru": "Функция — объект: его можно передать без вызова. Callback вызывается принимающим кодом; callable не гарантирует правильные аргументы или результат.",
+        "en": "A function is an object that can be passed without calling it. Receiving code calls a callback; callable does not guarantee suitable arguments or a result."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-callables"
+        ],
+        "en": [
+          "P2.md#en-callables"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Свой предикат, alias и apply_check показывают объект против True от прежнего вызова.",
+        "en": "An original predicate, alias and apply_check distinguish the function object from True returned by an earlier call."
+      },
+      "assessment_ids": [
+        "P2-Q08"
+      ],
+      "assessment_scope": {
+        "ru": "Q08 проверяет передачу подходящего предиката; ошибки любого callback по всему набору сигнатур не перебираются.",
+        "en": "Q08 checks passing the appropriate predicate; it does not enumerate every callback-signature error."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I11",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F11",
+        "F17"
+      ],
+      "question": {
+        "ru": "Когда map/filter и включение дают похожие значения, но разное поведение обхода?",
+        "en": "When do map/filter and a comprehension give similar values but different traversal behavior?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопросы 9/11/44",
+          "confirmed_aspect": "Преобразование, фильтр и включение.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Use List Comprehensions Instead of map() and filter()",
+          "confirmed_aspect": "Сопоставление форм, ленивость map/filter против списка.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#map",
+        "https://docs.python.org/3.14/library/functions.html#filter",
+        "https://docs.python.org/3.14/tutorial/datastructures.html"
+      ],
+      "normative_summary": {
+        "ru": "Map/filter возвращают ленивые одноразовые итераторы; list comprehension строит список сразу. Filter(None, ...) фильтрует по истинности и может удалить допустимый ноль.",
+        "en": "Map/filter return lazy one-pass iterators; a list comprehension builds a list immediately. Filter(None, ...) filters by truthiness and can remove a valid zero."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-lazy-map-filter",
+          "P2.md#ru-refactoring"
+        ],
+        "en": [
+          "P2.md#en-lazy-map-filter",
+          "P2.md#en-refactoring"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Даны определения, повторный list на исчерпанном map, сравнение включения и аккуратное условие None вместо truthiness.",
+        "en": "Defines the forms, repeats list on an exhausted map, contrasts a comprehension and uses a precise None test rather than truthiness."
+      },
+      "assessment_ids": [
+        "P2-Q11",
+        "P2-T03"
+      ],
+      "assessment_scope": {
+        "ru": "Q11 проверяет ленивость и границу замены формы, T03 — исчерпание и сохранение допустимого нуля.",
+        "en": "Q11 checks laziness and refactoring limits; T03 checks exhaustion and retaining a valid zero."
+      },
+      "details_not_claimed_as_repeated": [
+        "Filter(None) и сохранение нуля — нормативное QA-уточнение, не отдельное частотное наблюдение."
+      ]
+    },
+    {
+      "id": "I12",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F09"
+      ],
+      "question": {
+        "ru": "Как передать функцию извлечения ключа в sorted?",
+        "en": "How do you pass a key-extraction function to sorted?"
+      },
+      "source_ids": [
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Sort Complex Lists With sorted()",
+          "confirmed_aspect": "Сортировка объектов по key-функции.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#sorted"
+      ],
+      "normative_summary": {
+        "ru": "Key-функция получает элемент и возвращает сравниваемый ключ. Sorted создаёт новый список и сохраняет порядок элементов с равными ключами.",
+        "en": "A key function receives an item and returns a comparison key. Sorted creates a new list and preserves the order of items with equal keys."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-sorting-key"
+        ],
+        "en": [
+          "P2.md#en-sorting-key"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Разобран QA-отчёт с равными длительностями, вызов key на элементе и отличие list.sort.",
+        "en": "Explains a QA report with equal durations, key calls on items and the difference from list.sort."
+      },
+      "assessment_ids": [
+        "P2-Q09"
+      ],
+      "assessment_scope": {
+        "ru": "Q09 проверяет key и стабильность; отдельной задачи на key нет, разобранный запуск есть в статье.",
+        "en": "Q09 checks key and stability; there is no separate key task, but the article contains an executed example."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I13",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F10"
+      ],
+      "question": {
+        "ru": "Как работает lambda и когда яснее использовать def?",
+        "en": "How does lambda work, and when is def clearer?"
+      },
+      "source_ids": [
+        "EN1",
+        "EN2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Sort Complex Lists With sorted()",
+          "confirmed_aspect": "Применение lambda как key.",
+          "observation_kind": "worked_usage"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 33 и FAQ lambda",
+          "confirmed_aspect": "Анонимная функция с одним выражением.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html#more-on-defining-functions"
+      ],
+      "normative_summary": {
+        "ru": "Lambda создаёт функцию из одного выражения, результат которого возвращается. Def подходит для более сложной проверки; краткость не гарантирует ясность.",
+        "en": "Lambda creates a function from one expression whose value is returned. Def suits a more involved check; brevity does not guarantee clarity."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-lambda",
+          "P2.md#ru-refactoring"
+        ],
+        "en": [
+          "P2.md#en-lambda",
+          "P2.md#en-refactoring"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Сопоставлены lambda и def для того же предиката; показано, почему условия нельзя сокращать со сменой смысла.",
+        "en": "Compares lambda and def for the same predicate and explains why shortening conditions must preserve meaning."
+      },
+      "assessment_ids": [
+        "P2-Q10"
+      ],
+      "assessment_scope": {
+        "ru": "Q10 проверяет форму и пределы рефакторинга. Обе страницы подтверждают lambda, но не каждую рекомендацию о стиле.",
+        "en": "Q10 checks the form and refactoring limits. Both pages confirm lambda, not every style recommendation."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I14",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F04"
+      ],
+      "question": {
+        "ru": "Почему default-список может сохранить данные между вызовами?",
+        "en": "Why can a default list retain data across calls?"
+      },
+      "source_ids": [
+        "RU2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Первый раздел об изменяемых параметрах по умолчанию",
+          "confirmed_aspect": "Повторные вызовы и создание нового списка при None.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html#more-on-defining-functions"
+      ],
+      "normative_summary": {
+        "ru": "Default вычисляется при определении функции. Для отдельного списка на вызов используют None и создают список внутри тела, проверяя is None.",
+        "en": "A default is evaluated when the function is defined. For a separate list per call, use None and create a list inside the body with an is None check."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-default-state"
+        ],
+        "en": [
+          "P2.md#en-default-state"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Разобраны повторные вызовы общего default и исправление, сохраняющее явно переданный пустой список.",
+        "en": "Explains repeated calls sharing a default and a fix that preserves an explicitly supplied empty list."
+      },
+      "assessment_ids": [
+        "P2-Q04"
+      ],
+      "assessment_scope": {
+        "ru": "Q04 проверяет момент вычисления и исправление через None; исполняемый пример находится в статье.",
+        "en": "Q04 checks evaluation timing and the None fix; the executable example is in the article."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I15",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F12"
+      ],
+      "question": {
+        "ru": "Что делает reduce и где он находится в Python 3?",
+        "en": "What does reduce do, and where is it in Python 3?"
+      },
+      "source_ids": [
+        "RU1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 10",
+          "confirmed_aspect": "Последовательное свёртывание данных функцией.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functools.html#functools.reduce"
+      ],
+      "normative_summary": {
+        "ru": "Functools.reduce сворачивает элементы слева направо. Initial задаёт начальное накопленное значение; без него пустой вход вызывает TypeError.",
+        "en": "Functools.reduce folds values from left to right. Initial supplies the starting accumulator; an empty input without it raises TypeError."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-reduce"
+        ],
+        "en": [
+          "P2.md#en-reduce"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Есть явный import, пошаговая свёртка и пустой вход с initial и без него.",
+        "en": "Shows the explicit import, a step-by-step fold and empty input with and without initial."
+      },
+      "assessment_ids": [
+        "P2-Q12"
+      ],
+      "assessment_scope": {
+        "ru": "Q12 проверяет модуль и пустой вход; отдельной задачи на reduce нет.",
+        "en": "Q12 checks the module and empty input; there is no separate reduce task."
+      },
+      "details_not_claimed_as_repeated": [
+        "Наличие reduce в стороннем тексте не делает его built-in Python 3."
+      ]
+    },
+    {
+      "id": "I16",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F13"
+      ],
+      "question": {
+        "ru": "Как выбрать any или all для серии проверок?",
+        "en": "How do you choose any or all for a series of checks?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 29",
+          "confirmed_aspect": "Назначение any/all на коллекции логических условий.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "string constants, пример is_upper с all",
+          "confirmed_aspect": "Проверка всех символов предикатом.",
+          "observation_kind": "worked_usage"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#any",
+        "https://docs.python.org/3.14/library/functions.html#all"
+      ],
+      "normative_summary": {
+        "ru": "Any останавливается на истинном значении, all — на ложном; any([]) False, all([]) True. Пустоту бизнес-набора иногда проверяют отдельно.",
+        "en": "Any stops on a true value and all on a false one; any([]) is False and all([]) is True. Business input may need a separate non-empty check."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-any-all"
+        ],
+        "en": [
+          "P2.md#en-any-all"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Объяснены короткий обход, пустой вход и отдельное требование наличия проверок.",
+        "en": "Explains early termination, empty input and a separate requirement that checks exist."
+      },
+      "assessment_ids": [
+        "P2-Q13"
+      ],
+      "assessment_scope": {
+        "ru": "Q13 проверяет пустой вход и условие все плюс хотя бы один. Число вызовов предиката отдельной задачей не измеряется.",
+        "en": "Q13 checks empty input and all plus at least one. Predicate call counts are not assessed by a separate task."
+      },
+      "details_not_claimed_as_repeated": [
+        "Частота специального вопроса о пустом входе отдельно не установлена."
+      ]
+    },
+    {
+      "id": "I17",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F14"
+      ],
+      "question": {
+        "ru": "Как zip связывает позиции нескольких последовательностей?",
+        "en": "How does zip pair positions from several sequences?"
+      },
+      "source_ids": [
+        "RU1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 38",
+          "confirmed_aspect": "Объединение списков в пары с zip.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#zip"
+      ],
+      "normative_summary": {
+        "ru": "Обычный zip заканчивается на кратчайшем входе; strict=True обнаруживает несовпадение длин при потреблении итератора.",
+        "en": "Ordinary zip stops at the shortest input; strict=True detects unequal lengths while the iterator is consumed."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-zip"
+        ],
+        "en": [
+          "P2.md#en-zip"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Даны определение пар, потеря хвоста, момент ValueError со strict и граница применимости для QA-сравнения.",
+        "en": "Defines pairing, a discarded tail, ValueError timing with strict and QA-comparison limits."
+      },
+      "assessment_ids": [
+        "P2-Q14",
+        "P2-T04"
+      ],
+      "assessment_scope": {
+        "ru": "Банк проверяет короткий вход и strict; T04 также связывает пары с нумерацией.",
+        "en": "The bank checks the shortest input and strict; T04 also numbers the pairs."
+      },
+      "details_not_claimed_as_repeated": [
+        "Strict — нормативное расширение Python 3.14, не подтверждённая частота RU1."
+      ]
+    },
+    {
+      "id": "I18",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F15"
+      ],
+      "question": {
+        "ru": "Как получать элемент вместе с номером через enumerate?",
+        "en": "How do you get an item with its counter using enumerate?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 42",
+          "confirmed_aspect": "Номер рядом с элементом при обходе.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Iterate With enumerate() Instead of range()",
+          "confirmed_aspect": "Счётчик и start.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#enumerate"
+      ],
+      "normative_summary": {
+        "ru": "Enumerate выдаёт пары счётчик/элемент; start изменяет начальное число счётчика, а не место начала обхода.",
+        "en": "Enumerate yields counter/item pairs; start changes the initial counter, not the starting position in the input."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-enumerate"
+        ],
+        "en": [
+          "P2.md#en-enumerate"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Пример нумерации отчёта показывает, что первый элемент не пропускается при start=1.",
+        "en": "A report-numbering example shows that start=1 does not skip the first item."
+      },
+      "assessment_ids": [
+        "P2-Q14",
+        "P2-T04"
+      ],
+      "assessment_scope": {
+        "ru": "Проверяются смысл start и нумерация пар; отдельный вопрос на каждый вариант start не нужен.",
+        "en": "Checks the meaning of start and numbered pairs without a separate item for every possible start."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I19",
+      "part_id": "P2",
+      "coverage_ids": [
+        "F16"
+      ],
+      "question": {
+        "ru": "Почему созданные в цикле функции могут прочитать последнее значение имени?",
+        "en": "Why can functions created in a loop read the name's final value?"
+      },
+      "source_ids": [
+        "RU2"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU2",
+          "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+          "locator": "Раздел о пространствах имён, lambda в цикле",
+          "confirmed_aspect": "Позднее чтение имени и фиксация через default; исходный пример расположен на уровне модуля.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 1,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": false,
+        "ru_and_en_observed": false
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/reference/executionmodel.html#resolution-of-names",
+        "https://docs.python.org/3.14/faq/programming.html"
+      ],
+      "normative_summary": {
+        "ru": "Замыкание внутри outer читает enclosing-связь при вызове; default-аргумент может зафиксировать текущее значение при создании функции. Global lookup — другой случай.",
+        "en": "A closure inside outer reads its enclosing binding when called; a default can capture the current value when the function is created. Global lookup is a different case."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-scope-closures"
+        ],
+        "en": [
+          "P2.md#en-scope-closures"
+        ]
+      },
+      "article_explanation": {
+        "ru": "LEGB объяснён кратко, настоящий closure помещён в outer; сравниваются позднее чтение и фабрика фиксированного предиката.",
+        "en": "Briefly explains LEGB and places a real closure inside outer, contrasting late lookup with a fixed-predicate factory."
+      },
+      "assessment_ids": [
+        "P2-Q15",
+        "P2-T05"
+      ],
+      "assessment_scope": {
+        "ru": "Q15 и T05 проверяют enclosing-связь, не ошибочное называние global замыканием.",
+        "en": "Q15 and T05 assess an enclosing binding rather than mislabeling a global lookup as a closure."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I20",
+      "part_id": "P3",
+      "coverage_ids": [
+        "S04"
+      ],
+      "question": {
+        "ru": "Как использовать готовые ASCII-константы string для тестовых данных?",
+        "en": "How do you use string's ASCII constants for test data?"
+      },
+      "source_ids": [
+        "RU1",
+        "EN1"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU1",
+          "url": "https://habr.com/ru/companies/vk/articles/506824/",
+          "locator": "Вопрос 52, вход для dict comprehension",
+          "confirmed_aspect": "Использование string.ascii_lowercase.",
+          "observation_kind": "worked_usage"
+        },
+        {
+          "source_id": "EN1",
+          "url": "https://realpython.com/python-coding-interview-tips/",
+          "locator": "Work With Common String Groups With string Constants",
+          "confirmed_aspect": "Готовые ASCII-группы и проверка all.",
+          "observation_kind": "teaching_section"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/string.html#string-constants"
+      ],
+      "normative_summary": {
+        "ru": "Ascii_lowercase/uppercase/letters и digits — фиксированные строки. Они задают ASCII-алфавит и не описывают все Unicode-буквы или цифры.",
+        "en": "Ascii_lowercase/uppercase/letters and digits are fixed strings. They define an ASCII alphabet, not all Unicode letters or digits."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-string-constants"
+        ],
+        "en": [
+          "P3.md#en-string-constants"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Свой пример строит алфавит QA-поля, показывает membership и отличие Unicode-предиката от ASCII-контракта.",
+        "en": "An original example builds a QA field alphabet and contrasts ASCII membership with a Unicode predicate."
+      },
+      "assessment_ids": [
+        "P3-Q04",
+        "P3-T01"
+      ],
+      "assessment_scope": {
+        "ru": "Q04 проверяет ASCII-контракт, T01 — принадлежность символа. RU1 подтверждает применение константы, не отдельный вопрос об Unicode.",
+        "en": "Q04 checks the ASCII contract; T01 checks character membership. RU1 confirms use of a constant, not a standalone Unicode question."
+      },
+      "details_not_claimed_as_repeated": [
+        "В RU1 наблюдение — применение в другом вопросе; это не прямой вопрос о string."
+      ]
+    },
+    {
+      "id": "I21",
+      "part_id": "P3",
+      "coverage_ids": [
+        "S10"
+      ],
+      "question": {
+        "ru": "Как выбрать режим open для чтения, записи или добавления данных?",
+        "en": "How do you choose an open mode for reading, writing or appending data?"
+      },
+      "source_ids": [
+        "RU3",
+        "EN3"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://smartiqa.ru/python-workbook/file",
+          "locator": "Вопросы 1–2",
+          "confirmed_aspect": "Open и режимы чтения/записи; описание x в ответе ошибочно.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.geeksforgeeks.org/quizzes/python-file-handling-quiz/",
+          "locator": "Вопросы 2, 4–5",
+          "confirmed_aspect": "Open, rb и a.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#open",
+        "https://docs.python.org/3.14/tutorial/inputoutput.html#reading-and-writing-files"
+      ],
+      "normative_summary": {
+        "ru": "R читает существующий файл; w создаёт или обнуляет, a добавляет, x создаёт исключительно новый. B даёт bytes; encoding относится к текстовому режиму.",
+        "en": "R reads an existing file; w creates or truncates, a appends and x exclusively creates. B gives bytes; encoding applies to text mode."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-open-modes",
+          "P3.md#ru-text-bytes"
+        ],
+        "en": [
+          "P3.md#en-open-modes",
+          "P3.md#en-text-bytes"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Режимы определены явно, показаны реальные open с UTF-8 и существующим именем в изолированном примере статьи.",
+        "en": "Defines the modes explicitly and demonstrates real open with UTF-8 and an existing name in an isolated article example."
+      },
+      "assessment_ids": [
+        "P3-Q10",
+        "P3-Q09"
+      ],
+      "assessment_scope": {
+        "ru": "Q10 проверяет режимы, Q09 текст/bytes. Задачи не трогают внешние файлы и не подменяют проверку всех open-ошибок.",
+        "en": "Q10 checks modes and Q09 text/bytes. Tasks do not access external files or assess every possible open error."
+      },
+      "details_not_claimed_as_repeated": [
+        "Особый смысл x берётся из docs, не из ошибочного ответа RU3."
+      ]
+    },
+    {
+      "id": "I22",
+      "part_id": "P3",
+      "coverage_ids": [
+        "S11"
+      ],
+      "question": {
+        "ru": "Зачем использовать with при работе с файлом?",
+        "en": "Why use with when working with a file?"
+      },
+      "source_ids": [
+        "RU3",
+        "EN2",
+        "EN3"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://smartiqa.ru/python-workbook/file",
+          "locator": "Вопрос 1",
+          "confirmed_aspect": "Автоматическое закрытие ресурса через with.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN2",
+          "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+          "locator": "Вопрос 13",
+          "confirmed_aspect": "Управление ресурсом через with.",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.geeksforgeeks.org/quizzes/python-file-handling-quiz/",
+          "locator": "Вопрос 8",
+          "confirmed_aspect": "Закрытие файла при выходе из with.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 3,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/inputoutput.html#reading-and-writing-files",
+        "https://docs.python.org/3.14/library/io.html"
+      ],
+      "normative_summary": {
+        "ru": "Выход из with закрывает файловый ресурс, включая выход из-за исключения. Он не гарантирует успех записи и не удаляет имя объекта.",
+        "en": "Leaving with closes the file resource, including an exceptional exit. It does not guarantee successful writing or delete the object's name."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-resource-lifetime"
+        ],
+        "en": [
+          "P3.md#en-resource-lifetime"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Показаны closed до/после блока и объяснены границы ресурса, ошибки и отличие сохранённого текста от закрытого потока.",
+        "en": "Shows closed inside and after the block and explains resource lifetime, errors and saved text versus a closed stream."
+      },
+      "assessment_ids": [
+        "P3-Q11"
+      ],
+      "assessment_scope": {
+        "ru": "Q11 проверяет закрытие и пределы обещания with; пример исполняется в статье.",
+        "en": "Q11 checks closing and the limits of with; the article example is executed."
+      },
+      "details_not_claimed_as_repeated": []
+    },
+    {
+      "id": "I23",
+      "part_id": "P3",
+      "coverage_ids": [
+        "S13"
+      ],
+      "question": {
+        "ru": "Как различаются read, readline и построчный обход файла?",
+        "en": "How do read, readline and line-by-line file iteration differ?"
+      },
+      "source_ids": [
+        "RU3",
+        "EN3"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://smartiqa.ru/python-workbook/file",
+          "locator": "Введение, методы чтения",
+          "confirmed_aspect": "Упомянуты read/readline/readlines; readline ошибочно описан как печать.",
+          "observation_kind": "teaching_section"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.geeksforgeeks.org/quizzes/python-file-handling-quiz/",
+          "locator": "Вопросы 3, 6, 9",
+          "confirmed_aspect": "Чтение целиком, ограничение числа символов и обход строк.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/tutorial/inputoutput.html#reading-and-writing-files",
+        "https://docs.python.org/3.14/library/io.html"
+      ],
+      "normative_summary": {
+        "ru": "Read получает текст от текущей позиции; readline читает строку, обход идёт по строкам. Для обычного readline() EOF — '', пустая строка данных содержит перевод строки; read(0) не проверяет EOF.",
+        "en": "Read gets text from the current position; readline reads a line and iteration yields lines. For ordinary readline(), EOF is '', while a blank data line contains a line ending; read(0) does not test EOF."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-reading-eof",
+          "P3.md#ru-memory-streams"
+        ],
+        "en": [
+          "P3.md#en-reading-eof",
+          "P3.md#en-memory-streams"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Есть точные repr-результаты пустой строки, EOF, ограничений чтения, readlines и rewind; defaults StringIO и open не смешиваются.",
+        "en": "Gives exact repr results for blank lines, EOF, size-limited reads, readlines and rewind; it distinguishes StringIO and open defaults."
+      },
+      "assessment_ids": [
+        "P3-Q13",
+        "P3-T04"
+      ],
+      "assessment_scope": {
+        "ru": "Банк углубляет общий вопрос чтения через blank-line/EOF; не утверждается, что этот нюанс спрашивают обе страницы.",
+        "en": "The bank extends the general reading topic with blank-line/EOF behavior; it does not claim both pages ask that nuance."
+      },
+      "details_not_claimed_as_repeated": [
+        "EOF/zero-size и StringIO newline — наши нормативные уточнения."
+      ]
+    },
+    {
+      "id": "I24",
+      "part_id": "P3",
+      "coverage_ids": [
+        "S14"
+      ],
+      "question": {
+        "ru": "Как записать строки и сохранить уже имеющийся текст?",
+        "en": "How do you write lines and preserve existing text?"
+      },
+      "source_ids": [
+        "RU3",
+        "EN3"
+      ],
+      "confirmations": [
+        {
+          "source_id": "RU3",
+          "url": "https://smartiqa.ru/python-workbook/file",
+          "locator": "Введение и вопросы 2–3",
+          "confirmed_aspect": "Write, append и print(file=...).",
+          "observation_kind": "question_body"
+        },
+        {
+          "source_id": "EN3",
+          "url": "https://www.geeksforgeeks.org/quizzes/python-file-handling-quiz/",
+          "locator": "Вопросы 5 и 10",
+          "confirmed_aspect": "Добавление текста через режим a и write.",
+          "observation_kind": "question_body"
+        }
+      ],
+      "frequency": {
+        "metric": "minimum_distinct_included_corpora_in_read_sections",
+        "minimum_confirmations": 2,
+        "corpus_denominator": 6,
+        "repeated_in_read_sections": true,
+        "ru_and_en_observed": true
+      },
+      "official_urls": [
+        "https://docs.python.org/3.14/library/functions.html#open",
+        "https://docs.python.org/3.14/tutorial/inputoutput.html#reading-and-writing-files",
+        "https://docs.python.org/3.14/library/io.html"
+      ],
+      "normative_summary": {
+        "ru": "Append относится к режиму открытия. Write не добавляет перевод строки сам, writelines тоже не вставляет разделители; print по умолчанию добавляет end='\\n'.",
+        "en": "Appending is controlled by the open mode. Write does not add a line ending, and writelines adds no separators; print adds end='\\n' by default."
+      },
+      "article_coverage": {
+        "ru": "complete",
+        "en": "complete"
+      },
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-writing",
+          "P3.md#ru-open-modes"
+        ],
+        "en": [
+          "P3.md#en-writing",
+          "P3.md#en-open-modes"
+        ]
+      },
+      "article_explanation": {
+        "ru": "Разобраны write/count, writelines и print с точным текстом, отдельно объяснён режим a реального файла.",
+        "en": "Explains write/count, writelines and print with exact text, separately defining real-file append mode."
+      },
+      "assessment_ids": [
+        "P3-Q14",
+        "P3-T05"
+      ],
+      "assessment_scope": {
+        "ru": "Q14 проверяет запись и разделители, T05 — итоговый отчёт в StringIO. Сам append в файловой системе проверяется примером статьи, не задачей StringIO.",
+        "en": "Q14 checks writing and separators; T05 checks a StringIO report. Filesystem append is demonstrated by the article example, not by the StringIO task."
+      },
+      "details_not_claimed_as_repeated": [
+        "Writelines и точный stdout отчёта — углубление, не отдельная измеренная частота."
+      ]
+    }
+  ],
+  "course_only_topics": [
+    {
+      "part_id": "P1",
+      "coverage_id": "C02",
+      "title": {
+        "ru": "Вложенный список как таблица проверок",
+        "en": "A nested list as a table of checks"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-nested-lists"
+        ],
+        "en": [
+          "P1.md#en-nested-lists"
+        ]
+      }
+    },
+    {
+      "part_id": "P1",
+      "coverage_id": "C06",
+      "title": {
+        "ru": "Распаковка и точное число полей",
+        "en": "Unpacking and the exact field count"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-unpacking"
+        ],
+        "en": [
+          "P1.md#en-unpacking"
+        ]
+      }
+    },
+    {
+      "part_id": "P1",
+      "coverage_id": "C10",
+      "title": {
+        "ru": "Изменение set и роль frozenset",
+        "en": "Mutating set and the role of frozenset"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-set-methods"
+        ],
+        "en": [
+          "P1.md#en-set-methods"
+        ]
+      }
+    },
+    {
+      "part_id": "P1",
+      "coverage_id": "C11",
+      "title": {
+        "ru": "Словарь: ключ и связанное значение",
+        "en": "Dictionary: a key and its associated value"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-dict-keys"
+        ],
+        "en": [
+          "P1.md#en-dict-keys"
+        ]
+      }
+    },
+    {
+      "part_id": "P1",
+      "coverage_id": "C15",
+      "title": {
+        "ru": "Вложенный payload и копирование",
+        "en": "A nested payload and copying"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P1.md#ru-nested-dicts"
+        ],
+        "en": [
+          "P1.md#en-nested-dicts"
+        ]
+      }
+    },
+    {
+      "part_id": "P2",
+      "coverage_id": "F01",
+      "title": {
+        "ru": "Параметр, аргумент и сигнатура",
+        "en": "Parameter, argument and signature"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-parameters"
+        ],
+        "en": [
+          "P2.md#en-parameters"
+        ]
+      }
+    },
+    {
+      "part_id": "P2",
+      "coverage_id": "F02",
+      "title": {
+        "ru": "Позиционный и именованный вызов",
+        "en": "Positional and keyword calls"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-binding"
+        ],
+        "en": [
+          "P2.md#en-binding"
+        ]
+      }
+    },
+    {
+      "part_id": "P2",
+      "coverage_id": "F03",
+      "title": {
+        "ru": "Маркеры / и * в сигнатуре",
+        "en": "The / and * signature markers"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-markers"
+        ],
+        "en": [
+          "P2.md#en-markers"
+        ]
+      }
+    },
+    {
+      "part_id": "P2",
+      "coverage_id": "F05",
+      "title": {
+        "ru": "*args собирает позиционные аргументы",
+        "en": "*args collects positional arguments"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-args"
+        ],
+        "en": [
+          "P2.md#en-args"
+        ]
+      }
+    },
+    {
+      "part_id": "P2",
+      "coverage_id": "F06",
+      "title": {
+        "ru": "**kwargs собирает дополнительные именованные аргументы",
+        "en": "**kwargs collects additional keyword arguments"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-kwargs"
+        ],
+        "en": [
+          "P2.md#en-kwargs"
+        ]
+      }
+    },
+    {
+      "part_id": "P2",
+      "coverage_id": "F07",
+      "title": {
+        "ru": "* и ** при вызове распаковывают данные",
+        "en": "Call-side * and ** unpack data"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P2.md#ru-call-unpacking"
+        ],
+        "en": [
+          "P2.md#en-call-unpacking"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S01",
+      "title": {
+        "ru": "Модуль, import и пространство имён",
+        "en": "Modules, import and namespaces"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-modules"
+        ],
+        "en": [
+          "P3.md#en-modules"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S02",
+      "title": {
+        "ru": "Собственный Random и повторяемое состояние",
+        "en": "A private Random and reproducible state"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-random-state"
+        ],
+        "en": [
+          "P3.md#en-random-state"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S03",
+      "title": {
+        "ru": "Границы и выборка без возврата",
+        "en": "Bounds and sampling without replacement"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-random-selection"
+        ],
+        "en": [
+          "P3.md#en-random-selection"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S05",
+      "title": {
+        "ru": "Decimal: точная запись начинается на входе",
+        "en": "Decimal: exact representation starts at input"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-decimal-input"
+        ],
+        "en": [
+          "P3.md#en-decimal-input"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S06",
+      "title": {
+        "ru": "Контекст и явно выбранное округление",
+        "en": "Context and explicitly selected rounding"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-decimal-context"
+        ],
+        "en": [
+          "P3.md#en-decimal-context"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S07",
+      "title": {
+        "ru": "Fraction и точное рациональное значение",
+        "en": "Fraction and exact rational values"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-fractions"
+        ],
+        "en": [
+          "P3.md#en-fractions"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S08",
+      "title": {
+        "ru": "complex: две компоненты, а не порядок величин",
+        "en": "complex: two components rather than an ordering"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-complex"
+        ],
+        "en": [
+          "P3.md#en-complex"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S09",
+      "title": {
+        "ru": "str, bytes и явная кодировка UTF-8",
+        "en": "str, bytes and explicit UTF-8"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-text-bytes"
+        ],
+        "en": [
+          "P3.md#en-text-bytes"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S12",
+      "title": {
+        "ru": "StringIO, BytesIO и явный newline",
+        "en": "StringIO, BytesIO and explicit newline"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-memory-streams"
+        ],
+        "en": [
+          "P3.md#en-memory-streams"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S15",
+      "title": {
+        "ru": "Нормализация без потери значимых пробелов",
+        "en": "Normalisation without losing meaningful spaces"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-normalization"
+        ],
+        "en": [
+          "P3.md#en-normalization"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S16",
+      "title": {
+        "ru": "seek(0), tell и непрозрачная позиция",
+        "en": "seek(0), tell and an opaque position"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-position"
+        ],
+        "en": [
+          "P3.md#en-position"
+        ]
+      }
+    },
+    {
+      "part_id": "P3",
+      "coverage_id": "S17",
+      "title": {
+        "ru": "Небольшой отчёт по фиксированному текстовому формату",
+        "en": "A small report from a fixed text format"
+      },
+      "basis": "Утверждённая программа и официальная документация 3.14; отдельное интервью-подтверждение в этой матрице не установлено.",
+      "article_evidence": {
+        "ru": [
+          "P3.md#ru-report-pipeline"
+        ],
+        "en": [
+          "P3.md#en-report-pipeline"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "included_corpora": 6,
+    "ru_corpora": 3,
+    "en_corpora": 3,
+    "groups": 24,
+    "by_part": {
+      "P1": 9,
+      "P2": 10,
+      "P3": 5
+    },
+    "repeated_groups": 14,
+    "ru_and_en_groups": 12,
+    "single_observation_groups": 10
+  },
+  "human_acceptance": "NOT_RUN",
+  "application_import": "NOT_RUN"
+}
+

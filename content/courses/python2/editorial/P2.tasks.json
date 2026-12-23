@@ -1,0 +1,159 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P2",
+  "python_version": "3.14",
+  "tasks": [
+    {
+      "id": "P2-T01",
+      "coverage_ids": [
+        "F02",
+        "F03"
+      ],
+      "prompt": {
+        "ru": "Определите единственный вывод вызовов с ограниченными способами передачи.",
+        "en": "Determine the exact output of calls with restricted binding styles."
+      },
+      "code": "def accepted(status, /, *, minimum=200):\n    return status >= minimum\n\nprint(accepted(201))\nprint(accepted(199, minimum=100))\ntry:\n    accepted(status=201)\nexcept TypeError:\n    print(\"TypeError\")\n",
+      "expected_stdout": "True\nTrue\nTypeError\n",
+      "expected_answer": "True\nTrue\nTypeError",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Первый вызов сравнивает 201 с 200, второй 199 со 100. Именованный status нарушает positional-only правило и не доходит до тела.",
+        "en": "The first call compares 201 with 200, the second 199 with 100. Keyword status violates the positional-only rule and never enters the body."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-binding",
+          "P2.md#ru-markers"
+        ],
+        "en": [
+          "P2.md#en-binding",
+          "P2.md#en-markers"
+        ]
+      }
+    },
+    {
+      "id": "P2-T02",
+      "coverage_ids": [
+        "F05",
+        "F06",
+        "F07",
+        "F12"
+      ],
+      "prompt": {
+        "ru": "Что напечатает сбор аргументов из списка и словаря?",
+        "en": "What does collecting arguments from a list and dictionary print?"
+      },
+      "code": "def summarize(first, *rest, scale=1, **fields):\n    return first + sum(rest), scale, sorted(fields.items())\n\nvalues = [1, 2, 3]\noptions = {\"scale\": 2, \"name\": \"batch\"}\nprint(summarize(*values, **options))\n",
+      "expected_stdout": "(6, 2, [('name', 'batch')])\n",
+      "expected_answer": "(6, 2, [('name', 'batch')])",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "first получает 1, rest — (2,3), поэтому числовая сумма 6. scale связывается отдельно по имени; fields содержит только name. Возвращается один кортеж.",
+        "en": "first receives 1 and rest receives (2,3), giving sum 6. scale binds separately by keyword; fields contains only name. One tuple is returned."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-args",
+          "P2.md#ru-kwargs",
+          "P2.md#ru-call-unpacking",
+          "P2.md#ru-reduce"
+        ],
+        "en": [
+          "P2.md#en-args",
+          "P2.md#en-kwargs",
+          "P2.md#en-call-unpacking",
+          "P2.md#en-reduce"
+        ]
+      }
+    },
+    {
+      "id": "P2-T03",
+      "coverage_ids": [
+        "F11",
+        "F17"
+      ],
+      "prompt": {
+        "ru": "Определите вывод фильтра и оставшегося одноразового обхода.",
+        "en": "Determine the filter output and the remaining one-pass traversal."
+      },
+      "code": "converted = map(int, [\"0\", \"201\", \"404\"])\nnon_missing = filter(lambda value: value is not None, converted)\nprint(next(non_missing))\nprint(list(non_missing))\nprint(list(non_missing))\nprint(list(filter(None, [0, 201])))\n",
+      "expected_stdout": "0\n[201, 404]\n[]\n[201]\n",
+      "expected_answer": "0\n[201, 404]\n[]\n[201]",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Все преобразованные значения не None, поэтому первый next даёт 0. Затем потребляются 201/404, повторный list пуст. Последний filter по истинности убирает 0.",
+        "en": "All converted values are not None, so first next yields 0. Then 201/404 are consumed and another list is empty. The final truth filter removes 0."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-lazy-map-filter",
+          "P2.md#ru-refactoring"
+        ],
+        "en": [
+          "P2.md#en-lazy-map-filter",
+          "P2.md#en-refactoring"
+        ]
+      }
+    },
+    {
+      "id": "P2-T04",
+      "coverage_ids": [
+        "F14",
+        "F15"
+      ],
+      "prompt": {
+        "ru": "Что напечатает сопоставление пар и проверка разных длин?",
+        "en": "What do pairing and the unequal-length check print?"
+      },
+      "code": "pairs = zip([201, 404], [204])\nprint(list(enumerate(pairs, start=1)))\ntry:\n    print(list(zip([201, 404], [204], strict=True)))\nexcept ValueError:\n    print(\"length mismatch\")\n",
+      "expected_stdout": "[(1, (201, 204))]\nlength mismatch\n",
+      "expected_answer": "[(1, (201, 204))]\nlength mismatch",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Обычный zip даёт одну пару и обрезает хвост; enumerate подписывает её 1. strict обнаруживает различие длин при list и печатается обработанное сообщение.",
+        "en": "Ordinary zip yields one pair and truncates the tail; enumerate labels it 1. strict discovers unequal lengths during list, producing the handled message."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-zip",
+          "P2.md#ru-enumerate"
+        ],
+        "en": [
+          "P2.md#en-zip",
+          "P2.md#en-enumerate"
+        ]
+      }
+    },
+    {
+      "id": "P2-T05",
+      "coverage_ids": [
+        "F16",
+        "F10"
+      ],
+      "prompt": {
+        "ru": "Определите вывод функций, созданных во внешней функции, и отдельных фабричных вызовов.",
+        "en": "Determine the output of functions created in an outer function and separate factory calls."
+      },
+      "code": "def build():\n    funcs = []\n    for limit in (100, 300):\n        funcs.append(lambda value: value >= limit)\n    return funcs\n\ndef factory(limit):\n    return lambda value: value >= limit\n\nprint([fn(200) for fn in build()])\nprint([factory(limit)(200) for limit in (100, 300)])\n",
+      "expected_stdout": "[False, False]\n[True, False]\n",
+      "expected_answer": "[False, False]\n[True, False]",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Функции build читают общий последний limit=300. Каждый вызов factory имеет отдельную локальную связь limit, поэтому для 200 результаты различаются.",
+        "en": "Functions from build read shared final limit=300. Each factory call has its own local limit binding, so the results for 200 differ."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-scope-closures",
+          "P2.md#ru-lambda"
+        ],
+        "en": [
+          "P2.md#en-scope-closures",
+          "P2.md#en-lambda"
+        ]
+      }
+    }
+  ]
+}
+

@@ -10,6 +10,7 @@ from rest_framework.exceptions import UnsupportedMediaType, ValidationError
 from apps.assessments.models import Attempt, AttemptStatus
 from apps.assessments.reading import SectionReadRequired, require_section_read, require_topic_read
 from apps.assessments.progress_state import ProgressWriteError, progress_transaction, require_generation
+from apps.learning.merged_links import topic_not_found
 from apps.learning.models import AssessmentMode, Topic, TopicSection, TopicStatus
 from apps.learning.serializers import language_from_query
 from config.api import authentication_required, error_response, method_not_allowed, parse_json_payload, pk_from_path
@@ -38,7 +39,7 @@ def practice_endpoint(method):
                     return authentication_required()
                 return view(request, *args, **kwargs)
             except Http404:
-                return error_response("not_found", "Requested resource not found.", 404)
+                return topic_not_found(method, kwargs.get("topic_id"))
             except UnsupportedMediaType:
                 return error_response("unsupported_media_type", "Expected application/json.", 415)
             except ProgressWriteError as exc:
@@ -79,7 +80,11 @@ def blocked_by(user_id, topic_id, section=None):
             require_section_read(user_id, section)
     except SectionReadRequired:
         reasons.append("article_not_read")
-    if not Attempt.objects.filter(user_id=user_id, topic_id=topic_id, section=section, status=AttemptStatus.SUBMITTED).exists():
+    # Section identity survives a course merge. Attempt.topic is the immutable origin.
+    scope = {"section": section, "section__topic_id": topic_id} if section is not None else {
+        "section__isnull": True, "topic_id": topic_id,
+    }
+    if not Attempt.objects.filter(user_id=user_id, status=AttemptStatus.SUBMITTED, **scope).exists():
         reasons.append("test_not_submitted")
     return reasons
 

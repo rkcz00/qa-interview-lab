@@ -1,0 +1,747 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P2",
+  "questions": [
+    {
+      "id": "P2-Q01",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F01"
+      ],
+      "stem": {
+        "ru": "Что верно о параметрах, аргументах и результате функции?",
+        "en": "What is true about parameters, arguments and a function's result?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Параметр — имя в определении, аргумент — переданное при вызове значение.",
+          "en": "A parameter is a definition name; an argument is a value supplied at the call."
+        },
+        {
+          "id": "B",
+          "ru": "print(True) заменяет return True как результат предиката.",
+          "en": "print(True) substitutes for return True as a predicate result."
+        },
+        {
+          "id": "C",
+          "ru": "Без явного результата функция возвращает None.",
+          "en": "Without an explicit result, a function returns None."
+        },
+        {
+          "id": "D",
+          "ru": "Создание функции немедленно выполняет всё её тело.",
+          "en": "Creating a function immediately executes its entire body."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A различает определение и вызов; C описывает достижение конца без результата. B неверен: print даёт вывод, а не требуемый результат предиката. D неверен: тело ждёт вызова.",
+        "en": "A distinguishes definition from call; C describes reaching the end without a result. B is wrong because print produces output rather than the predicate result. D is wrong because the body waits for a call."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-parameters"
+        ],
+        "en": [
+          "P2.md#en-parameters"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q02",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "F02"
+      ],
+      "stem": {
+        "ru": "def check(status, minimum=200): ... Какой вызов дублирует привязку одного параметра?",
+        "en": "For def check(status, minimum=200): ..., which call binds one parameter twice?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "check(201)",
+          "en": "check(201)"
+        },
+        {
+          "id": "B",
+          "ru": "check(status=201, minimum=200)",
+          "en": "check(status=201, minimum=200)"
+        },
+        {
+          "id": "C",
+          "ru": "check(201, status=204)",
+          "en": "check(201, status=204)"
+        },
+        {
+          "id": "D",
+          "ru": "check(minimum=200, status=201)",
+          "en": "check(minimum=200, status=201)"
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C передаёт status и позиционно, и по имени, вызывая TypeError до тела. В A применяется default minimum; B/D имеют допустимые именованные аргументы в любом порядке.",
+        "en": "C supplies status positionally and by name, raising TypeError before the body. A uses the minimum default; B/D supply valid keywords in either order."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-binding"
+        ],
+        "en": [
+          "P2.md#en-binding"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q03",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F03"
+      ],
+      "stem": {
+        "ru": "def label(status, /, prefix='s', *, strict=False): ... Какие вызовы допустимы?",
+        "en": "For def label(status, /, prefix='s', *, strict=False): ..., which calls are valid?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "label(201, strict=True)",
+          "en": "label(201, strict=True)"
+        },
+        {
+          "id": "B",
+          "ru": "label(status=201)",
+          "en": "label(status=201)"
+        },
+        {
+          "id": "C",
+          "ru": "label(201, 'r', True)",
+          "en": "label(201, 'r', True)"
+        },
+        {
+          "id": "D",
+          "ru": "label(201, prefix='r')",
+          "en": "label(201, prefix='r')"
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A/D передают status позиционно, strict по имени и prefix допустимым способом. B нарушает /; C пытается передать keyword-only strict позиционно.",
+        "en": "A/D bind status positionally, strict by keyword, and prefix in an accepted way. B violates /; C attempts to bind keyword-only strict positionally."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-markers"
+        ],
+        "en": [
+          "P2.md#en-markers"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q04",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F04"
+      ],
+      "stem": {
+        "ru": "Какие правила помогают избежать общего состояния default-списка?",
+        "en": "Which rules help avoid shared default-list state?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Значение default=[] создаётся заново при каждом вызове без аргумента.",
+          "en": "A default=[] value is recreated on every call omitting the argument."
+        },
+        {
+          "id": "B",
+          "ru": "Default вычисляется при определении функции.",
+          "en": "A default is evaluated at function definition."
+        },
+        {
+          "id": "C",
+          "ru": "При default=None можно создать новый список в ветке items is None.",
+          "en": "With default=None, a new list can be created in an items is None branch."
+        },
+        {
+          "id": "D",
+          "ru": "None автоматически копирует явно переданный список.",
+          "en": "None automatically copies an explicitly supplied list."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "B задаёт момент вычисления, C создаёт отдельное состояние отсутствующего списка. A неверен: список default общий. D неверен: переданный объект автоматически не копируется.",
+        "en": "B states evaluation timing; C creates separate state for an omitted list. A is wrong because a default list is shared. D is wrong because a supplied object is not automatically copied."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-default-state"
+        ],
+        "en": [
+          "P2.md#en-default-state"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q05",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "F05"
+      ],
+      "stem": {
+        "ru": "Что получает statuses в def collect(name, *statuses, strict=False), если вызвать collect('one', [201, 404])?",
+        "en": "What does statuses receive in def collect(name, *statuses, strict=False) when called as collect('one', [201, 404])?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Кортеж с одним элементом-списком: ([201, 404],).",
+          "en": "A tuple with one list element: ([201, 404],)."
+        },
+        {
+          "id": "B",
+          "ru": "Кортеж из двух целых: (201, 404).",
+          "en": "A tuple of two integers: (201, 404)."
+        },
+        {
+          "id": "C",
+          "ru": "None.",
+          "en": "None."
+        },
+        {
+          "id": "D",
+          "ru": "Значение strict=True.",
+          "en": "The value strict=True."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "rationale": {
+        "ru": "A: без звёздочки в вызове передан один список, который собран как один элемент кортежа. B требовал бы распаковки списка; C неверен, аргумент есть; D не связан с этим позиционным аргументом.",
+        "en": "A: without call-side unpacking, one list is supplied and collected as one tuple element. B would require unpacking; C is wrong because an argument exists; D is unrelated to that positional argument."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-args"
+        ],
+        "en": [
+          "P2.md#en-args"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q06",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F06"
+      ],
+      "stem": {
+        "ru": "Что верно о def describe(status, **fields)?",
+        "en": "What is true about def describe(status, **fields)?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "fields собирает все дополнительные позиционные аргументы.",
+          "en": "fields collects all extra positional arguments."
+        },
+        {
+          "id": "B",
+          "ru": "fields — словарь дополнительных именованных аргументов.",
+          "en": "fields is a dictionary of extra keyword arguments."
+        },
+        {
+          "id": "C",
+          "ru": "Наличие **fields разрешает два значения для status.",
+          "en": "**fields permits two values for status."
+        },
+        {
+          "id": "D",
+          "ru": "Приём неизвестного ключа сам по себе не доказывает поддержку его логикой.",
+          "en": "Accepting an unknown key does not itself prove the logic supports it."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "B описывает kwargs, D отделяет сбор от валидации. A относится к *args; C неверен: status уже объявлен и дублирование остаётся ошибкой.",
+        "en": "B describes kwargs; D separates collection from validation. A describes *args; C is wrong because status is declared and duplicates remain errors."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-kwargs"
+        ],
+        "en": [
+          "P2.md#en-kwargs"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q07",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F07"
+      ],
+      "stem": {
+        "ru": "Какие правила распаковки при вызове верны?",
+        "en": "Which rules for call-side unpacking are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "*values раскрывает элементы как позиционные аргументы.",
+          "en": "*values expands elements into positional arguments."
+        },
+        {
+          "id": "B",
+          "ru": "**options допускает любые числовые ключи.",
+          "en": "**options accepts arbitrary numeric keys."
+        },
+        {
+          "id": "C",
+          "ru": "Два **словаря с одинаковым keyword дают тихую перезапись.",
+          "en": "Two **dictionaries sharing a keyword silently overwrite it."
+        },
+        {
+          "id": "D",
+          "ru": "Распакованные значения всё ещё должны соответствовать сигнатуре.",
+          "en": "Unpacked values must still match the signature."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A задаёт направление распаковки, D сохраняет проверку привязки. B неверен: ключи ** должны быть строками. C неверен: одинаковое имя в вызове вызывает TypeError.",
+        "en": "A describes unpacking direction; D preserves binding checks. B is wrong because ** keys must be strings. C is wrong because duplicate call keywords raise TypeError."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-call-unpacking"
+        ],
+        "en": [
+          "P2.md#en-call-unpacking"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q08",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "F08"
+      ],
+      "stem": {
+        "ru": "apply_check(value, predicate) вызывает predicate(value). Что нужно передать как predicate?",
+        "en": "apply_check(value, predicate) calls predicate(value). What should be supplied as predicate?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Строку 'is_success' вместо функции.",
+          "en": "The string 'is_success' instead of the function."
+        },
+        {
+          "id": "B",
+          "ru": "Результат is_success(201), если он True.",
+          "en": "The result of is_success(201), if True."
+        },
+        {
+          "id": "C",
+          "ru": "Функцию is_success без скобок, принимающую нужный аргумент.",
+          "en": "The function is_success without parentheses, accepting the required argument."
+        },
+        {
+          "id": "D",
+          "ru": "Любое число, если проверка callable для функции однажды дала True.",
+          "en": "Any number if callable once returned True for the function."
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C передаёт вызываемый объект с нужным контрактом. A не становится функцией по имени, B передаёт bool, D не связан с проверенным объектом. callable также не гарантирует корректность всех аргументов.",
+        "en": "C supplies a callable with the required contract. A does not resolve a function from its name, B supplies bool, and D is unrelated to the checked object. callable also does not guarantee every argument is suitable."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-callables"
+        ],
+        "en": [
+          "P2.md#en-callables"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q09",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F09"
+      ],
+      "stem": {
+        "ru": "Какие свойства sorted(..., key=...) верны?",
+        "en": "Which properties of sorted(..., key=...) are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "key получает один элемент и возвращает значение для сравнения.",
+          "en": "key receives one element and returns a comparison value."
+        },
+        {
+          "id": "B",
+          "ru": "key должен принимать сразу два элемента и возвращать их разность.",
+          "en": "key must receive two elements and return their difference."
+        },
+        {
+          "id": "C",
+          "ru": "При равных ключах сохраняется взаимный исходный порядок.",
+          "en": "Equal-key elements retain their original relative order."
+        },
+        {
+          "id": "D",
+          "ru": "sorted обязательно изменяет исходный список.",
+          "en": "sorted necessarily mutates the source list."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A описывает извлечение ключа, C — стабильность. B путает key с компаратором; D неверен: sorted возвращает новый список.",
+        "en": "A describes key extraction and C stability. B confuses key with a comparator; D is wrong because sorted returns a new list."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-sorting-key"
+        ],
+        "en": [
+          "P2.md#en-sorting-key"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q10",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F10",
+        "F17"
+      ],
+      "stem": {
+        "ru": "Что верно о lambda и выборе формы проверки?",
+        "en": "What is true about lambda and choosing a checking form?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "lambda возвращает результат одного выражения при вызове.",
+          "en": "A lambda returns one expression's result when called."
+        },
+        {
+          "id": "B",
+          "ru": "lambda автоматически гарантирует отсутствие побочных эффектов.",
+          "en": "A lambda automatically guarantees no side effects."
+        },
+        {
+          "id": "C",
+          "ru": "Сложную многошаговую проверку может быть понятнее выразить через def.",
+          "en": "A complex multi-step check may be clearer as a def."
+        },
+        {
+          "id": "D",
+          "ru": "Короткая запись всегда быстрее и поэтому сохраняет контракт.",
+          "en": "Shorter notation is always faster and therefore preserves the contract."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A описывает синтаксис lambda; C — обоснованный выбор читаемости. B неверен: вызываемые выражения могут менять состояние. D смешивает размер записи, скорость и смысл, которых такая гарантия нет.",
+        "en": "A describes lambda syntax; C is a reasoned readability choice. B is wrong because called expressions can mutate state. D confuses source length, speed and semantics without a guarantee."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-lambda",
+          "P2.md#ru-refactoring"
+        ],
+        "en": [
+          "P2.md#en-lambda",
+          "P2.md#en-refactoring"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q11",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F11",
+        "F17"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о map/filter в Python3 верны?",
+        "en": "Which statements about map/filter in Python3 are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "После list(iterator) повторный list того же исчерпанного iterator снова выдаёт исходные элементы.",
+          "en": "After list(iterator), another list of the exhausted iterator repeats the original elements."
+        },
+        {
+          "id": "B",
+          "ru": "Ошибка преобразования в map может проявиться только при потреблении соответствующего элемента.",
+          "en": "A map conversion error may appear only when that element is consumed."
+        },
+        {
+          "id": "C",
+          "ru": "filter(None, [0, 201]) сохраняет 0 как допустимое число.",
+          "en": "filter(None, [0, 201]) preserves 0 as a valid number."
+        },
+        {
+          "id": "D",
+          "ru": "Списочное включение материализует список, map возвращает ленивый iterator.",
+          "en": "A list comprehension materialises a list; map returns a lazy iterator."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "B следует из ленивого выполнения, D различает формы результата. A неверен: исчерпанный iterator пуст. C неверен: filter(None, ...) убирает все ложные значения, в том числе 0.",
+        "en": "B follows from lazy execution; D distinguishes result forms. A is wrong because an exhausted iterator is empty. C is wrong because filter(None, ...) removes all false values, including 0."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-lazy-map-filter",
+          "P2.md#ru-refactoring"
+        ],
+        "en": [
+          "P2.md#en-lazy-map-filter",
+          "P2.md#en-refactoring"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q12",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F12"
+      ],
+      "stem": {
+        "ru": "Что верно о functools.reduce?",
+        "en": "What is true about functools.reduce?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "В Python3 reduce всегда встроен без импорта.",
+          "en": "In Python3 reduce is always a built-in needing no import."
+        },
+        {
+          "id": "B",
+          "ru": "С initial на пустом входе возвращается initial.",
+          "en": "On empty input with initial, initial is returned."
+        },
+        {
+          "id": "C",
+          "ru": "Свёртка применяется слева направо к накопителю и очередному элементу.",
+          "en": "The fold applies left to right to an accumulator and the next element."
+        },
+        {
+          "id": "D",
+          "ru": "Пустой вход без initial обязательно даёт 0.",
+          "en": "Empty input without initial necessarily returns 0."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "B задаёт пустой случай с initial, C — порядок свёртки. A неверен: нужен functools; D неверен: без initial пустой вход вызывает TypeError.",
+        "en": "B states the empty-input initializer rule; C states fold order. A is wrong because functools is required; D is wrong because empty input without initial raises TypeError."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-reduce"
+        ],
+        "en": [
+          "P2.md#en-reduce"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q13",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F13"
+      ],
+      "stem": {
+        "ru": "Какие выводы об any/all допустимы?",
+        "en": "Which conclusions about any/all are valid?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "any([]) даёт False, all([]) даёт True.",
+          "en": "any([]) is False and all([]) is True."
+        },
+        {
+          "id": "B",
+          "ru": "all([]) доказывает наличие хотя бы одной выполненной проверки.",
+          "en": "all([]) proves at least one check was performed."
+        },
+        {
+          "id": "C",
+          "ru": "any может остановиться до конца и оставить остаток iterator.",
+          "en": "any can stop early and leave an iterator remainder."
+        },
+        {
+          "id": "D",
+          "ru": "any и all гарантируют полное потребление каждого входа.",
+          "en": "any and all guarantee complete consumption of every input."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A — правило пустого входа, C — короткое завершение на True. B неверен: непустоту проверяют отдельно. D неверен: оба агрегатора могут завершиться раньше.",
+        "en": "A is the empty-input rule; C is early termination on True. B is wrong because nonemptiness is checked separately. D is wrong because both aggregators can stop early."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-any-all"
+        ],
+        "en": [
+          "P2.md#en-any-all"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q14",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "F14",
+        "F15"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о zip и enumerate верны?",
+        "en": "Which statements about zip and enumerate are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Обычный zip заканчивается на самом коротком входе.",
+          "en": "Ordinary zip stops at the shortest input."
+        },
+        {
+          "id": "B",
+          "ru": "zip(strict=True) проверяет равенство значений всех пар.",
+          "en": "zip(strict=True) checks equality of all paired values."
+        },
+        {
+          "id": "C",
+          "ru": "enumerate(start=10) пропускает первые 10 элементов.",
+          "en": "enumerate(start=10) skips the first 10 elements."
+        },
+        {
+          "id": "D",
+          "ru": "enumerate(start=10) подписывает первый элемент числом 10.",
+          "en": "enumerate(start=10) labels the first element with 10."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A задаёт поведение zip по умолчанию, D — начало счётчика. B неверен: strict проверяет длины, а не значения. C неверен: start не является смещением исходного входа.",
+        "en": "A describes default zip behavior; D describes counter start. B is wrong because strict checks lengths, not values. C is wrong because start is not a source offset."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-zip",
+          "P2.md#ru-enumerate"
+        ],
+        "en": [
+          "P2.md#en-zip",
+          "P2.md#en-enumerate"
+        ]
+      }
+    },
+    {
+      "id": "P2-Q15",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "F16"
+      ],
+      "stem": {
+        "ru": "В outer создаются две lambda code: code >= limit в цикле по 200, 400, затем возвращаются. Почему обе могут сравнивать с 400?",
+        "en": "An outer function creates two lambda code: code >= limit functions in a loop over 200, 400 and returns them. Why can both compare with 400?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Каждая lambda автоматически сохраняет отдельную копию limit при создании.",
+          "en": "Each lambda automatically copies limit at creation."
+        },
+        {
+          "id": "B",
+          "ru": "Они читают одну связь во внешней функции, в которой осталось последнее значение.",
+          "en": "They read one outer-function binding that retains the final value."
+        },
+        {
+          "id": "C",
+          "ru": "return запрещает внутренним функциям обращаться к внешним именам.",
+          "en": "return prevents inner functions from accessing outer names."
+        },
+        {
+          "id": "D",
+          "ru": "Все циклы в модуле автоматически образуют замыкания.",
+          "en": "Every module-level loop automatically creates closures."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B — позднее чтение общей enclosing-связи. A неверен: копирования значения нет; отдельная фабрика вызовов или default фиксируют нужные данные. C неверен: замыкание сохраняет доступ. D неверен: модульное имя является global, а не enclosing функции.",
+        "en": "B is late lookup of a shared enclosing binding. A is wrong because no value copy is made; separate factory calls or defaults preserve the intended inputs. C is wrong because a closure retains access. D is wrong because a module name is global rather than an enclosing function binding."
+      },
+      "evidence": {
+        "ru": [
+          "P2.md#ru-scope-closures"
+        ],
+        "en": [
+          "P2.md#en-scope-closures"
+        ]
+      }
+    }
+  ]
+}
+

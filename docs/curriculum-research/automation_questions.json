@@ -1,0 +1,3240 @@
+{
+  "schema": "qil-automation-research-v1",
+  "status": "RESEARCH_CATALOG",
+  "accessed_on_utc": "2026-12-21",
+  "scope": "Python 3.14, pytest, Playwright for Python",
+  "method": {
+    "unit": "Один открытый вопрос с парой RU/EN. Нет ответов, ключей и требований к исполнению кода.",
+    "source_ids": "Только внешние материалы. Для каждой связи указан тип поддержки в source_refs. Отдельно official_source_ids указывают техническую справку.",
+    "question_observed": "В источнике поставлен вопрос с тем же основным смыслом. Контекст и уточнения сформулированы заново.",
+    "topic_observed": "Наблюдается тема или отдельный приём. Сценарий и граничные условия предложены редактором.",
+    "adapted_to_python": "Общий вопрос об автоматизации перенесён на Playwright Python или его интеграцию с pytest. Детали проверяются по Python API.",
+    "aggregation": "Если есть адаптация, она указана на уровне вопроса. В остальных случаях достаточно одного прямого вопроса для question_observed, иначе topic_observed.",
+    "limits": "Выборочное чтение. Количество ссылок не измеряет частоту на интервью. Независимость исходного происхождения всех материалов не установлена."
+  },
+  "summary": {
+    "questions": 77,
+    "by_group": {
+      "python_core": 19,
+      "python_engineering": 17,
+      "pytest": 19,
+      "playwright_python": 22
+    },
+    "by_kind": {
+      "code_reasoning": 14,
+      "scenario": 46,
+      "concept": 17
+    },
+    "by_level": {
+      "core": 46,
+      "deeper": 31
+    },
+    "by_support": {
+      "question_observed": 29,
+      "topic_observed": 29,
+      "adapted_to_python": 19
+    },
+    "external_sources": 30,
+    "external_by_language": {
+      "ru": 13,
+      "en": 17
+    },
+    "official_references": 49,
+    "source_types": {
+      "interview_list": 10,
+      "community": 20,
+      "official_reference": 49
+    }
+  },
+  "groups": [
+    {
+      "id": "python_core",
+      "ru": "Язык, коллекции, функции и файлы",
+      "en": "Python fundamentals, collections, functions and files",
+      "subtopics": [
+        {
+          "id": "values",
+          "ru": "Значения и управление потоком",
+          "en": "Values and control flow"
+        },
+        {
+          "id": "collections",
+          "ru": "Коллекции и общие ссылки",
+          "en": "Collections and shared references"
+        },
+        {
+          "id": "functions",
+          "ru": "Вызовы и обработка последовательностей",
+          "en": "Calls and sequence processing"
+        },
+        {
+          "id": "files",
+          "ru": "Текст, байты и файлы",
+          "en": "Text, bytes and files"
+        }
+      ]
+    },
+    {
+      "id": "python_engineering",
+      "ru": "ООП и инженерные приёмы Python",
+      "en": "Object-oriented design and Python engineering",
+      "subtopics": [
+        {
+          "id": "objects",
+          "ru": "Объекты, состояние и методы",
+          "en": "Objects, state and methods"
+        },
+        {
+          "id": "design",
+          "ru": "Наследование и композиция",
+          "en": "Inheritance and composition"
+        },
+        {
+          "id": "data_models",
+          "ru": "Типы и модели данных",
+          "en": "Types and data models"
+        },
+        {
+          "id": "errors",
+          "ru": "Ошибки и управление ресурсами",
+          "en": "Errors and resource management"
+        },
+        {
+          "id": "execution",
+          "ru": "Импорт, итераторы и обёртки",
+          "en": "Imports, iterators and wrappers"
+        }
+      ]
+    },
+    {
+      "id": "pytest",
+      "ru": "Организация тестов в pytest",
+      "en": "Structuring tests with pytest",
+      "subtopics": [
+        {
+          "id": "collection",
+          "ru": "Сбор и результаты проверок",
+          "en": "Collection and assertions"
+        },
+        {
+          "id": "fixture_lifetime",
+          "ru": "Фикстуры, зависимости и очистка",
+          "en": "Fixtures, dependencies and cleanup"
+        },
+        {
+          "id": "cases",
+          "ru": "Наборы данных и метки",
+          "en": "Data sets and marks"
+        },
+        {
+          "id": "isolation",
+          "ru": "Изоляция и диагностика",
+          "en": "Isolation and debugging"
+        }
+      ]
+    },
+    {
+      "id": "playwright_python",
+      "ru": "Playwright для Python",
+      "en": "Playwright for Python",
+      "subtopics": [
+        {
+          "id": "locators",
+          "ru": "Локаторы и область поиска",
+          "en": "Locators and search scope"
+        },
+        {
+          "id": "waiting",
+          "ru": "Действия, проверки и навигация",
+          "en": "Actions, assertions and navigation"
+        },
+        {
+          "id": "sessions",
+          "ru": "Сессии и интеграция с pytest",
+          "en": "Sessions and pytest integration"
+        },
+        {
+          "id": "network",
+          "ru": "Сетевые события, подмены и API",
+          "en": "Network events, mocks and API checks"
+        },
+        {
+          "id": "maintenance",
+          "ru": "Архитектура и воспроизводимость прогона",
+          "en": "Test design and reproducibility"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "AUT-S01",
+      "language": "ru",
+      "type": "interview_list",
+      "publisher": "Хабр · VK",
+      "title": "Полный список вопросов с собеседований по Python для дата-сайентистов и инженеров / Хабр",
+      "url": "https://habr.com/ru/companies/vk/articles/506824/",
+      "locator": "№ 3, 4–5, 8–11, 18, 29, 34, 38–39",
+      "observed": "Сравнение объектов, диапазоны, декоратор, функции, копии, наборы, zip и сортировка словаря. Перевод учтён один раз. Ошибочные трактовки dict и range отброшены.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S02",
+      "language": "ru",
+      "type": "community",
+      "publisher": "Хабр · Яндекс Практикум",
+      "title": "Особенности Python, о которых вас точно спросят на техническом собеседовании / Хабр",
+      "url": "https://habr.com/ru/companies/yandex_praktikum/articles/940622/",
+      "locator": "Разделы про изменяемые параметры, повторение списков, истинность, += и области видимости",
+      "observed": "Общие ссылки, ложные значения и позднее чтение имени. Глобальное имя из цикла и замыкание внутри функции различаем.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S03",
+      "language": "en",
+      "type": "community",
+      "publisher": "Real Python",
+      "title": "How to Stand Out in a Python Coding Interview – Real Python",
+      "url": "https://realpython.com/python-coding-interview-tips/",
+      "locator": "Iterate With enumerate, List Comprehensions, Sort Complex Lists, Unique Values, Default Values in Dictionaries",
+      "observed": "Подготовка к интервью через сравнение решений. Обсуждаются start, ленивость, key, уникальность и значения по умолчанию.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S04",
+      "language": "en",
+      "type": "interview_list",
+      "publisher": "DataCamp",
+      "title": "The 41 Top Python Interview Questions & Answers For 2026 | DataCamp",
+      "url": "https://www.datacamp.com/blog/top-python-interview-questions-and-answers",
+      "locator": "№ 3–5, 8, 10, 13–14",
+      "observed": "Инициализация, изменяемость, включения, доступ по ключу, копии, with и else. Сравнения скорости без условий не переносились.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S05",
+      "language": "ru",
+      "type": "interview_list",
+      "publisher": "GitHub · yakimka",
+      "title": "GitHub - yakimka/python_interview_questions: Вопросы для подготовки к интервью на позицию Python Developer · GitHub",
+      "url": "https://github.com/yakimka/python_interview_questions",
+      "locator": "Список вопросов → Последовательности, Множества и отображения, Функции, Итераторы и генераторы, классы, Модули, Исключения, Декораторы, работа с файлами",
+      "observed": "Прочитаны сами вопросы в списке. Среди них хешируемость, MRO, аргументы, поиск модулей, обработка ошибок и потоки. Связанные страницы ответов не учитывались.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S06",
+      "language": "ru",
+      "type": "interview_list",
+      "publisher": "GitHub · Hexlet",
+      "title": "ru-interview-questions/questions/python.md at main · Hexlet/ru-interview-questions · GitHub",
+      "url": "https://github.com/Hexlet/ru-interview-questions/blob/main/questions/python.md",
+      "locator": "Junior → Python, пункты 2, 5, 6, 7 и 10. Middle → Общие вопросы 13 и 16, Python 1",
+      "observed": "Область видимости, идентичность, циклы, менеджеры контекста, методы, генераторы, изоляция тестов и внешних зависимостей.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S07",
+      "language": "en",
+      "type": "interview_list",
+      "publisher": "GeeksforGeeks",
+      "title": "Python OOP Interview question - GeeksforGeeks",
+      "url": "https://www.geeksforgeeks.org/python/python-oops-interview-question/",
+      "locator": "№ 3–7, 9–12 и 14–17",
+      "observed": "Классы и экземпляры, self, состояние, полиморфизм, инкапсуляция, super и ромб наследования. Роль __init__ уточнена по модели данных.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S08",
+      "language": "ru",
+      "type": "community",
+      "publisher": "SmartiQA",
+      "title": "Задачник по Python. Тема 14. Работа с файлами",
+      "url": "https://smartiqa.ru/python-workbook/file",
+      "locator": "Тема 14, введение и вопросы 1–2",
+      "observed": "Текстовый файл, чтение и режимы. Определения x, результата open и поведения readline в ответах ненадёжны.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S09",
+      "language": "en",
+      "type": "community",
+      "publisher": "GeeksforGeeks",
+      "title": "Quiz about Python File Handling",
+      "url": "https://www.geeksforgeeks.org/quizzes/python-file-handling-quiz/",
+      "locator": "File Handling, видимые вопросы 2–6, 8–10",
+      "observed": "Чтение целиком и по строкам, двоичный режим, добавление и закрытие ресурса. Учебная викторина.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S10",
+      "language": "en",
+      "type": "community",
+      "publisher": "Real Python",
+      "title": "Inheritance and Composition: A Python OOP Guide – Real Python",
+      "url": "https://realpython.com/inheritance-composition-python/",
+      "locator": "What’s Composition? и пример связи объектов",
+      "observed": "Выбор между наследованием и передачей другого объекта как части модели.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S11",
+      "language": "en",
+      "type": "community",
+      "publisher": "Real Python",
+      "title": "Data Classes in Python (Guide) – Real Python",
+      "url": "https://realpython.com/python-data-classes/",
+      "locator": "Dataclass in a Nutshell и разбор полей",
+      "observed": "Генерируемые методы, аннотации и отдельные изменяемые значения полей.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S12",
+      "language": "en",
+      "type": "community",
+      "publisher": "Real Python",
+      "title": "Python Type Checking (Guide) – Real Python",
+      "url": "https://realpython.com/python-type-checking/",
+      "locator": "Введение в Python Type Checking и раздел о динамических типах",
+      "observed": "Статическая проверка, поведение при выполнении и явная валидация.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S13",
+      "language": "ru",
+      "type": "community",
+      "publisher": "Хабр · Шпаргалка",
+      "title": "Шпаргалка: fixture в pytest / Хабр",
+      "url": "https://habr.com/ru/articles/731296/",
+      "locator": "Примеры фикстур с разными scope и autouse, раздел передачи объекта в тест",
+      "observed": "conftest.py, настройки области, setup, передача значения через yield, параметризация и очистка.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S14",
+      "language": "ru",
+      "type": "community",
+      "publisher": "Хабр · Яндекс",
+      "title": "Тесты в Python: все основные подходы, плюсы и минусы. Доклад Яндекса / Хабр",
+      "url": "https://habr.com/ru/companies/yandex/articles/517266/",
+      "locator": "Доклад Марии Зеленовой, фрагмент о pytest от scope и зависимостей до skipif",
+      "observed": "Разбор вызовов зависимых фикстур, места объявления, параметризации и неожиданных успехов.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S15",
+      "language": "en",
+      "type": "interview_list",
+      "publisher": "TestMu AI",
+      "title": "35 Commonly Asked Pytest Interview Questions",
+      "url": "https://www.testmuai.com/learning-hub/pytest-interview-questions/",
+      "locator": "№ 2–4, 10–13, 15–16, 18–19, 25, 27–35",
+      "observed": "Вопросы о запуске, фикстурах, проверках, параметрах, подменах, метках, временных файлах и отладке. Пример № 30 сам по себе не доказывает разделение состояния между тестами.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S16",
+      "language": "en",
+      "type": "community",
+      "publisher": "Real Python",
+      "title": "pytest Tutorial: Effective Python Testing – Real Python",
+      "url": "https://realpython.com/pytest-python-testing/",
+      "locator": "Отчёт об ошибке, Fixtures, How to Use Fixtures at Scale, Marks и Parametrization",
+      "observed": "Ожидаемый результат в параметрах, диагностика assert, отбор тестов, видимость фикстур и monkeypatch.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S17",
+      "language": "ru",
+      "type": "community",
+      "publisher": "Stack Overflow на русском",
+      "title": "python - Почему Pytest выдаёт ошибку из-за фикстур с разным scope? - Stack Overflow на русском",
+      "url": "https://ru.stackoverflow.com/questions/1379222/%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-pytest-%D0%B2%D1%8B%D0%B4%D0%B0%D1%91%D1%82-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D1%83-%D0%B8%D0%B7-%D0%B7%D0%B0-%D1%84%D0%B8%D0%BA%D1%81%D1%82%D1%83%D1%80-%D1%81-%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%BC-scope",
+      "locator": "Вопрос о session-фикстуре и ответ с двумя разными scope",
+      "observed": "Конфликт времени жизни зависимости при подготовке авторизации.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S18",
+      "language": "en",
+      "type": "community",
+      "publisher": "Stack Overflow",
+      "title": "python - Is there a guarantee that code after yield will be executed? - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/74812049/is-there-a-guarantee-that-code-after-yield-will-be-executed",
+      "locator": "Вопрос об освобождении ресурса после yield",
+      "observed": "Что произойдёт при ошибке в тесте. Сбой до yield рассмотрен как отдельное уточнение по pytest.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S19",
+      "language": "en",
+      "type": "community",
+      "publisher": "Stack Overflow",
+      "title": "python - How to run setup (fixture) once and then tests in parallel - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/61216175/how-to-run-setup-fixture-once-and-then-tests-in-parallel",
+      "locator": "Вопрос о единственном setup при pytest-xdist и ответ о worker",
+      "observed": "Почему session не гарантирует единичную подготовку на все процессы.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S20",
+      "language": "ru",
+      "type": "interview_list",
+      "publisher": "GitHub · Hexlet",
+      "title": "ru-interview-questions/questions/auto-qa.md at main · Hexlet/ru-interview-questions · GitHub",
+      "url": "https://github.com/Hexlet/ru-interview-questions/blob/main/questions/auto-qa.md",
+      "locator": "Блок 3 об автоматизации и блок 4 о браузере",
+      "observed": "Выбор локаторов, Page Object, подготовка данных, авторизация, кроссбраузерность, нестабильные тесты. Взяты общие сценарии.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S21",
+      "language": "ru",
+      "type": "interview_list",
+      "publisher": "Хабр · гайд QA",
+      "title": "Собеседование QA-инженера в 2026: От HR до оффера. Гайд по этапам и вопросам для manual и automation / Хабр",
+      "url": "https://habr.com/ru/articles/1007736/",
+      "locator": "§ 3.2, блок 8 Playwright и соседние вопросы о Page Object",
+      "observed": "Контексты, автоожидание, роль, URL, сеть, вкладки, iframe, трассировка. Из смешанного стека взяты только переносимые идеи.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S22",
+      "language": "ru",
+      "type": "community",
+      "publisher": "Хабр · InfoWatch",
+      "title": "Ваш UI-фреймворк уже написан. Используем возможности Playwright / Хабр",
+      "url": "https://habr.com/ru/companies/infowatch/articles/1065886/",
+      "locator": "Фабрика контекстов, фикстура страницы, Page Object, проверка найденного тега",
+      "observed": "Реализация на Python с двумя пользователями, локаторы по роли, фильтрация, property и повторяемые проверки.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S23",
+      "language": "en",
+      "type": "community",
+      "publisher": "Reddit · r/interviewpreparations",
+      "title": "Playwright Automation Interview Questions (From 10–15 Interviews) – Sharing My Experience : r/interviewpreparations",
+      "url": "https://www.reddit.com/r/interviewpreparations/comments/1przsdt/playwright_automation_interview_questions_from/",
+      "locator": "Core Concepts, Browser & Context Handling, Element Handling, Debugging & Tools, Assertions",
+      "observed": "Самоотчёт кандидата о динамических элементах, вкладках, POM, загрузках, Inspector и trace. Число интервью независимо не подтверждено.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S24",
+      "language": "en",
+      "type": "interview_list",
+      "publisher": "TestMu AI",
+      "title": "25+ Playwright Interview Questions That Get Asked (2026)",
+      "url": "https://www.testmuai.com/learning-hub/playwright-interview-questions/",
+      "locator": "№ 9, 11, 13, 16–17, 23–24, 26 и 28",
+      "observed": "Параллельность, Page Object, CI, диагностика, состояние, динамическая форма и подмена внешнего ответа. Названия ошибок и команды других сред не переносились.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S25",
+      "language": "en",
+      "type": "community",
+      "publisher": "Stack Overflow",
+      "title": "python - Playwright Sync API inside the asyncio loop - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/78796804/playwright-sync-api-inside-the-asyncio-loop",
+      "locator": "Вопрос и сообщение об активном цикле asyncio, ответ про выбор API",
+      "observed": "Почему синхронный запуск конфликтует со средой, где уже работает цикл событий.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S26",
+      "language": "en",
+      "type": "community",
+      "publisher": "Stack Overflow",
+      "title": "python - Pytest and playwright - multiple browsers when using class-scoped fixtures - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/76482317/pytest-and-playwright-multiple-browsers-when-using-class-scoped-fixtures",
+      "locator": "Сценарий с двумя --browser и переносом теста в класс",
+      "observed": "Выбор браузеров плагином и влияние способа создания тестовой страницы.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S27",
+      "language": "en",
+      "type": "community",
+      "publisher": "Stack Overflow",
+      "title": "How do i make a POST requests in a playwright driver ? (python) - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/67029149/how-do-i-make-a-post-requests-in-a-playwright-driver-python",
+      "locator": "Вопрос про POST из Python и ответ про APIRequestContext",
+      "observed": "Самостоятельная отправка запроса из теста, отличие от взаимодействия с формой.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S28",
+      "language": "en",
+      "type": "community",
+      "publisher": "Stack Overflow",
+      "title": "webautomation - playwright python cant get the api pages using cookies - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/67280490/playwright-python-cant-get-the-api-pages-using-cookies",
+      "locator": "Сценарий сохранения cookies после входа и обращения к API",
+      "observed": "Передача состояния между браузерной сессией и последующими запросами. Для текущего поведения использована Python-справка.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S29",
+      "language": "ru",
+      "type": "community",
+      "publisher": "Хабр · опыт кандидата",
+      "title": "Собеседования на Fullstack QA. Личный опыт / Хабр",
+      "url": "https://habr.com/ru/articles/879916/",
+      "locator": "Пункт 4 Python + Pytest",
+      "observed": "Личный рассказ об обсуждении фикстур, декораторов, контекстных менеджеров, классов, итерации и сравнений. Отдельных компаний и частоты из него не выводим.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S30",
+      "language": "ru",
+      "type": "interview_list",
+      "publisher": "SmartiQA",
+      "title": "[ Часть 2 ] Собеседование на должность QA Automation Engineer. Основы программирования.",
+      "url": "https://smartiqa.ru/blog/qa_automation_engineer_interview_2",
+      "locator": "Часть 2, раздел 6 PyTest, вопросы 1–6",
+      "observed": "Области действия, параметризация, исключения, порядок и поиск фикстур. Вопросы учтены с поправкой на терминологию. parametrize — метка, а method не входит в стандартные scope pytest.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S31",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "Built-in Types — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/stdtypes.html",
+      "locator": "Truth Value Testing, Ranges, Common Sequence Operations, Set Types, Mapping Types",
+      "observed": "Ложные значения, границы диапазона, операции множеств, порядок ключей и setdefault.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S32",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "5. Data Structures — Python 3.14",
+      "url": "https://docs.python.org/3.14/tutorial/datastructures.html",
+      "locator": "Data Structures → Dictionaries, Sets",
+      "observed": "Уникальность, допустимые ключи и обход коллекций.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S33",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "copy — Shallow and deep copy operations — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/copy.html",
+      "locator": "Shallow and deep copy operations",
+      "observed": "Присваивание, внешний контейнер и ссылки на вложенные объекты.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S34",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "4. More Control Flow Tools — Python 3.14",
+      "url": "https://docs.python.org/3.14/tutorial/controlflow.html",
+      "locator": "break and continue, loop else, Default Argument Values, Arbitrary Argument Lists",
+      "observed": "Выход из цикла, момент вычисления аргумента по умолчанию, сбор и распаковка.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S35",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "Built-in Functions — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/functions.html",
+      "locator": "Built-in Functions → open, filter, zip, sorted, property, classmethod, staticmethod",
+      "observed": "Эксклюзивное создание файла, итераторы, strict, стабильность сортировки и привязка методов.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S36",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "7. Input and Output — Python 3.14",
+      "url": "https://docs.python.org/3.14/tutorial/inputoutput.html",
+      "locator": "Reading and Writing Files",
+      "observed": "Текстовый режим, кодировка, readline, чтение по строкам и закрытие.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S37",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "9. Classes — Python 3.14",
+      "url": "https://docs.python.org/3.14/tutorial/classes.html",
+      "locator": "Classes §§ 9.3–9.6, 9.9",
+      "observed": "Методы, атрибуты, выбор реализации при наследовании, соглашения об именах, yield.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S38",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "8. Errors and Exceptions — Python 3.14",
+      "url": "https://docs.python.org/3.14/tutorial/errors.html",
+      "locator": "Handling Exceptions, Exception Chaining, Defining Clean-up Actions",
+      "observed": "Область обработки ошибок, цепочка исключений и очистка.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S39",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "6. Modules — Python 3.14",
+      "url": "https://docs.python.org/3.14/tutorial/modules.html",
+      "locator": "The Module Search Path",
+      "observed": "Где ищется модуль при импорте.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S40",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "3. Data model — Python 3.14",
+      "url": "https://docs.python.org/3.14/reference/datamodel.html",
+      "locator": "Data model → __new__, __init__, With Statement Context Managers",
+      "observed": "Инициализация экземпляра, вход и выход из контекста.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S41",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "typing — Support for type hints — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/typing.html",
+      "locator": "Support for type hints, вводное предупреждение",
+      "observed": "Аннотации сами не проверяют входные значения при выполнении.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S42",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "dataclasses — Data Classes — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/dataclasses.html",
+      "locator": "dataclass, field, default_factory",
+      "observed": "Генерация методов и фабрика значений полей.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S43",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "contextlib — Utilities for with-statement contexts — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/contextlib.html",
+      "locator": "contextlib.contextmanager",
+      "observed": "Одна точка yield и возврат управления при выходе из with.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S44",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "functools — Higher-order functions and operations on callable objects — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/functools.html",
+      "locator": "functools.wraps, reduce",
+      "observed": "Метаданные обёртки и последовательное свёртывание.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S45",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "6. Expressions — Python 3.14",
+      "url": "https://docs.python.org/3.14/reference/expressions.html",
+      "locator": "Identity comparisons § 6.10.3 и Generator expressions § 6.2.9",
+      "observed": "Проверка идентичности и выражения-генераторы.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S46",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to use fixtures - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "locator": "Scopes, caching, yield fixtures, safe teardown, overrides, parametrizing fixtures",
+      "observed": "Время жизни, исключение до yield, порядок очистки и переопределение.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S47",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "Fixtures reference - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/reference/fixtures.html",
+      "locator": "Availability, conftest.py, Fixture instantiation order",
+      "observed": "Зависимости, расположение и автоматические фикстуры.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S48",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to parametrize fixtures and test functions - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "locator": "pytest.mark.parametrize",
+      "observed": "Передача значений без копирования, метки одного случая и сочетание наборов.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S49",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to mark test functions with attributes - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/mark.html",
+      "locator": "Registering marks, raising errors on unknown marks",
+      "observed": "Регистрация и проверка опечаток в метках.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S50",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to use skip and xfail to deal with tests that cannot succeed - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+      "locator": "skip, xfail, strict parameter",
+      "observed": "Когда тест пропускают и как трактовать неожиданный успех.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S51",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to monkeypatch/mock modules and environments - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html",
+      "locator": "Monkeypatching functions",
+      "observed": "Замена атрибутов в тесте и отмена подмен.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S52",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to write and report assertions in tests - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+      "locator": "Assertion introspection, Assertions about expected exceptions",
+      "observed": "Диагностика сравнения и проверка класса и текста исключения.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S53",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to handle test failures - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/failures.html",
+      "locator": "Dropping to PDB on failures",
+      "observed": "Остановка после первого падения и интерактивный разбор.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S54",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to invoke pytest - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/usage.html",
+      "locator": "Specifying which tests to run",
+      "observed": "Путь к тесту, фильтр по имени и маркерам.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S55",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "How to use temporary directories and files in tests - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/how-to/tmp_path.html",
+      "locator": "The tmp_path fixture",
+      "observed": "Отдельный временный каталог для теста.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S56",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Locators | Playwright Python",
+      "url": "https://playwright.dev/python/docs/locators",
+      "locator": "Locate by role, Locate by label, Locate by test id, Filtering Locators, Strictness",
+      "observed": "Повторный поиск, роль и имя, фильтр и неоднозначное совпадение.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S57",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Auto-waiting | Playwright Python",
+      "url": "https://playwright.dev/python/docs/actionability",
+      "locator": "Actionability checks, Receives Events",
+      "observed": "Условия клика, включая перекрытие элемента.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S58",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Assertions | Playwright Python",
+      "url": "https://playwright.dev/python/docs/test-assertions",
+      "locator": "Auto-retrying assertions",
+      "observed": "Повтор проверки до выполнения условия или таймаута.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S59",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Navigations | Playwright Python",
+      "url": "https://playwright.dev/python/docs/navigations",
+      "locator": "Hydration, Waiting for navigation",
+      "observed": "Переходы по URL и готовность интерактивного интерфейса.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S60",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Isolation | Playwright Python",
+      "url": "https://playwright.dev/python/docs/browser-contexts",
+      "locator": "Isolation → Browser contexts",
+      "observed": "Изоляция данных браузера между сценариями.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S61",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Pages | Playwright Python",
+      "url": "https://playwright.dev/python/docs/pages",
+      "locator": "Handling popups",
+      "observed": "Подписка на новую вкладку перед действием.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S62",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Authentication | Playwright Python",
+      "url": "https://playwright.dev/python/docs/auth",
+      "locator": "Authentication → storage_state",
+      "observed": "Переиспользование состояния входа и защита файла сессии.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S63",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Network | Playwright Python",
+      "url": "https://playwright.dev/python/docs/network",
+      "locator": "Network events, Modify requests, Abort requests",
+      "observed": "Ожидание ответа, изменение и обрыв запроса.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S64",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Mock APIs | Playwright Python",
+      "url": "https://playwright.dev/python/docs/mock",
+      "locator": "Mock API requests, Modify API responses",
+      "observed": "Маршрут до действия, fulfill и fetch.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S65",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "API testing | Playwright Python",
+      "url": "https://playwright.dev/python/docs/api-testing",
+      "locator": "API testing → introduction",
+      "observed": "Предусловия и проверка серверного результата после UI.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S66",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "APIRequestContext | Playwright Python",
+      "url": "https://playwright.dev/python/docs/api/class-apirequestcontext",
+      "locator": "Cookie management",
+      "observed": "Связанный с браузером и самостоятельный APIRequestContext.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S67",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Page object models | Playwright Python",
+      "url": "https://playwright.dev/python/docs/pom",
+      "locator": "Introduction, Implementation",
+      "observed": "Объект страницы как интерфейс поверх Page.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S68",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Getting started - Library | Playwright Python",
+      "url": "https://playwright.dev/python/docs/library",
+      "locator": "Library → synchronous and asynchronous API",
+      "observed": "Выбор API при работающем asyncio.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S69",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Pytest Plugin Reference | Playwright Python",
+      "url": "https://playwright.dev/python/docs/test-runners",
+      "locator": "CLI arguments, Fixtures, Parallelism",
+      "observed": "browser, context, page, new_context, несколько браузеров, трассировка и pytest-xdist.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S70",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Continuous Integration | Playwright Python",
+      "url": "https://playwright.dev/python/docs/ci",
+      "locator": "Continuous Integration → introduction",
+      "observed": "Зависимости браузеров и шаги запуска тестов.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S71",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Trace viewer | Playwright Python",
+      "url": "https://playwright.dev/python/docs/trace-viewer",
+      "locator": "Timeline, actions, network",
+      "observed": "Сопоставление действий и запросов на временной шкале.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S72",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Debugging Tests | Playwright Python",
+      "url": "https://playwright.dev/python/docs/debug",
+      "locator": "Playwright Inspector",
+      "observed": "Пошаговое выполнение, проверка локатора и журнала действий.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S73",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Page | Playwright Python",
+      "url": "https://playwright.dev/python/docs/api/class-page",
+      "locator": "Page → expect_download, frame_locator, wait_for_timeout",
+      "observed": "Ожидание события, граница фрейма и ограничения фиксированных пауз.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S74",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Playwright Python",
+      "title": "Locator | Playwright Python",
+      "url": "https://playwright.dev/python/docs/api/class-locator",
+      "locator": "Locator → is_visible",
+      "observed": "Моментальный результат проверки видимости.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S75",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest-xdist",
+      "title": "How-tos — pytest-xdist documentation",
+      "url": "https://pytest-xdist.readthedocs.io/en/stable/how-to.html",
+      "locator": "Identifying the worker process, Making session-scoped fixtures execute only once",
+      "observed": "Отдельная сессия процесса, worker_id и testrun_uid.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S76",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "io — Core tools for working with streams — Python 3.14",
+      "url": "https://docs.python.org/3.14/library/io.html",
+      "locator": "TextIOBase.tell, seek",
+      "observed": "Непрозрачная позиция в текстовом потоке.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S77",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "4. Execution model — Python 3.14",
+      "url": "https://docs.python.org/3.14/reference/executionmodel.html",
+      "locator": "Resolution of names, Interaction with dynamic features",
+      "observed": "Позднее разрешение свободных имён.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S78",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "Python 3.14",
+      "title": "Glossary — Python 3.14",
+      "url": "https://docs.python.org/3.14/glossary.html",
+      "locator": "Glossary → hashable, decorator",
+      "observed": "Ключи словаря и функции-декораторы.",
+      "accessed_on_utc": "2026-12-21"
+    },
+    {
+      "id": "AUT-S79",
+      "language": "en",
+      "type": "official_reference",
+      "publisher": "pytest",
+      "title": "Good Integration Practices - pytest documentation",
+      "url": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
+      "locator": "Conventions for Python test discovery",
+      "observed": "Поиск тестовых файлов и функций.",
+      "accessed_on_utc": "2026-12-21"
+    }
+  ],
+  "questions": [
+    {
+      "id": "AUT-Q001",
+      "group": "python_core",
+      "subtopic": "values",
+      "ru": "При a = [1], b = [1] и c = a чем будут отличаться проверки a == b, a is b и a is c?",
+      "en": "Given a = [1], b = [1] and c = a, how will a == b, a is b and a is c differ?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S01",
+        "AUT-S06",
+        "AUT-S29"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S06",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S29",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S45"
+      ]
+    },
+    {
+      "id": "AUT-Q002",
+      "group": "python_core",
+      "subtopic": "values",
+      "ru": "Нулевой лимит допустим, а None означает, что лимит не задан. Чем опасна проверка if not limit и как её заменить?",
+      "en": "A zero limit is valid and None means no limit was supplied. What can go wrong with if not limit, and how would you replace it?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S02"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S02",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S31"
+      ]
+    },
+    {
+      "id": "AUT-Q003",
+      "group": "python_core",
+      "subtopic": "values",
+      "ru": "Какие номера проверок попадут в list(range(7, 0, -2)) и как вы определили последний номер?",
+      "en": "Which check numbers will list(range(7, 0, -2)) produce, and how did you determine the last one?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S01",
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S31"
+      ]
+    },
+    {
+      "id": "AUT-Q004",
+      "group": "python_core",
+      "subtopic": "values",
+      "ru": "Как организовать обход результатов, чтобы остановиться на первой ошибке и отдельно обработать случай без ошибок?",
+      "en": "How would you scan results, stopping at the first failure and handling a run with no failures separately?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S06"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S06",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S34"
+      ]
+    },
+    {
+      "id": "AUT-Q005",
+      "group": "python_core",
+      "subtopic": "collections",
+      "ru": "После rows = [[0]] * 3 выполняют rows[1][0] = 9. Что будет в rows и как создать независимые строки?",
+      "en": "After rows = [[0]] * 3, you run rows[1][0] = 9. What will rows contain, and how would you create independent rows?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S02"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S02",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S31",
+        "AUT-S33"
+      ]
+    },
+    {
+      "id": "AUT-Q006",
+      "group": "python_core",
+      "subtopic": "collections",
+      "ru": "Какие объекты останутся общими у словаря с вложенным списком и его поверхностной копии? Как изменится ответ для deepcopy?",
+      "en": "What will a dictionary containing a list share with its shallow copy? How would the answer change for deepcopy?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S01",
+        "AUT-S04"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S04",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S33"
+      ]
+    },
+    {
+      "id": "AUT-Q007",
+      "group": "python_core",
+      "subtopic": "collections",
+      "ru": "Почему кортеж из строк подходит для ключа словаря, а кортеж со списком внутри вызывает ошибку при использовании в качестве ключа?",
+      "en": "Why can a tuple of strings serve as a dictionary key while using a tuple containing a list as a key raises an error?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S04"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S04",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S78",
+        "AUT-S32"
+      ]
+    },
+    {
+      "id": "AUT-Q008",
+      "group": "python_core",
+      "subtopic": "collections",
+      "ru": "Как проверить список ID на повторы? Что можно упустить, сравнивая только множества ожидаемых и фактических ID?",
+      "en": "How would you check a list of IDs for duplicates? What could you miss by comparing only sets of expected and actual IDs?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S01",
+        "AUT-S03",
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S03",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S31",
+        "AUT-S32"
+      ],
+      "editorial_note_ru": "От удаления повторов переходим к возможной потере информации при сравнении наборов."
+    },
+    {
+      "id": "AUT-Q009",
+      "group": "python_core",
+      "subtopic": "collections",
+      "ru": "В записи может отсутствовать поле note или явно храниться None. Как различить эти случаи и когда уместен setdefault?",
+      "en": "A record may omit note or explicitly store None. How would you distinguish these cases, and when would setdefault be appropriate?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S04",
+        "AUT-S03"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S04",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S03",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S31"
+      ]
+    },
+    {
+      "id": "AUT-Q010",
+      "group": "python_core",
+      "subtopic": "collections",
+      "ru": "В словарь добавили ключи b и a, затем удалили b и вставили его снова. В каком порядке пойдут ключи и почему?",
+      "en": "Keys b and a were inserted into a dictionary, then b was deleted and inserted again. In what order will the keys appear, and why?",
+      "kind": "code_reasoning",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S01",
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S31"
+      ]
+    },
+    {
+      "id": "AUT-Q011",
+      "group": "python_core",
+      "subtopic": "functions",
+      "ru": "Что собирают *args и **kwargs в определении функции и что распаковывают * и ** при её вызове?",
+      "en": "How do *args and **kwargs in a function definition differ from * and ** at a call site?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S05"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S34"
+      ]
+    },
+    {
+      "id": "AUT-Q012",
+      "group": "python_core",
+      "subtopic": "functions",
+      "ru": "Почему два вызова функции без аргумента могут пополнить один список по умолчанию? Как сохранить явно переданный пустой список?",
+      "en": "Why might two calls that omit an argument append to the same default list? How would you preserve an explicitly supplied empty list?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S02"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S02",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S34"
+      ]
+    },
+    {
+      "id": "AUT-Q013",
+      "group": "python_core",
+      "subtopic": "functions",
+      "ru": "Внутри функции цикл перебирает значения limit 200 и 400. На каждом шаге в список добавляют lambda: limit. Что вернут обе функции после цикла и почему?",
+      "en": "Inside a function, a loop over thresholds 200 and 400 appends lambda: limit to a list, where limit is the loop variable. What will both functions return after the loop, and why?",
+      "kind": "code_reasoning",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S02",
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S02",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S77",
+        "AUT-S34"
+      ]
+    },
+    {
+      "id": "AUT-Q014",
+      "group": "python_core",
+      "subtopic": "functions",
+      "ru": "Как отсортировать список отчётов по длительности и сохранить исходный порядок отчётов с одинаковым временем?",
+      "en": "How would you sort reports by duration while retaining the original order of reports with equal durations?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S03"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S03",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S35"
+      ]
+    },
+    {
+      "id": "AUT-Q015",
+      "group": "python_core",
+      "subtopic": "functions",
+      "ru": "Как переход от map и filter к списковому включению повлияет на момент вычисления и возможность повторного обхода?",
+      "en": "How would replacing map and filter with a list comprehension affect evaluation timing and repeated traversal?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S01",
+        "AUT-S03"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S03",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S35",
+        "AUT-S32"
+      ]
+    },
+    {
+      "id": "AUT-Q016",
+      "group": "python_core",
+      "subtopic": "functions",
+      "ru": "Как при попарном сравнении двух списков через zip заметить лишний элемент в конце одного из них?",
+      "en": "How would you detect an extra trailing item in one list when comparing two lists pairwise with zip?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S01"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S01",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S35"
+      ]
+    },
+    {
+      "id": "AUT-Q017",
+      "group": "python_core",
+      "subtopic": "files",
+      "ru": "Какой режим open выбрать для нового отчёта, если нельзя затереть существующий файл? Что выбрать для дозаписи?",
+      "en": "Which open mode would you choose for a new report if an existing file must be preserved? What would you use to append data?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S08",
+        "AUT-S09",
+        "AUT-S05"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S08",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S09",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S35",
+        "AUT-S36"
+      ]
+    },
+    {
+      "id": "AUT-Q018",
+      "group": "python_core",
+      "subtopic": "files",
+      "ru": "Почему число байтов в отчёте UTF-8 может отличаться от длины прочитанной строки и как проверить именно байты?",
+      "en": "Why might the byte count of a UTF-8 report differ from the length of the decoded string, and how would you check the bytes themselves?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S09"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S09",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S36",
+        "AUT-S31"
+      ]
+    },
+    {
+      "id": "AUT-Q019",
+      "group": "python_core",
+      "subtopic": "files",
+      "ru": "Как при чтении через readline() отличить пустую строку от конца файла и повторно прочитать её с позиции, сохранённой через tell()?",
+      "en": "When using readline(), how would you distinguish a blank line from the end of the file and read it again from a position saved with tell()?",
+      "kind": "code_reasoning",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S08",
+        "AUT-S09"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S08",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S09",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S36",
+        "AUT-S76"
+      ],
+      "editorial_note_ru": "Пустая строка и EOF уточнены по документации. Сохранение позиции предполагает текстовый поток с поддержкой seek."
+    },
+    {
+      "id": "AUT-Q020",
+      "group": "python_engineering",
+      "subtopic": "objects",
+      "ru": "Что представляют собой класс и его экземпляр и как __init__ задаёт начальное состояние экземпляра?",
+      "en": "What are a class and an instance, and how does __init__ set up an instance’s initial state?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S07",
+        "AUT-S04",
+        "AUT-S29"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S07",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S04",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S29",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37",
+        "AUT-S40"
+      ]
+    },
+    {
+      "id": "AUT-Q021",
+      "group": "python_engineering",
+      "subtopic": "objects",
+      "ru": "Пусть check — экземпляр Check, а run — обычный метод. Как связаны вызовы check.run(data) и Check.run(check, data)? Что получит self?",
+      "en": "Suppose check is an instance of Check and run is a regular method. How are check.run(data) and Check.run(check, data) related? What does self receive?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S07"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S07",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37"
+      ]
+    },
+    {
+      "id": "AUT-Q022",
+      "group": "python_engineering",
+      "subtopic": "objects",
+      "ru": "У класса Report есть атрибут errors = []. Один экземпляр добавил ошибку через self.errors.append. Когда её увидит другой экземпляр?",
+      "en": "Report has a class attribute errors = []. One instance adds an error using self.errors.append. When will another instance see it?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S07"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S07",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37"
+      ]
+    },
+    {
+      "id": "AUT-Q023",
+      "group": "python_engineering",
+      "subtopic": "objects",
+      "ru": "Как выбрать между classmethod и staticmethod для двух задач — создания объекта из записи и проверки формата отдельного поля?",
+      "en": "How would you choose between a classmethod and a staticmethod for building an object from a record and for checking the format of a single field?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S06",
+        "AUT-S07"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S06",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S07",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S35"
+      ]
+    },
+    {
+      "id": "AUT-Q024",
+      "group": "python_engineering",
+      "subtopic": "objects",
+      "ru": "В объекте отчёта есть внутренний список результатов. Как открыть доступ к числу ошибок через @property и что означает начальное подчёркивание в имени списка?",
+      "en": "A report object holds an internal list of results. How would you expose the failure count via @property, and what does a leading underscore in the list name mean?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S22",
+        "AUT-S07",
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S07",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S35",
+        "AUT-S37"
+      ]
+    },
+    {
+      "id": "AUT-Q025",
+      "group": "python_engineering",
+      "subtopic": "design",
+      "ru": "Два вида отчётов реализуют render по-разному. Как общий код может работать с обоими и что здесь означает полиморфизм?",
+      "en": "Two report types implement render differently. How can shared code work with both, and what does polymorphism mean here?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S07",
+        "AUT-S06"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S07",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S06",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37"
+      ]
+    },
+    {
+      "id": "AUT-Q026",
+      "group": "python_engineering",
+      "subtopic": "design",
+      "ru": "В иерархии D(B, C), B(A), C(A) все классы определяют run. Если D вызывает super().run(), а B делает то же самое, куда перейдёт вызов из B и почему?",
+      "en": "In the hierarchy D(B, C), B(A), C(A), all classes define run. If D calls super().run() and B does the same, where does the call from B go, and why?",
+      "kind": "code_reasoning",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S07"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S07",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37",
+        "AUT-S35"
+      ]
+    },
+    {
+      "id": "AUT-Q027",
+      "group": "python_engineering",
+      "subtopic": "design",
+      "ru": "Формат выгрузки отчёта нужно менять независимо от источника данных. Когда вы передадите форматтер отдельным объектом вместо создания подклассов отчёта?",
+      "en": "The report format must vary independently of the data source. When would you pass in a formatter object instead of creating report subclasses?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S10",
+        "AUT-S07"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S10",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S07",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37"
+      ]
+    },
+    {
+      "id": "AUT-Q028",
+      "group": "python_engineering",
+      "subtopic": "data_models",
+      "ru": "Функция с аннотацией status: int получила строку из JSON. Что может заметить статический анализатор и что придётся проверить при выполнении?",
+      "en": "A function annotated with status: int receives a string from JSON. What might a static checker catch, and what must be checked at runtime?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S12",
+        "AUT-S11"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S12",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S11",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S41"
+      ]
+    },
+    {
+      "id": "AUT-Q029",
+      "group": "python_engineering",
+      "subtopic": "data_models",
+      "ru": "Что сгенерирует @dataclass для модели тестового случая по умолчанию и как дать каждому экземпляру собственный список меток?",
+      "en": "What does @dataclass generate by default for a test case model, and how would you give each instance its own list of tags?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S11"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S11",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S42"
+      ]
+    },
+    {
+      "id": "AUT-Q030",
+      "group": "python_engineering",
+      "subtopic": "errors",
+      "ru": "Чем различаются ветви except, else и finally при чтении и разборе файла, если операция завершилась успешно или выбросила исключение?",
+      "en": "How do except, else and finally differ when reading and parsing a file succeeds or raises an exception?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S04"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S04",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S38"
+      ]
+    },
+    {
+      "id": "AUT-Q031",
+      "group": "python_engineering",
+      "subtopic": "errors",
+      "ru": "Парсер перехватил ValueError. Когда стоит повторно выбросить его, а когда создать ошибку предметной области через raise … from …?",
+      "en": "A parser catches ValueError. When should it re-raise the same exception, and when should it raise a domain error using raise … from …?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S38"
+      ]
+    },
+    {
+      "id": "AUT-Q032",
+      "group": "python_engineering",
+      "subtopic": "errors",
+      "ru": "Что делают __enter__ и __exit__ при входе в with и при ошибке внутри блока? Как можно выразить такой же жизненный цикл через contextmanager?",
+      "en": "What do __enter__ and __exit__ do on entering with and when the block raises an exception? How could you express the same lifecycle with contextmanager?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S06",
+        "AUT-S04",
+        "AUT-S29"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S06",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S04",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S29",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S40",
+        "AUT-S43"
+      ]
+    },
+    {
+      "id": "AUT-Q033",
+      "group": "python_engineering",
+      "subtopic": "execution",
+      "ru": "После добавления в проект файла с именем стандартного модуля импорт начал работать иначе. Как выяснить, какой модуль загрузился и почему?",
+      "en": "After a file named after a standard module was added to the project, an import started behaving differently. How would you find out which module loaded and why?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S39"
+      ]
+    },
+    {
+      "id": "AUT-Q034",
+      "group": "python_engineering",
+      "subtopic": "execution",
+      "ru": "Чем отличаются итерируемый объект, итератор и функция с yield? Когда такая функция начнёт выполнять своё тело?",
+      "en": "How do an iterable, an iterator and a function containing yield differ? When will that function start executing its body?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S06",
+        "AUT-S29"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S06",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S29",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37"
+      ]
+    },
+    {
+      "id": "AUT-Q035",
+      "group": "python_engineering",
+      "subtopic": "execution",
+      "ru": "Пусть g = (n * 2 for n in [1, 2]). Что вернут next(g), затем list(g) и ещё один list(g)? Почему это не кортеж?",
+      "en": "Given g = (n * 2 for n in [1, 2]), what will next(g), then list(g), then another list(g) return? Why is g not a tuple?",
+      "kind": "code_reasoning",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S04",
+        "AUT-S05"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S04",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S05",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S37",
+        "AUT-S45"
+      ]
+    },
+    {
+      "id": "AUT-Q036",
+      "group": "python_engineering",
+      "subtopic": "execution",
+      "ru": "Как написать декоратор для измерения времени вызова функции и зачем ему functools.wraps?",
+      "en": "How would you write a decorator to time a function call, and why would you use functools.wraps?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S05",
+        "AUT-S01",
+        "AUT-S29"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S05",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S01",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S29",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S44",
+        "AUT-S78"
+      ]
+    },
+    {
+      "id": "AUT-Q037",
+      "group": "pytest",
+      "subtopic": "collection",
+      "ru": "pytest собрал ноль тестов из нового каталога. Какие имена файлов и функций вы проверите и как посмотрите результат сбора без запуска?",
+      "en": "pytest collected no tests from a new directory. Which file and function names would you check, and how would you inspect collection without running the tests?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S16"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S79",
+        "AUT-S54"
+      ]
+    },
+    {
+      "id": "AUT-Q038",
+      "group": "pytest",
+      "subtopic": "collection",
+      "ru": "Как записать проверку двух списков через assert, чтобы при падении было видно различие между фактическим и ожидаемым результатом?",
+      "en": "How would you use assert to compare two lists so that a failure shows the difference between the actual and expected results?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S16"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S52"
+      ]
+    },
+    {
+      "id": "AUT-Q039",
+      "group": "pytest",
+      "subtopic": "collection",
+      "ru": "Проверяем, что разбор даты завершается ValueError с указанием поля. Как применить pytest.raises и какие действия оставить за пределами блока?",
+      "en": "A date parser should raise ValueError naming the field. How would you use pytest.raises, and which actions would you keep outside the block?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S14",
+        "AUT-S30"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S30",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S52"
+      ]
+    },
+    {
+      "id": "AUT-Q040",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Как pytest находит фикстуру по параметру теста и как одна фикстура может запросить другую?",
+      "en": "How does pytest find a fixture from a test parameter, and how can one fixture request another?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S14",
+        "AUT-S29"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S29",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46",
+        "AUT-S47"
+      ]
+    },
+    {
+      "id": "AUT-Q041",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Фикстуры A и B запрашивают одну фикстуру данных со scope='function' без параметризации. Сколько раз pytest выполнит её в одном тесте с A и B и почему?",
+      "en": "Fixtures A and B request the same non-parametrized function-scoped data fixture. How many times will it be created in a single test using A and B, and why?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S14",
+        "AUT-S15"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46"
+      ]
+    },
+    {
+      "id": "AUT-Q042",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Как выбрать scope для клиента с затратной инициализацией и изменяемых данных сценария? Какие риски появятся при совместном использовании между тестами?",
+      "en": "How would you choose scopes for a client with costly initialization and mutable scenario data? What risks arise if tests share them?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S13",
+        "AUT-S14",
+        "AUT-S30"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S13",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S30",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46"
+      ]
+    },
+    {
+      "id": "AUT-Q043",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Почему фикстура уровня session не может зависеть от фикстуры уровня function и как разделить подготовку ресурсов?",
+      "en": "Why can’t a session-scoped fixture depend on a function-scoped one, and how would you split resource setup?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S17"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S17",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46",
+        "AUT-S47"
+      ]
+    },
+    {
+      "id": "AUT-Q044",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Фикстура B зависит от A, обе дошли до yield, затем упал assert. Как пройдёт очистка и в каком порядке?",
+      "en": "Fixture B depends on A, both reached yield, and then an assertion failed. What cleanup will run, and in what order?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S18",
+        "AUT-S13",
+        "AUT-S30"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S18",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S13",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S30",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46"
+      ]
+    },
+    {
+      "id": "AUT-Q045",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Фикстура создала файл, но упала до yield при создании второго ресурса. Как организовать очистку уже созданного файла?",
+      "en": "A fixture created a file but failed before yield while setting up a second resource. How would you ensure the first file gets cleaned up?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S18",
+        "AUT-S15"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S18",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46"
+      ],
+      "editorial_note_ru": "Во внешнем обсуждении сбой происходит во время теста. Для сбоя подготовки до yield нужны правила безопасной очистки в документации pytest."
+    },
+    {
+      "id": "AUT-Q046",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Как разместить фикстуру в conftest.py, чтобы она была доступна тестам одного каталога и его подкаталогов? Что произойдёт при локальном переопределении?",
+      "en": "Where would you put a conftest.py fixture for tests in a directory and its subdirectories? What happens if a test module overrides it locally?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S14",
+        "AUT-S16",
+        "AUT-S30"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S30",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46",
+        "AUT-S47"
+      ]
+    },
+    {
+      "id": "AUT-Q047",
+      "group": "pytest",
+      "subtopic": "fixture_lifetime",
+      "ru": "Как определить, на какие тесты действует фикстура с autouse=True? Чем такая зависимость менее заметна при чтении теста?",
+      "en": "How can you tell which tests a fixture with autouse=True affects? What makes the dependency less obvious when reading a test?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S13",
+        "AUT-S14",
+        "AUT-S16"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S13",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S47"
+      ]
+    },
+    {
+      "id": "AUT-Q048",
+      "group": "pytest",
+      "subtopic": "cases",
+      "ru": "Как оформить таблицу входных значений и ожидаемых результатов через parametrize и пометить только один известный дефект?",
+      "en": "How would you use parametrize for a table of inputs and expected results and mark only one case with a known defect?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S14",
+        "AUT-S16",
+        "AUT-S30"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S30",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S48"
+      ]
+    },
+    {
+      "id": "AUT-Q049",
+      "group": "pytest",
+      "subtopic": "cases",
+      "ru": "Как изменится число тестовых случаев, если вместо трёх пар передать два независимых набора по три значения через два декоратора parametrize?",
+      "en": "How will the number of collected cases change if you replace three pairs with two independent sets of three values using two parametrize decorators?",
+      "kind": "code_reasoning",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S14"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S48"
+      ]
+    },
+    {
+      "id": "AUT-Q050",
+      "group": "pytest",
+      "subtopic": "cases",
+      "ru": "Когда лучше параметризовать саму фикстуру через params, а когда передать наборы данных прямо тесту?",
+      "en": "When would you parametrize a fixture using params, and when would you pass data sets directly to the test?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S13"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S13",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S46",
+        "AUT-S48"
+      ]
+    },
+    {
+      "id": "AUT-Q051",
+      "group": "pytest",
+      "subtopic": "cases",
+      "ru": "Как зарегистрировать метку smoke и отобрать тесты по этой метке? Чем такой отбор отличается от фильтра -k?",
+      "en": "How would you register a smoke marker and select tests carrying it? How does that differ from filtering with -k?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S16"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S49",
+        "AUT-S54"
+      ]
+    },
+    {
+      "id": "AUT-Q052",
+      "group": "pytest",
+      "subtopic": "cases",
+      "ru": "Когда выбрать skip, а когда xfail? Как изменится результат прогона при неожиданном успехе с xfail(strict=True)?",
+      "en": "When would you use skip versus xfail? How does an unexpected pass with xfail(strict=True) affect the run?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S14"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S14",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S50"
+      ]
+    },
+    {
+      "id": "AUT-Q053",
+      "group": "pytest",
+      "subtopic": "isolation",
+      "ru": "Тест должен работать без обращения к внешнему сервису. Где применить monkeypatch, чтобы заменить именно используемую функцию и не повлиять на следующий тест?",
+      "en": "A test must run without contacting an external service. Where would you apply monkeypatch to replace the function actually used without affecting the next test?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S16",
+        "AUT-S06"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S06",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S51"
+      ]
+    },
+    {
+      "id": "AUT-Q054",
+      "group": "pytest",
+      "subtopic": "isolation",
+      "ru": "Упал один параметризованный случай. Как запустить только его и остановиться в отладчике в точке ошибки?",
+      "en": "One parametrized case failed. How would you rerun only that case and enter the debugger at the failure?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S15",
+        "AUT-S16"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S16",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S53",
+        "AUT-S54"
+      ]
+    },
+    {
+      "id": "AUT-Q055",
+      "group": "pytest",
+      "subtopic": "isolation",
+      "ru": "Два теста записывают отчёт с одним и тем же именем. Как использовать tmp_path, чтобы результаты не зависели от порядка запуска?",
+      "en": "Two tests write reports with the same filename. How would you use tmp_path to keep the results independent of test order?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S15"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S55"
+      ]
+    },
+    {
+      "id": "AUT-Q056",
+      "group": "playwright_python",
+      "subtopic": "locators",
+      "ru": "Как выбрать между get_by_role с доступным именем, get_by_label и get_by_test_id для кнопки и поля формы?",
+      "en": "How would you choose between get_by_role with an accessible name, get_by_label and get_by_test_id for a button and a form field?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S21",
+        "AUT-S20",
+        "AUT-S22"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S20",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S56"
+      ]
+    },
+    {
+      "id": "AUT-Q057",
+      "group": "playwright_python",
+      "subtopic": "locators",
+      "ru": "Кнопку перерисовали между двумя действиями. Что произойдёт при повторном использовании того же Locator и почему?",
+      "en": "A button is re-rendered between two actions. What happens when you reuse the same Locator, and why?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S21",
+        "AUT-S22",
+        "AUT-S23"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S23",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S56"
+      ]
+    },
+    {
+      "id": "AUT-Q058",
+      "group": "playwright_python",
+      "subtopic": "locators",
+      "ru": "В каждой строке таблицы есть кнопка «Изменить». Как выбрать кнопку нужной записи и объяснить ошибку при нескольких совпадениях?",
+      "en": "Every table row has an Edit button. How would you select the button for a specific record and explain an error caused by multiple matches?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S22",
+        "AUT-S23",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S23",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S56"
+      ]
+    },
+    {
+      "id": "AUT-Q059",
+      "group": "playwright_python",
+      "subtopic": "locators",
+      "ru": "Поле оплаты находится внутри iframe. Как ограничить поиск нужным фреймом, если похожее поле есть на основной странице?",
+      "en": "A payment field is inside an iframe. How would you scope the search to that frame if the main page contains a similar field?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S21"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S73",
+        "AUT-S56"
+      ]
+    },
+    {
+      "id": "AUT-Q060",
+      "group": "playwright_python",
+      "subtopic": "waiting",
+      "ru": "Кнопка видна, но её перекрывает баннер. Какие условия проверит locator.click() и почему действие может завершиться по таймауту?",
+      "en": "A button is visible but covered by a banner. What conditions does locator.click() check, and why might it time out?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S21",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S57"
+      ]
+    },
+    {
+      "id": "AUT-Q061",
+      "group": "playwright_python",
+      "subtopic": "waiting",
+      "ru": "Сообщение появляется с задержкой. Почему assert message.is_visible() и expect(message).to_be_visible() могут дать разные результаты?",
+      "en": "A message appears after a delay. Why might assert message.is_visible() and expect(message).to_be_visible() produce different results?",
+      "kind": "code_reasoning",
+      "level": "core",
+      "source_ids": [
+        "AUT-S22",
+        "AUT-S23"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S23",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S58",
+        "AUT-S74"
+      ]
+    },
+    {
+      "id": "AUT-Q062",
+      "group": "playwright_python",
+      "subtopic": "waiting",
+      "ru": "После входа происходят два перенаправления. Как дождаться нужного URL и готовности личного кабинета без фиксированной паузы?",
+      "en": "Sign-in triggers two redirects. How would you wait for the intended URL and a usable dashboard without a fixed delay?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S21",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S59",
+        "AUT-S58",
+        "AUT-S73"
+      ]
+    },
+    {
+      "id": "AUT-Q063",
+      "group": "playwright_python",
+      "subtopic": "waiting",
+      "ru": "После загрузки страницы первый клик иногда не даёт результата, хотя кнопка уже доступна. Как проверить, успел ли интерфейс подключить обработчики событий?",
+      "en": "The first click after page load sometimes has no effect even though the button is enabled. How would you check whether the UI had attached its event handlers?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S59",
+        "AUT-S57"
+      ],
+      "editorial_note_ru": "Внешняя отправная точка — динамические поля. Конкретный сценарий гидратации взят из раздела Hydration официального руководства."
+    },
+    {
+      "id": "AUT-Q064",
+      "group": "playwright_python",
+      "subtopic": "waiting",
+      "ru": "Ссылка открывает новую вкладку. В каком порядке вы установите ожидание события, нажмёте ссылку и получите объект новой страницы?",
+      "en": "A link opens a new tab. In what order would you start waiting for the event, click the link and obtain the new page object?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S23",
+        "AUT-S21"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S23",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S61"
+      ]
+    },
+    {
+      "id": "AUT-Q065",
+      "group": "playwright_python",
+      "subtopic": "sessions",
+      "ru": "Чем различаются Browser, BrowserContext и Page? Как в одном браузере проверить двух пользователей с независимыми сессиями?",
+      "en": "How do Browser, BrowserContext and Page differ? How would you test two users with independent sessions in one browser?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S21",
+        "AUT-S22"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S60",
+        "AUT-S61",
+        "AUT-S69"
+      ]
+    },
+    {
+      "id": "AUT-Q066",
+      "group": "playwright_python",
+      "subtopic": "sessions",
+      "ru": "Как переиспользовать вход через storage_state, сохраняя изоляцию тестов, и почему файл состояния требует защиты?",
+      "en": "How would you reuse sign-in via storage_state while keeping tests isolated, and why does the state file need protection?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S20",
+        "AUT-S24",
+        "AUT-S28"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S20",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S28",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S62"
+      ]
+    },
+    {
+      "id": "AUT-Q067",
+      "group": "playwright_python",
+      "subtopic": "sessions",
+      "ru": "Какие объекты предоставляет плагин pytest-playwright через browser, context и page, как долго они живут и когда запросить new_context?",
+      "en": "What do the browser, context and page fixtures from pytest-playwright provide, how long do they live, and when would you request new_context?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "AUT-S22",
+        "AUT-S26"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S26",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S69"
+      ],
+      "editorial_note_ru": "В статье InfoWatch описана собственная фикстура. Контракт встроенных фикстур в этом вопросе берётся из Pytest Plugin Reference."
+    },
+    {
+      "id": "AUT-Q068",
+      "group": "playwright_python",
+      "subtopic": "sessions",
+      "ru": "Сценарий запускается внутри работающего цикла asyncio. Как выбрать между sync_api и async_api и что изменится в вызове page.goto?",
+      "en": "A scenario runs inside an active asyncio event loop. How would you choose between sync_api and async_api, and what changes when calling page.goto?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S25"
+      ],
+      "source_support": "question_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S25",
+          "support": "question_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S68",
+        "AUT-S73"
+      ]
+    },
+    {
+      "id": "AUT-Q069",
+      "group": "playwright_python",
+      "subtopic": "network",
+      "ru": "Кнопка «Сохранить» отправляет запрос. Как с помощью page.expect_response связать конкретный ответ с кликом и отдельно проверить изменение на странице?",
+      "en": "A Save button sends a request. How would you use page.expect_response to associate the specific response with the click and separately verify the page update?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S21"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S63",
+        "AUT-S58"
+      ],
+      "editorial_note_ru": "Во внешней подборке речь о перехвате сети. Пассивное ожидание ответа конкретизировано по Network для Python."
+    },
+    {
+      "id": "AUT-Q070",
+      "group": "playwright_python",
+      "subtopic": "network",
+      "ru": "Как с помощью page.route и route.fulfill показать в интерфейсе ошибку 503, не дожидаясь сбоя сервиса? Что такой тест не проверяет?",
+      "en": "How would you use page.route and route.fulfill to show a 503 error in the UI without waiting for a service outage? What does this test leave unverified?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S21",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S63",
+        "AUT-S64"
+      ]
+    },
+    {
+      "id": "AUT-Q071",
+      "group": "playwright_python",
+      "subtopic": "network",
+      "ru": "Когда стоит изменить часть настоящего ответа через route.fetch, а когда лучше полностью подменить ответ? Какие зависимости остаются в каждом случае?",
+      "en": "When would you modify part of a real response with route.fetch rather than replace the whole response? What dependencies remain in each case?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S21"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S63",
+        "AUT-S64"
+      ]
+    },
+    {
+      "id": "AUT-Q072",
+      "group": "playwright_python",
+      "subtopic": "network",
+      "ru": "Как различается работа с cookies у page.request и отдельного APIRequestContext, созданного через playwright.request.new_context()?",
+      "en": "How does cookie handling differ between page.request and a separate APIRequestContext created with playwright.request.new_context()?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S27",
+        "AUT-S28"
+      ],
+      "source_support": "topic_observed",
+      "source_refs": [
+        {
+          "source_id": "AUT-S27",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S28",
+          "support": "topic_observed"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S66"
+      ]
+    },
+    {
+      "id": "AUT-Q073",
+      "group": "playwright_python",
+      "subtopic": "network",
+      "ru": "Как через APIRequestContext подготовить запись, изменить её через интерфейс и проверить, что сервер сохранил изменение?",
+      "en": "How would you use APIRequestContext to prepare a record, edit it through the UI and verify that the server persisted the change?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S27",
+        "AUT-S20"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S27",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S20",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S65",
+        "AUT-S66"
+      ],
+      "editorial_note_ru": "В источниках раздельно наблюдаются подготовка данных и запросы из Python. Связка с проверкой серверного состояния основана на разделе API testing."
+    },
+    {
+      "id": "AUT-Q074",
+      "group": "playwright_python",
+      "subtopic": "maintenance",
+      "ru": "Как разделить локаторы, действия и проверку ожидаемого результата между объектом страницы входа и самим тестом?",
+      "en": "How would you divide locators, actions and the expected result check between a login page object and the test itself?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S20",
+        "AUT-S23",
+        "AUT-S22",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S20",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S23",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S22",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S67"
+      ]
+    },
+    {
+      "id": "AUT-Q075",
+      "group": "playwright_python",
+      "subtopic": "maintenance",
+      "ru": "При запуске через pytest-xdist два процесса меняют одну тестовую учётную запись. Почему фикстура уровня session не устраняет конфликт и как разделить данные?",
+      "en": "When running with pytest-xdist, two workers modify the same test account. Why doesn’t a session fixture solve this, and how would you separate their data?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S19",
+        "AUT-S15",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S19",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S15",
+          "support": "topic_observed"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S69",
+        "AUT-S75"
+      ]
+    },
+    {
+      "id": "AUT-Q076",
+      "group": "playwright_python",
+      "subtopic": "maintenance",
+      "ru": "Как через pytest-playwright запустить один сценарий в Chromium, Firefox и WebKit и что должно быть подготовлено для такого запуска в CI?",
+      "en": "How would you run one scenario in Chromium, Firefox and WebKit with pytest-playwright, and what needs to be in place for that run in CI?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "AUT-S26",
+        "AUT-S20",
+        "AUT-S24"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S26",
+          "support": "question_observed"
+        },
+        {
+          "source_id": "AUT-S20",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S69",
+        "AUT-S70"
+      ]
+    },
+    {
+      "id": "AUT-Q077",
+      "group": "playwright_python",
+      "subtopic": "maintenance",
+      "ru": "Тест иногда падает только в WebKit на CI. Что вы сравните в трассировках успешного и неудачного прогона и как проверите гипотезу в Inspector?",
+      "en": "A test sometimes fails only in WebKit on CI. What would you compare in traces of a passing and a failing run, and how would you test your hypothesis in Inspector?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "AUT-S20",
+        "AUT-S24",
+        "AUT-S21",
+        "AUT-S23"
+      ],
+      "source_support": "adapted_to_python",
+      "source_refs": [
+        {
+          "source_id": "AUT-S20",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S24",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S21",
+          "support": "adapted_to_python"
+        },
+        {
+          "source_id": "AUT-S23",
+          "support": "adapted_to_python"
+        }
+      ],
+      "official_source_ids": [
+        "AUT-S69",
+        "AUT-S71",
+        "AUT-S72"
+      ]
+    }
+  ]
+}

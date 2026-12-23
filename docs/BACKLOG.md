@@ -2,6 +2,8 @@
 
 Статус: план реализации MVP после QIL-001. Новые задачи не запускаются автоматически. Приоритет — небольшой проверяемый результат в каждой задаче.
 
+[QIL-PYTHON-CORE-COMPLETION](PYTHON_CORE_COMPLETION.md) выполнена локально. В шести разделах Python Core теперь 103 вопроса, 35 задач и 22 термина. История сохранена. Пользователь подтвердил ручную приёмку редакции.
+
 QIL-033 фиксирует утверждённые 23 ноября 2026 года [правила progress/reset/test flow](PROGRESS_SPEC.md) и [sections](TOPIC_SECTIONS_SPEC.md). Backend QIL-034 и Progress/reset UI QIL-035 реализованы; ручная приёмка QIL-035 подтверждена пользователем 24 ноября. QIL-036 стабилизирует CI. Пользователь назначил текущему Answer/Finish номер QIL-038 и уточнил скрытый Finish до всех подтверждений. Пользователь назначил sections свободный QIL-041. TFL-06/login включён в согласованный Auth preview QIL-048; QIL-037 — TODO. Исторические статусы не переписываются как доказательство нового поведения.
 
 QIL-042 утвердила [section-level reading progress](TOPIC_SECTIONS_SPEC.md). Backend и минимальная совместимость текущего reader реализованы в QIL-043; QIL-044 заменяет длинный reader оглавлением и отдельными страницами, сквозная приёмка QIL-045 остаётся TODO/NOT_IMPLEMENTED. Read/mastery динамические, новый Test/Practice start требует всех Published-разделов, legacy multi-section POST read →403 section_read_required. Исторические проверки QIL-041 не считаются проверками нового контракта.
@@ -405,6 +407,13 @@ DAG QIL-042: 041/034 →042; 042/041/034/029 →043; 043/035/041 →044; 043/044
 - [Редакционный пакет](../content/courses/python1/README.md): 11 pinned SHA, неизменённые исходники и воспроизводимый converter; ручной атомарный importer с точным no-op/конфликтом, без startup seed.
 - Приёмка: временная PostgreSQL/миграции/HTTPX/Admin, frontend unit/type-check/build, все три имеющихся browser engine и два viewport; затем защищённый backup dev с restore, аддитивная миграция, явный импорт и локальный ручной просмотр. Не объявлять весь этап PASS до фактического завершения этих проверок.
 - Локальная подготовка 11 декабря 2026 года: PASS; три миграции применены к проверенной dev-БД, новая Published PYTHON1 содержит 3 раздела/45 вопросов/15 задач, повтор — точный no-op. Прежние строки при импорте сохранены. Backend 665 + 46 подтестов, frontend 440/type-check/build, выбранная матрица по 24 E2E в Chromium/Firefox/WebKit и реальный локальный UI/API smoke — PASS. [Объём и пределы проверки](SECTIONED_COURSE.md#локальная-подготовка-11-декабря-2026-года). Пользователь одобрил статью и финальные Roboto/layout/inline-highlight. После этих UI-правок frontend 448/type-check/build и 24 Chromium E2E — PASS; прежние browser receipts не выдаются за новые прогоны. CI точного публикуемого SHA проверяется отдельно; deployment не выполняется.
+
+### Python 2 — локальная интеграция второго курса
+
+- Статус: LOCAL_IMPORT_PASS; пользовательская ручная вычитка NOT_RUN. Номер QIL для этого наполнения не назначен. [Пакет и фактический результат](../content/courses/python2/README.md).
+- Published PYTHON2: три отдельных раздела RU/EN, по15 вопросов и5 задач,15 терминов. Только bounded selector python1/python2 с прежним default, без изменений схемы/API/UI/формул; Python1 и вся текущая история сохранены.
+- Проверки: 33 технических теста на временной PostgreSQL; фактический пакет — HTTPX/API1 + Chromium desktop/mobile2, 3/45/15, RU/EN, gates, ownership/private fields, Answer/Finish/Practice/retry/delete/no-op. Свежая private backup/restore30таблиц, atomic add-only13content-table deltas и независимый postcommit old-row hash check PASS. Это локальные проверки, не новый CI/full browser matrix.
+- Следующий шаг: ручная вычитка Python2; commit/push/CI/deploy в текущий этап не входят. OOP и pytest — отдельное будущее наполнение.
 
 ## 6. За пределами текущего backlog
 

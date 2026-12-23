@@ -1,0 +1,3079 @@
+{
+  "schema": "qil-core-research-v1",
+  "status": "DRAFT_FOR_USER_REVIEW",
+  "task_id": "QIL-CURRICULUM-RESEARCH",
+  "checked_at_utc": "2026-12-21",
+  "purpose": "Общий перечень тем и открытых вопросов QA Engineer; не MCQ, не ответы и не готовые статьи.",
+  "scope": [
+    "Manual QA and engineering fundamentals",
+    "Python + pytest + Playwright for Python only",
+    "SQL/PostgreSQL and Git",
+    "No application/DB/Git changes"
+  ],
+  "topics": [
+    {
+      "id": "CORE-T01",
+      "ru": "Основы тестирования и жизненный цикл",
+      "en": "Testing foundations and the development lifecycle",
+      "legacy_plan_ids": [
+        "C01"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T01-S1",
+          "ru": "Цели и принципы"
+        },
+        {
+          "id": "CORE-T01-S2",
+          "ru": "SDLC и работа команды"
+        },
+        {
+          "id": "CORE-T01-S3",
+          "ru": "Уровни и виды проверок"
+        }
+      ],
+      "prerequisites": [],
+      "practice": "discussion_only",
+      "question_count": 10,
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T02",
+      "ru": "Требования, тест-дизайн и покрытие рисков",
+      "en": "Requirements, test design and risk coverage",
+      "legacy_plan_ids": [
+        "C02"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T02-S1",
+          "ru": "Требования и ожидаемый результат"
+        },
+        {
+          "id": "CORE-T02-S2",
+          "ru": "Техники тест-дизайна"
+        },
+        {
+          "id": "CORE-T02-S3",
+          "ru": "Приоритеты и покрытие"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T01"
+      ],
+      "practice": "discussion_only",
+      "question_count": 14,
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T03",
+      "ru": "Тестовые документы, дефекты и метрики",
+      "en": "Test documentation, defects and metrics",
+      "legacy_plan_ids": [
+        "C02"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T03-S1",
+          "ru": "Артефакты"
+        },
+        {
+          "id": "CORE-T03-S2",
+          "ru": "Работа с дефектами"
+        },
+        {
+          "id": "CORE-T03-S3",
+          "ru": "Метрики и отчётность"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T01",
+        "CORE-T02"
+      ],
+      "practice": "discussion_only",
+      "question_count": 10,
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S01",
+        "CORE-S06"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T04",
+      "ru": "Web, HTTP, сеть и браузер",
+      "en": "Web, HTTP, networking and the browser",
+      "legacy_plan_ids": [
+        "C03"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T04-S1",
+          "ru": "Сеть и клиент-сервер"
+        },
+        {
+          "id": "CORE-T04-S2",
+          "ru": "HTTP"
+        },
+        {
+          "id": "CORE-T04-S3",
+          "ru": "Браузер и диагностика"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T01"
+      ],
+      "practice": "discussion_only",
+      "question_count": 12,
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13",
+        "CORE-N02"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T05",
+      "ru": "API, контракты и права доступа",
+      "en": "APIs, contracts and access control",
+      "legacy_plan_ids": [
+        "C03"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T05-S1",
+          "ru": "Контракт и архитектура API"
+        },
+        {
+          "id": "CORE-T05-S2",
+          "ru": "Данные и валидация"
+        },
+        {
+          "id": "CORE-T05-S3",
+          "ru": "Сессии и права"
+        },
+        {
+          "id": "CORE-T05-S4",
+          "ru": "Устойчивость"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T02",
+        "CORE-T04"
+      ],
+      "practice": "discussion_only",
+      "question_count": 16,
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T06",
+      "ru": "SQL, PostgreSQL и проверка данных",
+      "en": "SQL, PostgreSQL and data validation",
+      "legacy_plan_ids": [
+        "C04"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T06-S1",
+          "ru": "Выборка"
+        },
+        {
+          "id": "CORE-T06-S2",
+          "ru": "JOIN"
+        },
+        {
+          "id": "CORE-T06-S3",
+          "ru": "Агрегация"
+        },
+        {
+          "id": "CORE-T06-S4",
+          "ru": "Изменение данных"
+        },
+        {
+          "id": "CORE-T06-S5",
+          "ru": "Схема"
+        },
+        {
+          "id": "CORE-T06-S6",
+          "ru": "Транзакции"
+        },
+        {
+          "id": "CORE-T06-S7",
+          "ru": "Производительность"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T02"
+      ],
+      "practice": "deterministic_sql",
+      "question_count": 16,
+      "source_ids": [
+        "CORE-S07",
+        "CORE-S08",
+        "CORE-S09"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T07",
+      "ru": "Архитектура и асинхронные интеграции",
+      "en": "Architecture and asynchronous integrations",
+      "legacy_plan_ids": [
+        "C03"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T07-S1",
+          "ru": "Границы системы"
+        },
+        {
+          "id": "CORE-T07-S2",
+          "ru": "Доставка сообщений"
+        },
+        {
+          "id": "CORE-T07-S3",
+          "ru": "Согласованность"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T05",
+        "CORE-T06"
+      ],
+      "practice": "discussion_only",
+      "question_count": 8,
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-S14"
+      ],
+      "level": "deeper"
+    },
+    {
+      "id": "CORE-T08",
+      "ru": "Git и совместная работа с кодом",
+      "en": "Git and collaborative development",
+      "legacy_plan_ids": [
+        "C09"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T08-S1",
+          "ru": "Рабочее дерево и индекс"
+        },
+        {
+          "id": "CORE-T08-S2",
+          "ru": "Ветки и интеграция"
+        },
+        {
+          "id": "CORE-T08-S3",
+          "ru": "Восстановление"
+        },
+        {
+          "id": "CORE-T08-S4",
+          "ru": "Командная работа"
+        }
+      ],
+      "prerequisites": [],
+      "practice": "deterministic_git",
+      "question_count": 10,
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-S13"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T09",
+      "ru": "Linux, Docker и тестовое окружение",
+      "en": "Linux, Docker and test environments",
+      "legacy_plan_ids": [
+        "C09"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T09-S1",
+          "ru": "Linux и процессы"
+        },
+        {
+          "id": "CORE-T09-S2",
+          "ru": "Контейнеры"
+        },
+        {
+          "id": "CORE-T09-S3",
+          "ru": "Готовность окружения"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T04"
+      ],
+      "practice": "discussion_only",
+      "question_count": 8,
+      "source_ids": [
+        "CORE-S13",
+        "CORE-S15",
+        "CORE-S01"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T10",
+      "ru": "CI/CD, диагностика и надёжность проверок",
+      "en": "CI/CD, diagnosis and trustworthy checks",
+      "legacy_plan_ids": [
+        "C09"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T10-S1",
+          "ru": "Pipeline"
+        },
+        {
+          "id": "CORE-T10-S2",
+          "ru": "Диагностика"
+        },
+        {
+          "id": "CORE-T10-S3",
+          "ru": "Доверие к проверкам"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T08",
+        "CORE-T09"
+      ],
+      "practice": "discussion_only",
+      "question_count": 10,
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T11",
+      "ru": "Производительность, безопасность и доступность",
+      "en": "Performance, security and accessibility",
+      "legacy_plan_ids": [
+        "C01",
+        "C03",
+        "C09"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T11-S1",
+          "ru": "Производительность"
+        },
+        {
+          "id": "CORE-T11-S2",
+          "ru": "Защитные проверки"
+        },
+        {
+          "id": "CORE-T11-S3",
+          "ru": "Доступность"
+        },
+        {
+          "id": "CORE-T11-S4",
+          "ru": "Совместимость и локализация"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T04",
+        "CORE-T05"
+      ],
+      "practice": "discussion_only",
+      "question_count": 10,
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "level": "core"
+    },
+    {
+      "id": "CORE-T12",
+      "ru": "Стратегия, рабочие ситуации и разговор на интервью",
+      "en": "Strategy, workplace scenarios and interview discussion",
+      "legacy_plan_ids": [
+        "C01",
+        "C02",
+        "C09"
+      ],
+      "subtopics": [
+        {
+          "id": "CORE-T12-S1",
+          "ru": "Решения по риску"
+        },
+        {
+          "id": "CORE-T12-S2",
+          "ru": "Взаимодействие и опыт"
+        }
+      ],
+      "prerequisites": [
+        "CORE-T01",
+        "CORE-T02",
+        "CORE-T03",
+        "CORE-T05",
+        "CORE-T10"
+      ],
+      "practice": "discussion_only",
+      "question_count": 8,
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "level": "core"
+    }
+  ],
+  "questions": [
+    {
+      "id": "CORE-Q001",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S1",
+      "ru": "Как объяснить ценность тестирования, если успешные проверки не доказывают отсутствие дефектов?",
+      "en": "How would you explain the value of testing when passing checks cannot prove the absence of defects?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q002",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S1",
+      "ru": "Чем различаются обеспечение качества, контроль качества и выполнение тестов на одном примере продукта?",
+      "en": "Using one product example, how do quality assurance, quality control and test execution differ?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q003",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S1",
+      "ru": "Когда проверка требований или кода полезнее запуска приложения?",
+      "en": "When would reviewing requirements or code be more useful than running the application?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q004",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S2",
+      "ru": "Какие результаты работы QA нужны от обсуждения идеи до сопровождения выпущенной функции?",
+      "en": "What should QA contribute from discussing an idea through maintaining the released feature?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q005",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S2",
+      "ru": "Как меняется тестирование при последовательной разработке и коротких итерациях?",
+      "en": "How does testing change between sequential development and short iterations?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q006",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S2",
+      "ru": "Как QA участвует в уточнении backlog, планировании и ретроспективе?",
+      "en": "How can QA contribute to backlog refinement, planning and a retrospective?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q007",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S3",
+      "ru": "Как распределить проверки между компонентным, интеграционным, системным и приёмочным уровнями?",
+      "en": "How would you distribute checks across component, integration, system and acceptance levels?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q008",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S3",
+      "ru": "Как разделить функциональные проверки и проверки характеристик качества одной функции?",
+      "en": "How would you distinguish functional checks from quality-characteristic checks for the same feature?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S02",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q009",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S3",
+      "ru": "Как выбрать проверки новой сборки, исправленного дефекта и затронутых соседних функций?",
+      "en": "How would you choose checks for a new build, a fixed defect and potentially affected neighbouring features?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S04",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q010",
+      "topic_id": "CORE-T01",
+      "subtopic_id": "CORE-T01-S2",
+      "ru": "Какие условия нужны, чтобы начать тестирование, и как объяснить решение его завершить?",
+      "en": "What conditions should allow testing to start, and how would you justify stopping it?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S13",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q011",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S1",
+      "ru": "По каким признакам требование нельзя однозначно проверить?",
+      "en": "What makes a requirement impossible to verify unambiguously?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q012",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S1",
+      "ru": "Какие вопросы вы зададите к требованию «страница должна быстро загружаться»?",
+      "en": "What would you clarify about a requirement saying that a page must load quickly?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q013",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S1",
+      "ru": "Как записать критерии приёмки, чтобы команда одинаково понимала ожидаемый результат?",
+      "en": "How would you write acceptance criteria so the team shares the same expected result?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q014",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S1",
+      "ru": "Откуда взять ожидаемый результат, если документация противоречит поведению продукта?",
+      "en": "How would you determine the expected result when documentation contradicts the product?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q015",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Как выделить классы эквивалентности для поля с допустимыми и недопустимыми значениями?",
+      "en": "How would you partition valid and invalid inputs into equivalence classes?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q016",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Поле принимает целые числа от 1 до 100 включительно: какие границы и соседние значения нужно проверить?",
+      "en": "A field accepts integers from 1 through 100: which boundaries and neighbouring values would you check?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q017",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Когда таблица решений полезнее перечня независимых проверок?",
+      "en": "When is a decision table more useful than a list of independent checks?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q018",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Как протестировать переходы заказа между состояниями, включая запрещённые переходы?",
+      "en": "How would you test order-state transitions, including transitions that must be rejected?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q019",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Какие риски останутся после pairwise-покрытия комбинаций?",
+      "en": "Which risks remain after achieving pairwise combination coverage?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q020",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Как различаются покрытие операторов, ветвей и требований?",
+      "en": "How do statement, branch and requirements coverage differ?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q021",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Как организовать исследовательскую сессию с целью, заметками и проверяемым итогом?",
+      "en": "How would you structure an exploratory session with a goal, notes and a reviewable outcome?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q022",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S2",
+      "ru": "Как совместить позитивные, негативные проверки и предположения о типичных ошибках?",
+      "en": "How would you combine positive checks, negative checks and error-based test ideas?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q023",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S3",
+      "ru": "Какие проверки выбрать первыми, если времени хватает только на небольшую часть набора?",
+      "en": "Which checks would you run first if time allows only a small portion of the suite?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q024",
+      "topic_id": "CORE-T02",
+      "subtopic_id": "CORE-T02-S3",
+      "ru": "Как показать связь требований, рисков и тестов и найти непокрытые области?",
+      "en": "How would you connect requirements, risks and tests to identify coverage gaps?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S02",
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q025",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S1",
+      "ru": "Когда достаточно чек-листа, а когда нужен подробный тест-кейс?",
+      "en": "When is a checklist sufficient, and when is a detailed test case necessary?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S01",
+        "CORE-S06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q026",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S1",
+      "ru": "Как отличаются тест-план и стратегия тестирования по назначению и содержанию?",
+      "en": "How do a test plan and a test strategy differ in purpose and content?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S13",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q027",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S1",
+      "ru": "Как подготовить повторяемые тестовые данные без персональных данных пользователей?",
+      "en": "How would you prepare repeatable test data without using users' personal data?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q028",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S2",
+      "ru": "Что включить в баг-репорт, чтобы другой человек воспроизвёл проблему и оценил её влияние?",
+      "en": "What should a bug report contain so another person can reproduce the issue and assess its impact?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S01",
+        "CORE-S06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q029",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S2",
+      "ru": "Когда серьёзность дефекта и приоритет исправления могут различаться?",
+      "en": "When can a defect's severity differ from its fix priority?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S01",
+        "CORE-S06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q030",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S2",
+      "ru": "Как действовать, если разработчик не воспроизводит дефект в своём окружении?",
+      "en": "What would you do when a developer cannot reproduce a defect in their environment?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S01",
+        "CORE-S06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q031",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S2",
+      "ru": "Расскажите о найденной вами сложной ошибке: как вы сузили причину и подтвердили исправление?",
+      "en": "Describe a difficult bug you found: how did you narrow down the cause and verify the fix?",
+      "kind": "experience",
+      "level": "core",
+      "source_ids": [
+        "CORE-S06",
+        "CORE-S03"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q032",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S3",
+      "ru": "Что можно и чего нельзя заключить из числа найденных дефектов или процента успешных тестов?",
+      "en": "What can and cannot be inferred from defect counts or a test pass rate?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S01",
+        "CORE-S06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q033",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S3",
+      "ru": "Как описать готовность релиза, оставшиеся риски и непроверенные области в кратком отчёте?",
+      "en": "How would you summarise release readiness, remaining risks and untested areas?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-N01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q034",
+      "topic_id": "CORE-T03",
+      "subtopic_id": "CORE-T03-S3",
+      "ru": "Как использовать данные о дефектах в production для улучшения тестирования, а не для оценки людей?",
+      "en": "How would you use production-defect data to improve testing rather than rank individuals?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-S06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q035",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S1",
+      "ru": "Какие этапы проходит запрос от ввода адреса в браузере до отображения страницы?",
+      "en": "What happens between entering a URL in the browser and seeing the page?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13",
+        "CORE-N02"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q036",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S1",
+      "ru": "Как различить ошибку DNS, отказ соединения, timeout и HTTP-ошибку?",
+      "en": "How would you distinguish DNS failure, connection refusal, a timeout and an HTTP error?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13",
+        "CORE-N02"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q037",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S1",
+      "ru": "Чем отличаются роли TCP и UDP, и почему QA полезно понимать это различие?",
+      "en": "How do TCP and UDP differ in purpose, and why does that matter to a tester?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q038",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S2",
+      "ru": "Из чего состоит HTTP-запрос и какие части ответа полезны при диагностике?",
+      "en": "What makes up an HTTP request, and which response components help diagnosis?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13",
+        "CORE-N02"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q039",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S2",
+      "ru": "Какие различия между GET, POST, PUT, PATCH и DELETE важны для тестирования?",
+      "en": "Which differences between GET, POST, PUT, PATCH and DELETE matter for testing?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-N03"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q040",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S2",
+      "ru": "Что означает идемпотентность и почему повтор DELETE может вернуть другой статус, сохранив это свойство?",
+      "en": "What does idempotency mean, and why can repeated DELETE requests return different statuses while preserving it?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-N03"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q041",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S2",
+      "ru": "Как отличить смысл 400, 401, 403, 404, 409 и 500 от конкретных правил API продукта?",
+      "en": "How would you distinguish the meanings of 400, 401, 403, 404, 409 and 500 from an application's API rules?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N04"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q042",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S3",
+      "ru": "Чем cookies, localStorage и sessionStorage отличаются по времени жизни и передаче серверу?",
+      "en": "How do cookies, localStorage and sessionStorage differ in lifetime and transmission to the server?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q043",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S3",
+      "ru": "Какие риски и проверки связаны с атрибутами cookie Secure, HttpOnly и SameSite?",
+      "en": "What risks and checks relate to the Secure, HttpOnly and SameSite cookie attributes?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N06"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q044",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S3",
+      "ru": "Почему запрос может работать в API-клиенте, но блокироваться браузером из-за CORS?",
+      "en": "Why might a request work in an API client but be blocked by CORS in a browser?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q045",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S3",
+      "ru": "Как через DevTools отделить ошибку интерфейса от неудачного запроса или неверных данных ответа?",
+      "en": "How would you use DevTools to distinguish a UI problem from a failed request or incorrect response data?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13",
+        "CORE-N02"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q046",
+      "topic_id": "CORE-T04",
+      "subtopic_id": "CORE-T04-S3",
+      "ru": "Как проверить влияние кэша, reload и Back/Forward на актуальность данных страницы?",
+      "en": "How would you test how caching, reload and Back/Forward affect a page's data freshness?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13",
+        "CORE-N02"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q047",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S1",
+      "ru": "Как определить границы API-проверки и выбрать между компонентной, интеграционной и сквозной проверкой?",
+      "en": "How would you define an API check's scope and choose component, integration or end-to-end testing?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q048",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S1",
+      "ru": "Какие различия REST, SOAP и GraphQL влияют на план проверок?",
+      "en": "Which differences between REST, SOAP and GraphQL affect the test plan?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q049",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S1",
+      "ru": "Что нужно проверить помимо успешного статуса и соответствия JSON-схеме?",
+      "en": "What should be checked beyond a successful status and a matching JSON schema?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q050",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S1",
+      "ru": "Как проверить совместимость клиента после изменения версии API?",
+      "en": "How would you test client compatibility after an API version change?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q051",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S2",
+      "ru": "Как различать отсутствующее поле, null, пустую строку, неверный тип и лишнее поле?",
+      "en": "How would you distinguish an omitted field, null, an empty string, a wrong type and an extra field?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q052",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S2",
+      "ru": "Как проверять пагинацию, сортировку и фильтры при изменяющемся наборе данных?",
+      "en": "How would you test pagination, sorting and filtering while the underlying data changes?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q053",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S2",
+      "ru": "Как подготовить данные и зависимости так, чтобы API-тесты не зависели от порядка запуска?",
+      "en": "How would you prepare data and dependencies so API tests do not depend on execution order?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S13",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q054",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S3",
+      "ru": "Чем аутентификация отличается от авторизации на примере API с несколькими ролями?",
+      "en": "How do authentication and authorisation differ in a multi-role API?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q055",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S3",
+      "ru": "Как проверить, что пользователь не читает и не меняет чужую запись, даже зная её ID?",
+      "en": "How would you verify that a user cannot read or modify another user's record despite knowing its ID?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q056",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S3",
+      "ru": "Что проверить при входе, истечении сессии, выходе и повторном предъявлении старой cookie?",
+      "en": "What would you check for login, session expiry, logout and reuse of an old cookie?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-N06",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q057",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S3",
+      "ru": "Какие проверки нужны для изменяющего запроса с cookie-сессией при отсутствии или неверном CSRF-токене?",
+      "en": "Which checks are needed for a state-changing cookie-session request with a missing or invalid CSRF token?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q058",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S4",
+      "ru": "Как проверить повтор создания записи после потери ответа, чтобы не получить дубликат?",
+      "en": "How would you test retrying record creation after a lost response without creating duplicates?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-N03"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q059",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S4",
+      "ru": "Как тестировать rate limit и восстановление после его срабатывания без перегрузки чужого сервиса?",
+      "en": "How would you test rate limiting and recovery without overloading a third-party service?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q060",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S4",
+      "ru": "Как проверить API, если внешний поставщик иногда недоступен или возвращает неожиданный ответ?",
+      "en": "How would you test an API when an external provider sometimes fails or returns an unexpected response?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q061",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S4",
+      "ru": "Какие проверки нужны при одновременном изменении одной записи двумя клиентами?",
+      "en": "Which checks are needed when two clients update the same record concurrently?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-N12"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q062",
+      "topic_id": "CORE-T05",
+      "subtopic_id": "CORE-T05-S4",
+      "ru": "Как убедиться, что ошибка API не раскрывает секреты, внутреннюю структуру или чужие данные?",
+      "en": "How would you verify that an API error reveals no secrets, internal details or other users' data?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q063",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S1",
+      "ru": "Как выбрать строки по нескольким условиям и избежать ошибок при сочетании AND, OR и скобок?",
+      "en": "How would you filter rows using multiple conditions without precedence mistakes involving AND, OR and parentheses?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S07",
+        "CORE-S08",
+        "CORE-S09"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q064",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S1",
+      "ru": "Как NULL влияет на сравнение, фильтрацию и подсчёт значений?",
+      "en": "How does NULL affect comparisons, filtering and counting?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S07",
+        "CORE-S08",
+        "CORE-S09"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q065",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S1",
+      "ru": "Почему LIMIT без определённого ORDER BY не подходит для задачи с единственным ожидаемым результатом?",
+      "en": "Why is LIMIT without a defined ORDER BY unsuitable for a task requiring one expected result?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S07"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q066",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S1",
+      "ru": "Как найти повторяющиеся значения и чем DISTINCT отличается от устранения причины дублей?",
+      "en": "How would you find duplicate values, and how does DISTINCT differ from fixing their cause?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S07",
+        "CORE-S08",
+        "CORE-S09"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q067",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S2",
+      "ru": "Какие строки сохраняют INNER JOIN и LEFT JOIN при отсутствии соответствия справа?",
+      "en": "Which rows do INNER JOIN and LEFT JOIN preserve when the right-hand table has no match?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S07",
+        "CORE-S09",
+        "CORE-N07"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q068",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S2",
+      "ru": "Почему соединение один-ко-многим увеличивает число строк и искажает неосторожно рассчитанную сумму?",
+      "en": "Why can a one-to-many join increase row counts and distort a carelessly calculated sum?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S08",
+        "CORE-N07"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q069",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S2",
+      "ru": "Как найти записи без связанной записи и не превратить LEFT JOIN в INNER JOIN условием WHERE?",
+      "en": "How would you find unmatched records without accidentally turning a LEFT JOIN into an INNER JOIN through WHERE?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S08",
+        "CORE-S09",
+        "CORE-N07"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q070",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S3",
+      "ru": "На каком этапе применяются WHERE и HAVING и когда нужен GROUP BY?",
+      "en": "At what stages do WHERE and HAVING apply, and when is GROUP BY needed?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S08",
+        "CORE-S09",
+        "CORE-N08"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q071",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S3",
+      "ru": "Как выбрать последнюю запись для каждой сущности, если время может совпадать?",
+      "en": "How would you select the latest record per entity when timestamps can tie?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S08"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q072",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S4",
+      "ru": "Как безопасно проверить UPDATE или DELETE, не затронув посторонние строки?",
+      "en": "How would you safely verify an UPDATE or DELETE without affecting unrelated rows?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S07",
+        "CORE-N09"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q073",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S4",
+      "ru": "Чем DELETE, TRUNCATE и DROP различаются в PostgreSQL, включая откат и связанные ограничения?",
+      "en": "How do DELETE, TRUNCATE and DROP differ in PostgreSQL, including rollback and related constraints?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S08",
+        "CORE-S13",
+        "CORE-N11"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q074",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S5",
+      "ru": "Как PRIMARY KEY, FOREIGN KEY, UNIQUE и CHECK защищают данные и какие отказы нужно проверять?",
+      "en": "How do PRIMARY KEY, FOREIGN KEY, UNIQUE and CHECK protect data, and which rejections should be tested?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S08",
+        "CORE-S09",
+        "CORE-N10"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q075",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S5",
+      "ru": "Как проверить миграцию схемы, сохранив старые данные и совместимость приложения?",
+      "en": "How would you verify a schema migration while preserving existing data and application compatibility?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S09",
+        "CORE-N10"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q076",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S6",
+      "ru": "Как проверить атомарность операции, которая изменяет несколько связанных записей?",
+      "en": "How would you verify atomicity for an operation changing several related records?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S09",
+        "CORE-N09"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q077",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S6",
+      "ru": "Как воспроизвести конкурентное изменение в двух транзакциях и проверить ожидаемое поведение изоляции?",
+      "en": "How would you reproduce a concurrent update in two transactions and verify the expected isolation behaviour?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S09",
+        "CORE-N12"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q078",
+      "topic_id": "CORE-T06",
+      "subtopic_id": "CORE-T06-S7",
+      "ru": "Когда индекс помогает запросу, когда создаёт издержки и что стоит смотреть в плане выполнения?",
+      "en": "When does an index help a query, when does it add overhead, and what should an execution plan reveal?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S09",
+        "CORE-N13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q079",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S1",
+      "ru": "Как архитектура монолита и микросервисов меняет границы интеграционных проверок?",
+      "en": "How do monolithic and microservice architectures change integration-test boundaries?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-S14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q080",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S1",
+      "ru": "Что теряется, когда все внешние зависимости заменены mocks, и чем это компенсировать?",
+      "en": "What is lost when all external dependencies are mocked, and how would you compensate?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-S14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q081",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S2",
+      "ru": "Чем ответ на синхронный запрос отличается от подтверждения приёма асинхронной задачи?",
+      "en": "How does a synchronous response differ from acknowledgement that an asynchronous job was accepted?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S14",
+        "CORE-N20"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q082",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S2",
+      "ru": "Как проверить повторную доставку сообщения и отсутствие повторного бизнес-действия?",
+      "en": "How would you test message redelivery without a duplicate business action?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-N20"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q083",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S2",
+      "ru": "Что проверить, если consumer завершился между записью результата и подтверждением сообщения?",
+      "en": "What would you test if a consumer stopped between saving a result and acknowledging the message?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-N20"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q084",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S3",
+      "ru": "Как проверять eventual consistency без произвольного sleep и бесконечного ожидания?",
+      "en": "How would you test eventual consistency without arbitrary sleeps or unbounded waits?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-S14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q085",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S3",
+      "ru": "Как проверить обработку сообщений, пришедших в ином порядке или с несовместимой схемой?",
+      "en": "How would you test out-of-order messages or messages with an incompatible schema?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-S14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q086",
+      "topic_id": "CORE-T07",
+      "subtopic_id": "CORE-T07-S3",
+      "ru": "Какие сведения помогут проследить одну операцию через API, очередь и несколько сервисов?",
+      "en": "What information would help trace one operation through an API, a queue and multiple services?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S03",
+        "CORE-S14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q087",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S1",
+      "ru": "Как различаются рабочее дерево, индекс и последний commit при подготовке изменения?",
+      "en": "How do the working tree, index and last commit differ while preparing a change?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-N14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q088",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S1",
+      "ru": "Почему файл, добавленный в .gitignore, может продолжить отслеживаться?",
+      "en": "Why can a file remain tracked after being added to .gitignore?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q089",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S1",
+      "ru": "Как проверить, что в commit попали только нужные изменения, а не весь локальный файл?",
+      "en": "How would you verify that a commit contains only the intended changes rather than the whole local file?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S12",
+        "CORE-N14"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q090",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S2",
+      "ru": "Чем fetch отличается от pull и что стоит проверить до интеграции удалённых изменений?",
+      "en": "How does fetch differ from pull, and what should be checked before integrating remote changes?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q091",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S2",
+      "ru": "Как merge и rebase по-разному влияют на историю и работу с общей веткой?",
+      "en": "How do merge and rebase affect history and collaboration on a shared branch?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q092",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S2",
+      "ru": "Как разрешить конфликт, сохранив смысл обеих правок и подтвердив работоспособность результата?",
+      "en": "How would you resolve a conflict while preserving both changes' intent and verifying the result?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-N15"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q093",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S3",
+      "ru": "Как отменить уже опубликованное изменение, не переписывая историю других участников?",
+      "en": "How would you undo a published change without rewriting other contributors' history?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q094",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S3",
+      "ru": "Как выбрать между restore, reset и revert, чтобы сохранить нужные локальные изменения?",
+      "en": "How would you choose between restore, reset and revert while preserving required local changes?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S12",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q095",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S4",
+      "ru": "Что проверить в pull request автотестов помимо того, что тесты проходят?",
+      "en": "What would you review in a test-automation pull request beyond whether the tests pass?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S12",
+        "CORE-S10"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q096",
+      "topic_id": "CORE-T08",
+      "subtopic_id": "CORE-T08-S4",
+      "ru": "Как использовать историю и bisect, чтобы найти изменение, после которого появилась регрессия?",
+      "en": "How would you use history and bisect to locate the change that introduced a regression?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S11",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q097",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S1",
+      "ru": "Как найти нужные строки в большом логе, сохранив соседний контекст и время события?",
+      "en": "How would you locate relevant lines in a large log while retaining surrounding context and event times?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-S03"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q098",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S1",
+      "ru": "Как проверить, запущен ли процесс, и выяснить, кто слушает нужный порт?",
+      "en": "How would you check whether a process is running and identify what is listening on a required port?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-N21"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q099",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S1",
+      "ru": "Как права на файлы, рабочая директория и переменные окружения могут сломать один и тот же запуск?",
+      "en": "How can file permissions, the working directory and environment variables make the same command fail?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q100",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S2",
+      "ru": "Чем образ отличается от контейнера и почему контейнер не равен полноценной виртуальной машине?",
+      "en": "How does an image differ from a container, and why is a container not a full virtual machine?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S13",
+        "CORE-S15",
+        "CORE-S01"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q101",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S2",
+      "ru": "Чем порт внутри контейнера отличается от опубликованного порта на хосте?",
+      "en": "How does a container's internal port differ from a published host port?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S15",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q102",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S2",
+      "ru": "Как проверить сохранность данных после перезапуска или замены контейнера без удаления тома?",
+      "en": "How would you verify data persistence after restarting or replacing a container without deleting its volume?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S15",
+        "CORE-N17"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q103",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S3",
+      "ru": "Почему запущенный контейнер БД ещё не означает готовность принимать запросы?",
+      "en": "Why does a running database container not necessarily mean it is ready to accept requests?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S15",
+        "CORE-N16"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q104",
+      "topic_id": "CORE-T09",
+      "subtopic_id": "CORE-T09-S3",
+      "ru": "Что зафиксировать, чтобы другой человек воспроизвёл тестовое окружение без ваших локальных секретов?",
+      "en": "What would you record so someone else can reproduce the test environment without your local secrets?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S15"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q105",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S1",
+      "ru": "Чем непрерывная интеграция отличается от непрерывной доставки и автоматического deployment?",
+      "en": "How does continuous integration differ from continuous delivery and automatic deployment?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q106",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S1",
+      "ru": "В каком порядке запускать быстрые проверки, API и E2E, чтобы быстро получать полезную обратную связь?",
+      "en": "How would you order fast checks, API tests and E2E tests to get useful feedback quickly?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q107",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S1",
+      "ru": "Как фиксировать версии зависимостей и разделять настройки окружений без секретов в репозитории?",
+      "en": "How would you pin dependencies and separate environment configuration without repository secrets?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q108",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S2",
+      "ru": "Тест проходит локально и падает только в CI: какие гипотезы проверить первыми?",
+      "en": "A test passes locally but fails in CI: which hypotheses would you investigate first?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q109",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S2",
+      "ru": "Как отличить дефект продукта, ошибку теста и сбой инфраструктуры по доступным данным?",
+      "en": "How would you distinguish a product defect, a test defect and an infrastructure failure using available evidence?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q110",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S2",
+      "ru": "Когда повторный запуск полезен для диагностики, а когда скрывает flaky-тест?",
+      "en": "When is a rerun useful for diagnosis, and when does it conceal a flaky test?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q111",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S2",
+      "ru": "Как расследовать timeout, если неизвестно, зависла установка, запуск сервиса или сам тест?",
+      "en": "How would you investigate a timeout when installation, service startup or the test itself might be stuck?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q112",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S3",
+      "ru": "Какие отчёты и артефакты сохранить для расследования, не публикуя пароли, cookies и пользовательские данные?",
+      "en": "Which reports and artifacts would you retain for diagnosis without publishing passwords, cookies or user data?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q113",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S3",
+      "ru": "Как ускорить pipeline и сохранить значимое покрытие, а не просто уменьшить число запусков?",
+      "en": "How would you speed up a pipeline while retaining meaningful coverage rather than merely running fewer tests?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q114",
+      "topic_id": "CORE-T10",
+      "subtopic_id": "CORE-T10-S3",
+      "ru": "Что делать с нестабильным тестом: как определить владельца, временные меры и критерий возвращения?",
+      "en": "How would you manage an unstable test, including ownership, temporary measures and reinstatement criteria?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S10",
+        "CORE-S03",
+        "CORE-S13"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q115",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S1",
+      "ru": "Какие разные цели у нагрузочного, стрессового и длительного тестирования?",
+      "en": "What different goals do load, stress and endurance testing address?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q116",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S1",
+      "ru": "Какие требования, профиль нагрузки и данные нужны до запуска performance-проверки?",
+      "en": "Which requirements, workload model and data are needed before a performance test?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q117",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S1",
+      "ru": "Почему среднего времени ответа недостаточно и что добавляют перцентили, throughput и доля ошибок?",
+      "en": "Why is average response time insufficient, and what do percentiles, throughput and error rate add?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S04",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q118",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S1",
+      "ru": "Как отделить узкое место продукта от ограничений генератора нагрузки или тестового стенда?",
+      "en": "How would you distinguish a product bottleneck from limitations of the load generator or test environment?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S04"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q119",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S2",
+      "ru": "Как выбрать базовые проверки доступа и утечек данных, не превращая QA-приёмку в полноценный pentest?",
+      "en": "How would you select basic access-control and data-exposure checks without treating QA acceptance as a full penetration test?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q120",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S2",
+      "ru": "Как объяснить различия XSS, CSRF и SQL injection и какие защитные свойства продукта проверять?",
+      "en": "How would you explain the differences between XSS, CSRF and SQL injection and identify defensive properties to verify?",
+      "kind": "concept",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S09",
+        "CORE-N19"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q121",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S3",
+      "ru": "Как вручную проверить клавиатуру, видимый фокус, подписи полей и сообщения ошибок?",
+      "en": "How would you manually check keyboard access, visible focus, field labels and error messages?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S05",
+        "CORE-N18"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q122",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S3",
+      "ru": "Почему достаточный контраст и успешный автоматический аудит ещё не доказывают полную доступность?",
+      "en": "Why do sufficient contrast and a passing automated audit still not prove complete accessibility?",
+      "kind": "concept",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-N18"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q123",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S4",
+      "ru": "Как выбрать браузеры и размеры экрана по риску и отличить viewport от настоящего мобильного устройства?",
+      "en": "How would you select browsers and screen sizes by risk and distinguish a viewport from a real mobile device?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q124",
+      "topic_id": "CORE-T11",
+      "subtopic_id": "CORE-T11-S4",
+      "ru": "Что проверить при RU/EN-переключении помимо перевода слов: даты, числа, длину текста и сохранение состояния?",
+      "en": "Beyond translated words, what should RU/EN switching checks cover, such as dates, numbers, text length and state preservation?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S01",
+        "CORE-S04"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q125",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S1",
+      "ru": "Как начать проверять незнакомый продукт без документации и не выдать предположения за требования?",
+      "en": "How would you start testing an unfamiliar undocumented product without presenting assumptions as requirements?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q126",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S1",
+      "ru": "Что перепроверить, если после завершённой регрессии в релиз добавили небольшую правку?",
+      "en": "What would you recheck if a small change was added after the release regression had finished?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q127",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S1",
+      "ru": "Как представить варианты выпуска с известным дефектом, его исправления или переноса релиза?",
+      "en": "How would you present the options of shipping with a known defect, fixing it or delaying the release?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q128",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S1",
+      "ru": "Как составить первую стратегию проверок для сервиса с API, БД и внешней интеграцией?",
+      "en": "How would you outline an initial test strategy for a service with an API, database and external integration?",
+      "kind": "scenario",
+      "level": "deeper",
+      "source_ids": [
+        "CORE-S14",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q129",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S2",
+      "ru": "Как обсуждать спор об ожидаемом поведении с разработчиком и владельцем продукта?",
+      "en": "How would you resolve disagreement about expected behaviour with a developer and product owner?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q130",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S2",
+      "ru": "Как объяснить нетехническому участнику влияние ошибки и степень уверенности в выводах?",
+      "en": "How would you explain a defect's impact and your confidence in the findings to a nontechnical stakeholder?",
+      "kind": "scenario",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q131",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S2",
+      "ru": "Расскажите о решении в тестировании, которое оказалось неудачным: что вы изменили после этого?",
+      "en": "Describe a testing decision that did not work out and what you changed afterwards.",
+      "kind": "experience",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    },
+    {
+      "id": "CORE-Q132",
+      "topic_id": "CORE-T12",
+      "subtopic_id": "CORE-T12-S2",
+      "ru": "Какие вопросы о продукте, процессе и ответственности QA вы зададите интервьюеру?",
+      "en": "What would you ask an interviewer about the product, workflow and QA responsibilities?",
+      "kind": "experience",
+      "level": "core",
+      "source_ids": [
+        "CORE-S03",
+        "CORE-S06",
+        "CORE-S05"
+      ],
+      "source_support": "topic_observed",
+      "wording": "original_synthesis",
+      "note": "Ссылки подтверждают наблюдаемую тему. Формулировка составлена для проекта; её дословное присутствие в источнике не заявлено."
+    }
+  ],
+  "sources": [
+    {
+      "id": "CORE-S01",
+      "language": "ru",
+      "type": "interview_list",
+      "title": "Собеседование QA-инженера в 2026: От HR до оффера",
+      "url": "https://habr.com/ru/articles/1007736/",
+      "read_locator": "body: testing/nonfunctional 418–527; API/network/HTTP 527–737; architecture/SQL/mobile 672–889",
+      "caution": "Широкая авторская подборка. Заявления о частоте не подтверждены. Java/Selenium и другие стеки исключены.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S02",
+      "language": "ru",
+      "type": "interviewer_account",
+      "title": "Как проходит интервью с QA-инженерами в Тинькофф",
+      "url": "https://habr.com/ru/companies/tbank/articles/686996/",
+      "read_locator": "34–67: направления QA, теория, тест-дизайн, функциональные/нефункциональные проверки и простой код",
+      "caution": "Исторический рассказ интервьюера 2022 года, не актуальная политика найма компании.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S03",
+      "language": "ru",
+      "type": "candidate_account",
+      "title": "Как я проходил собеседования на QA-инженера в разных компаниях и что на них обычно спрашивали",
+      "url": "https://habr.com/ru/companies/yoomoney/articles/812705/",
+      "read_locator": "34–74: личный опыт, SQL/брокеры, нет документации, поздняя правка, релиз с дефектами, логи",
+      "caution": "Субъективный опыт кандидата 2024 года; не репрезентативная статистика.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S04",
+      "language": "en",
+      "type": "interview_list",
+      "title": "100+ Software Testing Interview Questions and Answers",
+      "url": "https://www.softwaretestinghelp.com/software-testing-interview-questions/",
+      "read_locator": "169–228: performance/sanity/web/black-white box/no docs; 537 и 631–639: nonfunctional/retest/regression",
+      "caution": "Учебная подборка. Устаревшие инструменты исключены, спорные определения не используются как норма.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S05",
+      "language": "en",
+      "type": "interview_list",
+      "title": "Software Testing Interview Questions and Answers",
+      "url": "https://www.geeksforgeeks.org/software-testing/software-testing-interview-questions/",
+      "read_locator": "30–83: SDLC/STLC/levels/bug/case; 251–355: strategy/risk/metrics/bug report/nonfunctional",
+      "caution": "Учебная подборка, классификации проверяются отдельно; не сведения о частоте реальных интервью.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S06",
+      "language": "en",
+      "type": "community",
+      "title": "Tips for interviewing testers",
+      "url": "https://club.ministryoftesting.com/t/tips-for-interviewing-testers/10587",
+      "read_locator": "7–66: обсуждение интервью, рассказ о найденном дефекте и дальнейшие вопросы",
+      "caution": "Форум 2017 года; не технический стандарт. Бытовые icebreakers исключены.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S07",
+      "language": "ru",
+      "type": "interview_list",
+      "title": "SQL для QA: 10 задач, которые реально дают на собеседованиях",
+      "url": "https://habr.com/ru/articles/1005806/",
+      "read_locator": "46–207: SELECT/фильтры/NULL/сортировка/JOIN/агрегаты/GROUP BY",
+      "caution": "Проценты частоты не используются. Чужие данные/решения не копируются. Диаграммы множеств не объясняют дубликаты JOIN.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S08",
+      "language": "ru",
+      "type": "candidate_account",
+      "title": "Вопросы и задачи по SQL на собеседованиях 2024: готовьтесь эффективно",
+      "url": "https://habr.com/ru/articles/816537/",
+      "read_locator": "23–144: JOIN cardinality/latest row/duplicates; 146–219: JOIN/PK/WHERE-HAVING/DELETE-TRUNCATE",
+      "caution": "В ответах найдены ошибки: TRUNCATE rollback, кавычки LIKE, повтор неверного решения. Используются темы, не ответы.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S09",
+      "language": "en",
+      "type": "interview_list",
+      "title": "Top 90 SQL Interview Questions and Answers",
+      "url": "https://www.softwaretestinghelp.com/50-popular-sql-interview-questions-for-testers/",
+      "read_locator": "148–164 and 348–487: SQL/tables/JOIN/transactions/ACID/aggregates/views/privileges",
+      "caution": "Разные диалекты смешаны; FIRST/LAST и объяснения транзакций не переносить в PostgreSQL.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S10",
+      "language": "en",
+      "type": "interview_list",
+      "title": "30 Common CI/CD Interview Questions (with Answers)",
+      "url": "https://semaphore.io/blog/common-cicd-interview-questions",
+      "read_locator": "172–255: Git/branching/CI/CD/build; список вопросов про tests/flaky/coverage/оптимизацию",
+      "caution": "Подборка поставщика CI; советы не универсальны, E2E и acceptance не отождествляются.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S11",
+      "language": "ru",
+      "type": "interview_list",
+      "title": "Git: Очередной лист Вопросов и Ответов",
+      "url": "https://habr.com/ru/articles/813513/",
+      "read_locator": "38–176: index/fetch-pull/stash/rebase-merge/revert-reset/remotes/bisect",
+      "caution": "Рецепты с hard reset/force не выполнялись и не копируются. Commit-граф не односвязный список.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S12",
+      "language": "en",
+      "type": "interview_list",
+      "title": "Git Interview Questions and Answers",
+      "url": "https://www.geeksforgeeks.org/git/git-interview-questions-and-answers/",
+      "read_locator": "25–228: working tree/index/commit/.gitignore/remotes/conflicts/stash/revert-reset/reflog/HEAD",
+      "caution": "Некоторые пояснения pull/ignore/merge упрощены; уточняются по Git docs.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S13",
+      "language": "en",
+      "type": "community",
+      "title": "qa-interview-questions",
+      "url": "https://github.com/ankowals/qa-interview-questions",
+      "read_locator": "README 208–296: API/Scrum/SQL/Linux/Docker/quality/Git/automation architecture",
+      "caution": "Публичный неоценённый список. История реальных интервью неизвестна. Java и Selenium specifics исключены.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S14",
+      "language": "en",
+      "type": "interview_list",
+      "title": "API Testing Interview Questions",
+      "url": "https://blog.postman.com/api-testing-interview-questions/",
+      "read_locator": "51–104: 13 вопросов про API/types/strategy/env/errors/performance/versioning/data/dependencies",
+      "caution": "Блог поставщика; берём общие API-темы. Не добавляем JavaScript-автоматизацию.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-S15",
+      "language": "en",
+      "type": "interview_list",
+      "title": "30 Docker Interview Questions and Answers (2026)",
+      "url": "https://www.dataquest.io/blog/docker-interview-questions-and-answers/",
+      "read_locator": "189–290: Q1–10 Docker/image/container/VM/Dockerfile/Compose/ports/registry",
+      "caution": "Ориентирован на DevOps/data engineering; включение в QA является адаптацией темы, а не доказательством частоты QA-вопроса.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N01",
+      "title": "ISTQB CTFL Syllabus v4.0.1",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Chapter 4 learning objectives/4.1–4.2 (pp38–40); Chapter5 objectives/risk (pp47–52)",
+      "caution": "Это учебная программа, не банк реальных интервью; не проверяет все формулировки каталога.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N02",
+      "title": "MDN: Overview of HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Components/basic aspects/what HTTP controls/flow",
+      "caution": "Обзор, не полный HTTP-стандарт.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N03",
+      "title": "MDN: HTTP request methods",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Definitions GET/HEAD/POST/PUT/DELETE/PATCH and safe/idempotent methods",
+      "caution": "Не сводить идемпотентность к одинаковому HTTP-статусу.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N04",
+      "title": "MDN: HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "400/401/403/404/405 sections",
+      "caution": "Контракт приложения уточняет конкретные ошибки; 404 может скрывать наличие ресурса.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N05",
+      "title": "MDN: CORS",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Introduction/preflight/requests with credentials",
+      "caution": "CORS — браузерное ограничение, не замена серверной авторизации.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N06",
+      "title": "MDN: Using HTTP cookies",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Block access to cookies/Domain/Path",
+      "caution": "Secure/HttpOnly/SameSite требуют раздельного объяснения; чувствительные примеры не копируются.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N07",
+      "title": "PostgreSQL 17: Joins Between Tables",
+      "url": "https://www.postgresql.org/docs/17/tutorial-join.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "LEFT OUTER JOIN and inner join explanation",
+      "caution": "Для будущих задач обязательно задать таблицы и порядок результата.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N08",
+      "title": "PostgreSQL 17: Aggregate Functions",
+      "url": "https://www.postgresql.org/docs/17/tutorial-agg.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "aggregate/subquery/GROUP BY/WHERE vs HAVING",
+      "caution": "Диалект PostgreSQL 17; не переносить FIRST/LAST из общих подборок.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N09",
+      "title": "PostgreSQL 17: Transactions",
+      "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "3.4 all-or-nothing transaction",
+      "caution": "Не обещать одинаковое поведение DDL/sequence во всех СУБД.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N10",
+      "title": "PostgreSQL 17: Constraints",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "5.5 UNIQUE/PRIMARY KEY/FOREIGN KEY/NULLS NOT DISTINCT",
+      "caution": "UNIQUE и NULL нужно рассматривать с учётом определённого ограничения.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N11",
+      "title": "PostgreSQL 17: TRUNCATE",
+      "url": "https://www.postgresql.org/docs/17/sql-truncate.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Description/Notes: locks, identity, transaction-safe rollback",
+      "caution": "Утверждение «TRUNCATE нельзя откатить» для PostgreSQL неверно.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N12",
+      "title": "PostgreSQL 17: Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/17/transaction-iso.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Read Committed description and PostgreSQL-specific isolation notes",
+      "caution": "Нельзя слепо переносить общую SQL-таблицу аномалий в PostgreSQL.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N13",
+      "title": "PostgreSQL 17: Indexes",
+      "url": "https://www.postgresql.org/docs/17/indexes.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Chapter11 introduction: retrieval speed and overhead",
+      "caution": "Индекс не гарантирует ускорение каждого запроса.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N14",
+      "title": "Pro Git: Recording Changes to the Repository",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Tracking/staging modified files; short status",
+      "caution": "Нормативная проверка working tree/index, не интервью-источник.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N15",
+      "title": "Pro Git: Basic Branching and Merging",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Basic merge conflicts",
+      "caution": "Конфликт требует осмысленного разрешения; автоматическое выполнение команд не требуется.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N16",
+      "title": "Docker: Compose startup/shutdown order",
+      "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Control startup: running vs ready, service_healthy",
+      "caution": "Обычный depends_on сам по себе не подтверждает readiness БД.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N17",
+      "title": "Docker: Volumes",
+      "url": "https://docs.docker.com/engine/storage/volumes/",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Named and anonymous volumes; persistence after container removal",
+      "caution": "Никакие тома в этой задаче не создаются/не удаляются.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N18",
+      "title": "W3C WAI: Easy Checks — A First Review of Web Accessibility",
+      "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Intro/disclaimer/headings/contrast/keyboard focus/form field labels",
+      "caution": "Страница помечена Draft. Набор быстрых проверок не подтверждает полное соответствие WCAG.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N19",
+      "title": "OWASP API Security Top10 2023",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "API1/API2/API3 risk descriptions and resource-consumption headings",
+      "caution": "Только защитная проверка своего продукта; это не описание криптоанализа и не частота интервью.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N20",
+      "title": "RabbitMQ: Consumer Acknowledgements and Publisher Confirms",
+      "url": "https://www.rabbitmq.com/docs/confirms",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "Overview/Basics/distinction publisher confirms vs consumer acknowledgements",
+      "caution": "Не приравнивать доставку сообщения успешному бизнес-действию.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    },
+    {
+      "id": "CORE-N21",
+      "title": "Linux ps(1) manual",
+      "url": "https://man7.org/linux/man-pages/man1/ps.1.html",
+      "language": "en",
+      "type": "official_reference",
+      "read_locator": "NAME/DESCRIPTION/active process snapshot",
+      "caution": "Проверено содержание справки, команды не выполнялись.",
+      "access": "body_read",
+      "checked_at_utc": "2026-12-21"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "url": "https://www.tbank.ru/career/it/interview/qa/fullstack/",
+      "reason": "body_unavailable; search snippet не заменяет чтение страницы"
+    },
+    {
+      "url": "https://www.softwaretestinghelp.com/mobile-testing-interview-questions/",
+      "reason": "body_unavailable; не использован как корпус"
+    },
+    {
+      "url": "https://loadfocus.com/blog/performance-testing-interview-questions/",
+      "reason": "body_unavailable; не использован как корпус"
+    },
+    {
+      "url": "https://www.qable.io/knowledge-hub/interview-questions/mobile-testing",
+      "reason": "body_unavailable; не использован как корпус"
+    }
+  ],
+  "editorial_rules": [
+    "Не считать число повторов доказательством рыночной частоты или популярности.",
+    "Список собеседований и официальная документация — разные виды свидетельств.",
+    "Сохранять отдельные исторические рассказы интервьюера и кандидата; не приписывать компаниям текущие вопросы.",
+    "Нет заимствованных ответов, длинных цитат, чужих задач/датасетов или исполняемых команд.",
+    "Практика с единственным ожидаемым результатом — только для подходящих Python/SQL/Git-разделов.",
+    "Сначала статья RU/EN, затем вопросы, ответы на которые есть в соответствующем разделе.",
+    "Python 1/2 уже загружены; этот каталог не утверждает полное покрытие новых вопросов без отдельной сверки.",
+    "Нативный mobile можно обсудить как отдельную будущую ветку; текущий каталог ориентирован на Web/API QA. Автоматизация — только Python, pytest и Playwright для Python.",
+    "Приоритет core/deeper — редакторское предложение, а не утверждённое новое требование."
+  ]
+}

@@ -1,5 +1,5 @@
 from django.contrib.postgres.expressions import ArraySubquery
-from django.db.models import Exists, F, OuterRef
+from django.db.models import Exists, F, OuterRef, Q
 from django.db.models.functions import JSONObject
 
 from apps.learning.models import AssessmentMode, Topic, TopicSection, TopicStatus
@@ -40,7 +40,9 @@ def progress_after_read(mark):
 
 def user_progress(user_id):
     """One coherent projection, including partial reading and historical Draft topics."""
-    submitted = _submitted_attempts(user_id).filter(topic_id=OuterRef("pk"))
+    submitted = _submitted_attempts(user_id).filter(
+        Q(section__isnull=True, topic_id=OuterRef("pk")) | Q(section__topic_id=OuterRef("pk"))
+    )
     legacy = TopicProgress.objects.filter(user_id=user_id, topic_id=OuterRef("pk"))
     marks = TopicSectionProgress.objects.filter(user_id=user_id, section__topic_id=OuterRef("pk"))
     passed = Attempt.objects.filter(user_id=user_id, section_id=OuterRef("pk"), status=AttemptStatus.SUBMITTED).annotate(

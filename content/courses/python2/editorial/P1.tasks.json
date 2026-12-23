@@ -1,0 +1,168 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P1",
+  "python_version": "3.14",
+  "tasks": [
+    {
+      "id": "P1-T01",
+      "coverage_ids": [
+        "C03"
+      ],
+      "prompt": {
+        "ru": "Определите единственный вывод двух таблиц после изменения одной ячейки.",
+        "en": "Determine the exact output of the two tables after one cell is changed."
+      },
+      "code": "shared = [[\"new\"]] * 2\nseparate = [[\"new\"] for _ in range(2)]\nshared[0].append(\"done\")\nseparate[0].append(\"done\")\nprint(shared)\nprint(separate)\n",
+      "expected_stdout": "[['new', 'done'], ['new', 'done']]\n[['new', 'done'], ['new']]\n",
+      "expected_answer": "[['new', 'done'], ['new', 'done']]\n[['new', 'done'], ['new']]",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "У shared один внутренний список, поэтому done виден в обеих позициях. У separate внутренний список создан отдельно на каждой итерации.",
+        "en": "shared has one inner list, so done is visible in both positions. separate creates an inner list independently on each iteration."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-independent-rows"
+        ],
+        "en": [
+          "P1.md#en-independent-rows"
+        ]
+      }
+    },
+    {
+      "id": "P1-T02",
+      "coverage_ids": [
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "prompt": {
+        "ru": "Что напечатает распаковка и изменение списка внутри кортежа?",
+        "en": "What does unpacking and mutating a list inside a tuple print?"
+      },
+      "code": "record = (\"C4\", [201, 404])\nname, statuses = record\nstatuses.append(503)\nfirst, *rest = statuses\nprint(name, record[1])\nprint(first, rest)\ntry:\n    record[0] = \"C5\"\nexcept TypeError:\n    print(\"TypeError\")\n",
+      "expected_stdout": "C4 [201, 404, 503]\n201 [404, 503]\nTypeError\n",
+      "expected_answer": "C4 [201, 404, 503]\n201 [404, 503]\nTypeError",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "statuses обозначает общий внутренний список; append меняет его. Звёздочная цель rest получает новый список оставшихся значений. Заменить позицию кортежа нельзя, поэтому печатается TypeError.",
+        "en": "statuses refers to the shared inner list, which append mutates. Starred rest receives a new list of remaining values. Tuple positions cannot be replaced, so TypeError is printed."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-tuple-shape",
+          "P1.md#ru-unpacking",
+          "P1.md#ru-hashability"
+        ],
+        "en": [
+          "P1.md#en-tuple-shape",
+          "P1.md#en-unpacking",
+          "P1.md#en-hashability"
+        ]
+      }
+    },
+    {
+      "id": "P1-T03",
+      "coverage_ids": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "prompt": {
+        "ru": "Определите вывод проверки повторов и обновления множества ID.",
+        "en": "Determine the output of the duplicate check and ID-set update."
+      },
+      "code": "actual = [\"B\", \"A\", \"A\"]\nseen = set(actual)\nprint(len(actual), len(seen))\nprint(sorted({\"A\", \"C\"} - seen))\nseen.update([\"D\"])\nseen.discard(\"B\")\nprint(sorted(seen))\n",
+      "expected_stdout": "3 2\n['C']\n['A', 'D']\n",
+      "expected_answer": "3 2\n['C']\n['A', 'D']",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Три исходных элемента дают два уникальных. Разность оставляет отсутствующий C. После добавления D и удаления B остаются A и D; sorted задаёт порядок.",
+        "en": "Three source elements give two distinct values. The difference retains missing C. Adding D and removing B leaves A and D; sorted specifies the order."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-sets",
+          "P1.md#ru-set-operations",
+          "P1.md#ru-set-methods"
+        ],
+        "en": [
+          "P1.md#en-sets",
+          "P1.md#en-set-operations",
+          "P1.md#en-set-methods"
+        ]
+      }
+    },
+    {
+      "id": "P1-T04",
+      "coverage_ids": [
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "prompt": {
+        "ru": "Что напечатает код при существующем None и новом счётчике?",
+        "en": "What does the code print for a stored None and a new count?"
+      },
+      "code": "payload = {\"note\": None}\nprint(\"note\" in payload, payload.get(\"note\", \"missing\"))\nprint(payload.setdefault(\"note\", \"auto\"))\nprint(payload.setdefault(\"count\", 0))\npayload[\"count\"] += 1\nprint(list(payload.items()))\n",
+      "expected_stdout": "True None\nNone\n0\n[('note', None), ('count', 1)]\n",
+      "expected_answer": "True None\nNone\n0\n[('note', None), ('count', 1)]",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "note существует и сохраняет None при get и setdefault. count вставляется со значением 0, затем увеличивается до 1. Пары идут в порядке вставки note, count.",
+        "en": "note exists and retains None with both get and setdefault. count is inserted with 0 then incremented to 1. Pairs follow insertion order: note, count."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-dict-keys",
+          "P1.md#ru-missing",
+          "P1.md#ru-defaults-counts",
+          "P1.md#ru-dict-order"
+        ],
+        "en": [
+          "P1.md#en-dict-keys",
+          "P1.md#en-missing",
+          "P1.md#en-defaults-counts",
+          "P1.md#en-dict-order"
+        ]
+      }
+    },
+    {
+      "id": "P1-T05",
+      "coverage_ids": [
+        "C04",
+        "C15",
+        "C16",
+        "C14"
+      ],
+      "prompt": {
+        "ru": "Определите вывод после поверхностной копии вложенного словаря и фильтрации.",
+        "en": "Determine the output after a shallow copy of a nested dictionary and filtering."
+      },
+      "code": "source = {\"C2\": {\"status\": 201}, \"C1\": {\"status\": 404}}\nprepared = source.copy()\nprepared[\"C2\"][\"status\"] = 204\naccepted = {name: data[\"status\"] for name, data in source.items() if data[\"status\"] < 400}\nprint(list(source))\nprint(accepted)\nprint(source[\"C2\"][\"status\"])\n",
+      "expected_stdout": "['C2', 'C1']\n{'C2': 204}\n204\n",
+      "expected_answer": "['C2', 'C1']\n{'C2': 204}\n204",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Внутренний словарь C2 общий, поэтому source тоже видит 204. Обход ключей сохраняет порядок вставки C2/C1; фильтр пропускает только C2.",
+        "en": "The C2 inner dictionary is shared, so source also sees 204. Key iteration preserves C2/C1 insertion order; the filter accepts only C2."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-copying",
+          "P1.md#ru-nested-dicts",
+          "P1.md#ru-comprehensions",
+          "P1.md#ru-dict-order"
+        ],
+        "en": [
+          "P1.md#en-copying",
+          "P1.md#en-nested-dicts",
+          "P1.md#en-comprehensions",
+          "P1.md#en-dict-order"
+        ]
+      }
+    }
+  ]
+}
+

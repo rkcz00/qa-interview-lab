@@ -1,0 +1,4374 @@
+{
+  "schema": "qil-python-core-readiness-v1",
+  "revision": "core-fundamentals-2026-12-23-v1",
+  "task_id": "QIL-PYTHON-CORE-COMPLETION",
+  "scope": "Шесть разделов Python Core, редакторская оценка по явным критериям. Готовность к любому интервью не измеряется.",
+  "limits": "За границей — полноценные классы, MRO, dataclass, собственные менеджеры контекста, декораторы, async, параллелизм, детали GC, pytest и Playwright. Команды окружения даны для чтения.",
+  "checklist": [
+    {
+      "id": "F01",
+      "section": "P1",
+      "title": "Python, CPython, байткод, REPL и скрипт",
+      "before": "absent",
+      "baseline": "Не объяснялось, почему выражение из REPL не даёт вывода в скрипте.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-running",
+            "start": 7,
+            "end": 18,
+            "heading": "Python и выполнение программы"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-running",
+            "start": 467,
+            "end": 478,
+            "heading": "Python and program execution"
+          }
+        ]
+      },
+      "qa": "Повторить проверку из чистого процесса и отличить ошибку разбора от ошибки выполнения.",
+      "sources": [
+        "https://docs.python.org/3.14/glossary.html",
+        "https://docs.python.org/3.14/using/cmdline.html",
+        "https://docs.python.org/3.14/tutorial/interpreter.html"
+      ]
+    },
+    {
+      "id": "F02",
+      "section": "P1",
+      "title": "Присваивание, тип, изменение, del и жизнь объекта",
+      "before": "partial",
+      "baseline": "Привязка имени была во введении и в P3, границы del и сборки памяти не разбирались.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-list-copy",
+            "start": 410,
+            "end": 459,
+            "heading": "Общий список и поверхностная копия"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-equality-identity",
+            "start": 388,
+            "end": 408,
+            "heading": "== и is: равные значения и один объект"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-list-copy",
+            "start": 1513,
+            "end": 1562,
+            "heading": "A shared list and a shallow copy"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-equality-identity",
+            "start": 1491,
+            "end": 1511,
+            "heading": "== and is: equal values and the same object"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-bindings",
+            "start": 20,
+            "end": 43,
+            "heading": "Что меняется при присваивании"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-lifetime",
+            "start": 45,
+            "end": 67,
+            "heading": "Что удаляет del и кто освобождает память"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-bindings",
+            "start": 480,
+            "end": 503,
+            "heading": "What changes on assignment"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-lifetime",
+            "start": 505,
+            "end": 527,
+            "heading": "What del removes and who manages memory"
+          }
+        ]
+      },
+      "qa": "Проследить, какое имя ещё даёт доступ к изменённому списку.",
+      "sources": [
+        "https://docs.python.org/3.14/reference/datamodel.html",
+        "https://docs.python.org/3.14/reference/simple_stmts.html"
+      ]
+    },
+    {
+      "id": "F03",
+      "section": "P1",
+      "title": "Синтаксис, имена, комментарий, docstring, отступы",
+      "before": "partial",
+      "baseline": "Отступы встречались в ветвлениях, отсутствовало различие документации и комментария.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-condition",
+            "start": 9,
+            "end": 29,
+            "heading": "Как условие выбирает действие"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-condition",
+            "start": 370,
+            "end": 390,
+            "heading": "How a condition chooses an action"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-syntax-io",
+            "start": 69,
+            "end": 86,
+            "heading": "Как прочитать вход и увидеть границы блока"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-running",
+            "start": 7,
+            "end": 18,
+            "heading": "Python и выполнение программы"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-condition",
+            "start": 88,
+            "end": 108,
+            "heading": "Как условие выбирает действие"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-syntax-io",
+            "start": 529,
+            "end": 546,
+            "heading": "Reading input and identifying a block"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-running",
+            "start": 467,
+            "end": 478,
+            "heading": "Python and program execution"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-condition",
+            "start": 548,
+            "end": 568,
+            "heading": "How a condition chooses an action"
+          }
+        ]
+      },
+      "qa": "Объяснить, почему вынос печати за пределы блока меняет результат.",
+      "sources": [
+        "https://docs.python.org/3.14/reference/lexical_analysis.html",
+        "https://docs.python.org/3.14/tutorial/controlflow.html"
+      ]
+    },
+    {
+      "id": "F04",
+      "section": "P1",
+      "title": "Ввод, вывод, текст и преобразования",
+      "before": "partial",
+      "baseline": "Были print и преобразования, не было поведения input при пустой строке и EOF.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-conversions",
+            "start": 187,
+            "end": 214,
+            "heading": "Преобразование меняет тип и может потерять информацию"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-conversions",
+            "start": 548,
+            "end": 575,
+            "heading": "Conversion changes type and can lose information"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-syntax-io",
+            "start": 69,
+            "end": 86,
+            "heading": "Как прочитать вход и увидеть границы блока"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-conversions",
+            "start": 266,
+            "end": 293,
+            "heading": "Преобразование меняет тип и может потерять информацию"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-syntax-io",
+            "start": 529,
+            "end": 546,
+            "heading": "Reading input and identifying a block"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-conversions",
+            "start": 726,
+            "end": 753,
+            "heading": "Conversion changes type and can lose information"
+          }
+        ]
+      },
+      "qa": "Сравнить ввод нуля, пустой строки и отсутствие данных, учесть sep и end.",
+      "sources": [
+        "https://docs.python.org/3.14/library/functions.html"
+      ]
+    },
+    {
+      "id": "F05",
+      "section": "P1",
+      "title": "Сравнения, истинность, приоритеты, ветки",
+      "before": "covered",
+      "baseline": "Есть разбор границ и короткого вычисления.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-comparisons",
+            "start": 31,
+            "end": 53,
+            "heading": "Сравнения: границы и соседние пары"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-logic",
+            "start": 55,
+            "end": 102,
+            "heading": "Как объединять проверки и когда правая часть не нужна"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-bool-int",
+            "start": 104,
+            "end": 122,
+            "heading": "bool и int: равное значение ещё не доказывает тип"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-branching",
+            "start": 124,
+            "end": 162,
+            "heading": "Независимые проверки, каскад и вложенность"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-comparisons",
+            "start": 392,
+            "end": 414,
+            "heading": "Comparisons: boundaries and adjacent pairs"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-logic",
+            "start": 416,
+            "end": 463,
+            "heading": "Combining checks and skipping an unnecessary right side"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-bool-int",
+            "start": 465,
+            "end": 483,
+            "heading": "bool and int: equal values do not prove the type"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-branching",
+            "start": 485,
+            "end": 523,
+            "heading": "Independent checks, a chain and nesting"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-comparisons",
+            "start": 110,
+            "end": 132,
+            "heading": "Сравнения: границы и соседние пары"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-logic",
+            "start": 134,
+            "end": 181,
+            "heading": "Как объединять проверки и когда правая часть не нужна"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-bool-int",
+            "start": 183,
+            "end": 201,
+            "heading": "bool и int: равное значение ещё не доказывает тип"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-branching",
+            "start": 203,
+            "end": 241,
+            "heading": "Независимые проверки, каскад и вложенность"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-comparisons",
+            "start": 570,
+            "end": 592,
+            "heading": "Comparisons: boundaries and adjacent pairs"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-logic",
+            "start": 594,
+            "end": 641,
+            "heading": "Combining checks and skipping an unnecessary right side"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-bool-int",
+            "start": 643,
+            "end": 661,
+            "heading": "bool and int: equal values do not prove the type"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-branching",
+            "start": 663,
+            "end": 701,
+            "heading": "Independent checks, a chain and nesting"
+          }
+        ]
+      },
+      "qa": "Отличить False от нуля по контракту типа и выбрать порядок проверок.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/reference/expressions.html"
+      ]
+    },
+    {
+      "id": "F06",
+      "section": "P1",
+      "title": "Числа, арифметика, округление и точность",
+      "before": "covered",
+      "baseline": "Есть числовые границы и допуски.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-numbers",
+            "start": 164,
+            "end": 185,
+            "heading": "Числовая запись и арифметика int и float"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-conversions",
+            "start": 187,
+            "end": 214,
+            "heading": "Преобразование меняет тип и может потерять информацию"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-numeric-checks",
+            "start": 216,
+            "end": 234,
+            "heading": "min, max и abs помогают выразить числовую проверку"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-math",
+            "start": 275,
+            "end": 297,
+            "heading": "Как подключить math и выбрать округление"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-math-reference",
+            "start": 299,
+            "end": 335,
+            "heading": "Как читать справку математических функций"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "ru-float",
+            "start": 337,
+            "end": 362,
+            "heading": "QA-нюанс: сравнение приближённых измерений"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-numbers",
+            "start": 525,
+            "end": 546,
+            "heading": "Numeric notation and int and float arithmetic"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-conversions",
+            "start": 548,
+            "end": 575,
+            "heading": "Conversion changes type and can lose information"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-numeric-checks",
+            "start": 577,
+            "end": 595,
+            "heading": "min, max and abs help express numeric checks"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-math",
+            "start": 636,
+            "end": 658,
+            "heading": "Importing math and choosing a rounding rule"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-math-reference",
+            "start": 660,
+            "end": 696,
+            "heading": "Reading a mathematical function reference"
+          },
+          {
+            "file": "../../python1/editorial/P1.md",
+            "anchor": "en-float",
+            "start": 698,
+            "end": 723,
+            "heading": "A QA detail: comparing approximate measurements"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-numbers",
+            "start": 243,
+            "end": 264,
+            "heading": "Числовая запись и арифметика int и float"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-conversions",
+            "start": 266,
+            "end": 293,
+            "heading": "Преобразование меняет тип и может потерять информацию"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-numeric-checks",
+            "start": 315,
+            "end": 333,
+            "heading": "min, max и abs помогают выразить числовую проверку"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-math",
+            "start": 374,
+            "end": 396,
+            "heading": "Как подключить math и выбрать округление"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-math-reference",
+            "start": 398,
+            "end": 434,
+            "heading": "Как читать справку математических функций"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "ru-float",
+            "start": 436,
+            "end": 461,
+            "heading": "QA-нюанс: сравнение приближённых измерений"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-numbers",
+            "start": 703,
+            "end": 724,
+            "heading": "Numeric notation and int and float arithmetic"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-conversions",
+            "start": 726,
+            "end": 753,
+            "heading": "Conversion changes type and can lose information"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-numeric-checks",
+            "start": 775,
+            "end": 793,
+            "heading": "min, max and abs help express numeric checks"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-math",
+            "start": 834,
+            "end": 856,
+            "heading": "Importing math and choosing a rounding rule"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-math-reference",
+            "start": 858,
+            "end": 894,
+            "heading": "Reading a mathematical function reference"
+          },
+          {
+            "file": "S01.md",
+            "anchor": "en-float",
+            "start": 896,
+            "end": 921,
+            "heading": "A QA detail: comparing approximate measurements"
+          }
+        ]
+      },
+      "qa": "Выбрать точное сравнение или допуск для измерения.",
+      "sources": [
+        "https://docs.python.org/3.14/library/functions.html",
+        "https://docs.python.org/3.14/library/math.html"
+      ]
+    },
+    {
+      "id": "F07",
+      "section": "P1",
+      "title": "Инвариант, assert и обязательная валидация",
+      "before": "absent",
+      "baseline": "Роль AssertionError и оптимизации не объяснялась.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S01.md",
+            "anchor": "ru-assumptions",
+            "start": 295,
+            "end": 313,
+            "heading": "Когда проверять предположение через assert"
+          }
+        ],
+        "en": [
+          {
+            "file": "S01.md",
+            "anchor": "en-assumptions",
+            "start": 755,
+            "end": 773,
+            "heading": "When to check an assumption with assert"
+          }
+        ]
+      },
+      "qa": "Не потерять обязательную проверку входа при оптимизации.",
+      "sources": [
+        "https://docs.python.org/3.14/reference/simple_stmts.html"
+      ]
+    },
+    {
+      "id": "F08",
+      "section": "P2",
+      "title": "Обход, границы и остановка",
+      "before": "covered",
+      "baseline": "Разобраны оба вида циклов и стоп-значение.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-for",
+            "start": 7,
+            "end": 32,
+            "heading": "for: перебор элементов, а не неявный счётчик"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-range",
+            "start": 34,
+            "end": 61,
+            "heading": "range: исключённая правая граница и направление шага"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-while",
+            "start": 157,
+            "end": 182,
+            "heading": "while: условие проверяется до тела"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-sentinel",
+            "start": 184,
+            "end": 209,
+            "heading": "Стоп-значение: когда маркер заканчивает обработку"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-for",
+            "start": 484,
+            "end": 509,
+            "heading": "for: visiting elements rather than an implicit counter"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-range",
+            "start": 511,
+            "end": 538,
+            "heading": "range: the exclusive stop and step direction"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-while",
+            "start": 634,
+            "end": 659,
+            "heading": "while: the condition is checked before the body"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-sentinel",
+            "start": 661,
+            "end": 686,
+            "heading": "A stop value: when a marker ends processing"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S02.md",
+            "anchor": "ru-for",
+            "start": 7,
+            "end": 32,
+            "heading": "for: перебор элементов, а не неявный счётчик"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-range",
+            "start": 61,
+            "end": 88,
+            "heading": "range: исключённая правая граница и направление шага"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-while",
+            "start": 184,
+            "end": 209,
+            "heading": "while: условие проверяется до тела"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-sentinel",
+            "start": 211,
+            "end": 236,
+            "heading": "Стоп-значение: когда маркер заканчивает обработку"
+          }
+        ],
+        "en": [
+          {
+            "file": "S02.md",
+            "anchor": "en-for",
+            "start": 511,
+            "end": 536,
+            "heading": "for: visiting elements rather than an implicit counter"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-range",
+            "start": 565,
+            "end": 592,
+            "heading": "range: the exclusive stop and step direction"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-while",
+            "start": 688,
+            "end": 713,
+            "heading": "while: the condition is checked before the body"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-sentinel",
+            "start": 715,
+            "end": 740,
+            "heading": "A stop value: when a marker ends processing"
+          }
+        ]
+      },
+      "qa": "Проверить пустой диапазон, отрицательный шаг и завершение while.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html"
+      ]
+    },
+    {
+      "id": "F09",
+      "section": "P2",
+      "title": "Итерируемый объект, iter, next и исчерпание",
+      "before": "partial",
+      "baseline": "Перебор был, next объяснялся в P5, не хватало связи с for.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-for",
+            "start": 7,
+            "end": 32,
+            "heading": "for: перебор элементов, а не неявный счётчик"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-lazy-map-filter",
+            "start": 286,
+            "end": 313,
+            "heading": "map, filter и одноразовый ленивый обход"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-for",
+            "start": 484,
+            "end": 509,
+            "heading": "for: visiting elements rather than an implicit counter"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-lazy-map-filter",
+            "start": 750,
+            "end": 777,
+            "heading": "map, filter and one-pass lazy traversal"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S02.md",
+            "anchor": "ru-iteration",
+            "start": 34,
+            "end": 59,
+            "heading": "Откуда for берёт следующее значение"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-for",
+            "start": 7,
+            "end": 32,
+            "heading": "for: перебор элементов, а не неявный счётчик"
+          }
+        ],
+        "en": [
+          {
+            "file": "S02.md",
+            "anchor": "en-iteration",
+            "start": 538,
+            "end": 563,
+            "heading": "Where for gets its next value"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-for",
+            "start": 511,
+            "end": 536,
+            "heading": "for: visiting elements rather than an implicit counter"
+          }
+        ]
+      },
+      "qa": "Восстановить причину пропуска первой записи после предварительного чтения.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/classes.html",
+        "https://docs.python.org/3.14/library/functions.html"
+      ]
+    },
+    {
+      "id": "F10",
+      "section": "P2",
+      "title": "Накопление, поиск и состояние",
+      "before": "covered",
+      "baseline": "Есть разбор обновлений и отсутствия результата.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-accumulators",
+            "start": 63,
+            "end": 89,
+            "heading": "Счётчик и накопитель: состояние должно переживать итерацию"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-search",
+            "start": 91,
+            "end": 116,
+            "heading": "Поиск и экстремумы: как представить отсутствие результата"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-state-updates",
+            "start": 118,
+            "end": 155,
+            "heading": "Обмен значений и обновление двух результатов"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-digits",
+            "start": 211,
+            "end": 237,
+            "heading": "Цифры числа: остаток извлекает, деление сокращает"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-digits-text",
+            "start": 239,
+            "end": 263,
+            "heading": "Обход цифр слева направо по строковой записи"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-accumulators",
+            "start": 540,
+            "end": 566,
+            "heading": "Counters and accumulators: state must survive an iteration"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-search",
+            "start": 568,
+            "end": 593,
+            "heading": "Search and extremes: representing an absent result"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-state-updates",
+            "start": 595,
+            "end": 632,
+            "heading": "Swapping values and updating two results"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-digits",
+            "start": 688,
+            "end": 714,
+            "heading": "Decimal digits: remainder extracts and division shortens"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-digits-text",
+            "start": 716,
+            "end": 740,
+            "heading": "Visiting digits from left to right as text"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S02.md",
+            "anchor": "ru-accumulators",
+            "start": 90,
+            "end": 116,
+            "heading": "Счётчик и накопитель: состояние должно переживать итерацию"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-search",
+            "start": 118,
+            "end": 143,
+            "heading": "Поиск и экстремумы: как представить отсутствие результата"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-state-updates",
+            "start": 145,
+            "end": 182,
+            "heading": "Обмен значений и обновление двух результатов"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-digits",
+            "start": 238,
+            "end": 264,
+            "heading": "Цифры числа: остаток извлекает, деление сокращает"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-digits-text",
+            "start": 266,
+            "end": 290,
+            "heading": "Обход цифр слева направо по строковой записи"
+          }
+        ],
+        "en": [
+          {
+            "file": "S02.md",
+            "anchor": "en-accumulators",
+            "start": 594,
+            "end": 620,
+            "heading": "Counters and accumulators: state must survive an iteration"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-search",
+            "start": 622,
+            "end": 647,
+            "heading": "Search and extremes: representing an absent result"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-state-updates",
+            "start": 649,
+            "end": 686,
+            "heading": "Swapping values and updating two results"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-digits",
+            "start": 742,
+            "end": 768,
+            "heading": "Decimal digits: remainder extracts and division shortens"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-digits-text",
+            "start": 770,
+            "end": 794,
+            "heading": "Visiting digits from left to right as text"
+          }
+        ]
+      },
+      "qa": "Различить нулевой ответ и отсутствие подходящей записи.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html"
+      ]
+    },
+    {
+      "id": "F11",
+      "section": "P2",
+      "title": "break, continue, else, комбинации и ревью",
+      "before": "covered",
+      "baseline": "Показаны варианты выхода и пошаговый разбор.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-loop-control",
+            "start": 265,
+            "end": 304,
+            "heading": "break, continue и else цикла"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-review",
+            "start": 306,
+            "end": 331,
+            "heading": "Ревью цикла: сравнивать фактический обход с требованием"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-nested",
+            "start": 333,
+            "end": 373,
+            "heading": "Вложенные циклы: комбинации и области выхода"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-dependent-ranges",
+            "start": 375,
+            "end": 404,
+            "heading": "Зависимый диапазон: каждая пара один раз"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "ru-extra-loops",
+            "start": 406,
+            "end": 409,
+            "heading": "Дополнительная практика циклов"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-loop-control",
+            "start": 742,
+            "end": 781,
+            "heading": "break, continue and a loop's else"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-review",
+            "start": 783,
+            "end": 808,
+            "heading": "Reviewing a loop: compare the traversal with the requirement"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-nested",
+            "start": 810,
+            "end": 850,
+            "heading": "Nested loops: combinations and exit scope"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-dependent-ranges",
+            "start": 852,
+            "end": 881,
+            "heading": "A dependent range: every pair once"
+          },
+          {
+            "file": "../../python1/editorial/P2.md",
+            "anchor": "en-extra-loops",
+            "start": 883,
+            "end": 886,
+            "heading": "Additional loop practice"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S02.md",
+            "anchor": "ru-loop-control",
+            "start": 292,
+            "end": 331,
+            "heading": "break, continue и else цикла"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-review",
+            "start": 333,
+            "end": 358,
+            "heading": "Ревью цикла: сравнивать фактический обход с требованием"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-nested",
+            "start": 360,
+            "end": 400,
+            "heading": "Вложенные циклы: комбинации и области выхода"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-dependent-ranges",
+            "start": 402,
+            "end": 431,
+            "heading": "Зависимый диапазон: каждая пара один раз"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "ru-extra-loops",
+            "start": 433,
+            "end": 436,
+            "heading": "Дополнительная практика циклов"
+          }
+        ],
+        "en": [
+          {
+            "file": "S02.md",
+            "anchor": "en-loop-control",
+            "start": 796,
+            "end": 835,
+            "heading": "break, continue and a loop's else"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-review",
+            "start": 837,
+            "end": 862,
+            "heading": "Reviewing a loop: compare the traversal with the requirement"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-nested",
+            "start": 864,
+            "end": 904,
+            "heading": "Nested loops: combinations and exit scope"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-dependent-ranges",
+            "start": 906,
+            "end": 935,
+            "heading": "A dependent range: every pair once"
+          },
+          {
+            "file": "S02.md",
+            "anchor": "en-extra-loops",
+            "start": 937,
+            "end": 940,
+            "heading": "Additional loop practice"
+          }
+        ]
+      },
+      "qa": "Проверить охват пар и ветку без найденной ошибки.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html"
+      ]
+    },
+    {
+      "id": "F12",
+      "section": "P3",
+      "title": "Строковые операции и границы",
+      "before": "covered",
+      "baseline": "Показаны методы и ограничения.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-index",
+            "start": 7,
+            "end": 32,
+            "heading": "Индексация: получить один элемент и не выйти за границу"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-slices",
+            "start": 34,
+            "end": 62,
+            "heading": "Срезы: диапазон, шаг и направление"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-string-transform",
+            "start": 64,
+            "end": 123,
+            "heading": "Методы строк: регистр, очистка и замена"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-string-search",
+            "start": 125,
+            "end": 164,
+            "heading": "Поиск: наличие, позиция, число вхождений и края"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-string-checks",
+            "start": 166,
+            "end": 203,
+            "heading": "Классификация: что означает True"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-index",
+            "start": 1110,
+            "end": 1135,
+            "heading": "Indexing: retrieve one element without crossing a boundary"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-slices",
+            "start": 1137,
+            "end": 1165,
+            "heading": "Slices: bounds, step and direction"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-string-transform",
+            "start": 1167,
+            "end": 1226,
+            "heading": "String methods: case, cleanup and replacement"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-string-search",
+            "start": 1228,
+            "end": 1267,
+            "heading": "Search: presence, position, occurrence count and edges"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-string-checks",
+            "start": 1269,
+            "end": 1306,
+            "heading": "Classification: what True means"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-index",
+            "start": 7,
+            "end": 32,
+            "heading": "Индексация: получить один элемент и не выйти за границу"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-slices",
+            "start": 34,
+            "end": 62,
+            "heading": "Срезы: диапазон, шаг и направление"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-string-transform",
+            "start": 64,
+            "end": 123,
+            "heading": "Методы строк: регистр, очистка и замена"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-string-search",
+            "start": 125,
+            "end": 164,
+            "heading": "Поиск: наличие, позиция, число вхождений и края"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-string-checks",
+            "start": 166,
+            "end": 203,
+            "heading": "Классификация: что означает True"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-index",
+            "start": 1134,
+            "end": 1159,
+            "heading": "Indexing: retrieve one element without crossing a boundary"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-slices",
+            "start": 1161,
+            "end": 1189,
+            "heading": "Slices: bounds, step and direction"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-string-transform",
+            "start": 1191,
+            "end": 1250,
+            "heading": "String methods: case, cleanup and replacement"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-string-search",
+            "start": 1252,
+            "end": 1291,
+            "heading": "Search: presence, position, occurrence count and edges"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-string-checks",
+            "start": 1293,
+            "end": 1330,
+            "heading": "Classification: what True means"
+          }
+        ]
+      },
+      "qa": "Проверить крайний индекс, пропущенное вхождение и потерю пробелов.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F13",
+      "section": "P3",
+      "title": "Представление, Unicode, сравнение и разделители",
+      "before": "covered",
+      "baseline": "Есть примеры символов, кодовых точек и полей.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-formatting",
+            "start": 205,
+            "end": 251,
+            "heading": "Форматирование: подстановка значений и точное представление"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-unicode",
+            "start": 253,
+            "end": 298,
+            "heading": "Unicode: кодовая точка, видимый знак и байты"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-comparison",
+            "start": 300,
+            "end": 325,
+            "heading": "Сравнение строк: первая разница, затем правило префикса"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-split-join",
+            "start": 615,
+            "end": 673,
+            "heading": "split, join и вывод элементов"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-formatting",
+            "start": 1308,
+            "end": 1354,
+            "heading": "Formatting: substituting values and controlling representation"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-unicode",
+            "start": 1356,
+            "end": 1401,
+            "heading": "Unicode: code points, visible characters and bytes"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-comparison",
+            "start": 1403,
+            "end": 1428,
+            "heading": "String comparison: the first difference, then the prefix rule"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-split-join",
+            "start": 1718,
+            "end": 1776,
+            "heading": "split, join and element output"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-formatting",
+            "start": 205,
+            "end": 251,
+            "heading": "Форматирование: подстановка значений и точное представление"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-unicode",
+            "start": 253,
+            "end": 298,
+            "heading": "Unicode: кодовая точка, видимый знак и байты"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-comparison",
+            "start": 300,
+            "end": 325,
+            "heading": "Сравнение строк: первая разница, затем правило префикса"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-split-join",
+            "start": 615,
+            "end": 673,
+            "heading": "split, join и вывод элементов"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-formatting",
+            "start": 1332,
+            "end": 1378,
+            "heading": "Formatting: substituting values and controlling representation"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-unicode",
+            "start": 1380,
+            "end": 1425,
+            "heading": "Unicode: code points, visible characters and bytes"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-comparison",
+            "start": 1427,
+            "end": 1452,
+            "heading": "String comparison: the first difference, then the prefix rule"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-split-join",
+            "start": 1742,
+            "end": 1800,
+            "heading": "split, join and element output"
+          }
+        ]
+      },
+      "qa": "Объяснить видимое совпадение при различии данных.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F14",
+      "section": "P3",
+      "title": "Список, идентичность, копии, операторы и методы",
+      "before": "covered",
+      "baseline": "Изменение на месте отделено от нового объекта.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-lists",
+            "start": 327,
+            "end": 386,
+            "heading": "Списки: создание, элементы и изменение длины"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-equality-identity",
+            "start": 388,
+            "end": 408,
+            "heading": "== и is: равные значения и один объект"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-list-copy",
+            "start": 410,
+            "end": 459,
+            "heading": "Общий список и поверхностная копия"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-deep-copy",
+            "start": 461,
+            "end": 485,
+            "heading": "Глубокая копия вложенных списков"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-list-inplace",
+            "start": 487,
+            "end": 508,
+            "heading": "+= и + у списка: изменение или новое связывание"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-list-methods",
+            "start": 510,
+            "end": 592,
+            "heading": "Методы списков: действие и возвращаемый результат"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-lists",
+            "start": 1430,
+            "end": 1489,
+            "heading": "Lists: construction, elements and length changes"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-equality-identity",
+            "start": 1491,
+            "end": 1511,
+            "heading": "== and is: equal values and the same object"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-list-copy",
+            "start": 1513,
+            "end": 1562,
+            "heading": "A shared list and a shallow copy"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-deep-copy",
+            "start": 1564,
+            "end": 1588,
+            "heading": "A deep copy of nested lists"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-list-inplace",
+            "start": 1590,
+            "end": 1611,
+            "heading": "List += and +: mutation or a new binding"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-list-methods",
+            "start": 1613,
+            "end": 1695,
+            "heading": "List methods: action and return value"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-lists",
+            "start": 327,
+            "end": 386,
+            "heading": "Списки: создание, элементы и изменение длины"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-equality-identity",
+            "start": 388,
+            "end": 408,
+            "heading": "== и is: равные значения и один объект"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-list-copy",
+            "start": 410,
+            "end": 459,
+            "heading": "Общий список и поверхностная копия"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-deep-copy",
+            "start": 461,
+            "end": 485,
+            "heading": "Глубокая копия вложенных списков"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-list-inplace",
+            "start": 487,
+            "end": 508,
+            "heading": "+= и + у списка: изменение или новое связывание"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-list-methods",
+            "start": 510,
+            "end": 592,
+            "heading": "Методы списков: действие и возвращаемый результат"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-lists",
+            "start": 1454,
+            "end": 1513,
+            "heading": "Lists: construction, elements and length changes"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-equality-identity",
+            "start": 1515,
+            "end": 1535,
+            "heading": "== and is: equal values and the same object"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-list-copy",
+            "start": 1537,
+            "end": 1586,
+            "heading": "A shared list and a shallow copy"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-deep-copy",
+            "start": 1588,
+            "end": 1612,
+            "heading": "A deep copy of nested lists"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-list-inplace",
+            "start": 1614,
+            "end": 1635,
+            "heading": "List += and +: mutation or a new binding"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-list-methods",
+            "start": 1637,
+            "end": 1719,
+            "heading": "List methods: action and return value"
+          }
+        ]
+      },
+      "qa": "Не испортить ожидаемый результат при подготовке фактических данных.",
+      "sources": [
+        "https://docs.python.org/3.14/library/copy.html",
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F15",
+      "section": "P3",
+      "title": "Удаление при прямом обходе",
+      "before": "partial",
+      "baseline": "Отбор включением был, механизм пропуска после удаления не разобран.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-comprehensions",
+            "start": 675,
+            "end": 705,
+            "heading": "Списочные включения: преобразование и фильтр"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-comprehensions",
+            "start": 1778,
+            "end": 1808,
+            "heading": "List comprehensions: transformation and filtering"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-comprehensions",
+            "start": 675,
+            "end": 705,
+            "heading": "Списочные включения: преобразование и фильтр"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-mutation-loop",
+            "start": 707,
+            "end": 729,
+            "heading": "Как фильтрация может пропустить соседнюю запись"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-comprehensions",
+            "start": 1802,
+            "end": 1832,
+            "heading": "List comprehensions: transformation and filtering"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-mutation-loop",
+            "start": 1834,
+            "end": 1856,
+            "heading": "How filtering can skip an adjacent record"
+          }
+        ]
+      },
+      "qa": "Выявить пропуск второй соседней ошибки.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/tutorial/controlflow.html"
+      ]
+    },
+    {
+      "id": "F16",
+      "section": "P3",
+      "title": "Порядок, уникальность и сортировка",
+      "before": "covered",
+      "baseline": "Есть разбор проходов, фильтрации и порядка.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-list-unique",
+            "start": 594,
+            "end": 613,
+            "heading": "Удалить повторы и сохранить первое появление"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-nested-comprehensions",
+            "start": 707,
+            "end": 728,
+            "heading": "Вложенные for и список списков"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-sorting",
+            "start": 730,
+            "end": 753,
+            "heading": "Сортировка: новый список или изменение текущего"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-sorting-algorithms",
+            "start": 755,
+            "end": 781,
+            "heading": "Пузырёк, выбор и вставки: что делает проход"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-list-unique",
+            "start": 1697,
+            "end": 1716,
+            "heading": "Remove duplicates and preserve first occurrence"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-nested-comprehensions",
+            "start": 1810,
+            "end": 1831,
+            "heading": "Nested for clauses and lists of lists"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-sorting",
+            "start": 1833,
+            "end": 1856,
+            "heading": "Sorting: a new list or a mutation of the current list"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-sorting-algorithms",
+            "start": 1858,
+            "end": 1884,
+            "heading": "Bubble, selection and insertion: what a pass does"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-list-unique",
+            "start": 594,
+            "end": 613,
+            "heading": "Удалить повторы и сохранить первое появление"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-nested-comprehensions",
+            "start": 731,
+            "end": 752,
+            "heading": "Вложенные for и список списков"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-sorting",
+            "start": 754,
+            "end": 777,
+            "heading": "Сортировка: новый список или изменение текущего"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-sorting-algorithms",
+            "start": 779,
+            "end": 805,
+            "heading": "Пузырёк, выбор и вставки: что делает проход"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-list-unique",
+            "start": 1721,
+            "end": 1740,
+            "heading": "Remove duplicates and preserve first occurrence"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-nested-comprehensions",
+            "start": 1858,
+            "end": 1879,
+            "heading": "Nested for clauses and lists of lists"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-sorting",
+            "start": 1881,
+            "end": 1904,
+            "heading": "Sorting: a new list or a mutation of the current list"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-sorting-algorithms",
+            "start": 1906,
+            "end": 1932,
+            "heading": "Bubble, selection and insertion: what a pass does"
+          }
+        ]
+      },
+      "qa": "Сохранить первое появление при дедупликации.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/datastructures.html"
+      ]
+    },
+    {
+      "id": "F17",
+      "section": "P3",
+      "title": "Определение функции, аргументы, local и global",
+      "before": "covered",
+      "baseline": "Есть примеры привязки и изменяемого значения по умолчанию.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-functions",
+            "start": 783,
+            "end": 837,
+            "heading": "Функции: определить действие и вызвать его"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-mutable-defaults",
+            "start": 839,
+            "end": 867,
+            "heading": "Изменяемое значение по умолчанию между вызовами"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-function-arguments",
+            "start": 869,
+            "end": 891,
+            "heading": "Передача объекта: новое имя и изменение содержимого"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-scope",
+            "start": 893,
+            "end": 962,
+            "heading": "Локальные и глобальные имена"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-functions",
+            "start": 1886,
+            "end": 1940,
+            "heading": "Functions: define an action and call it"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-mutable-defaults",
+            "start": 1942,
+            "end": 1970,
+            "heading": "A mutable default across calls"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-function-arguments",
+            "start": 1972,
+            "end": 1994,
+            "heading": "Passing an object: rebinding and mutation"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-scope",
+            "start": 1996,
+            "end": 2065,
+            "heading": "Local and global names"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-functions",
+            "start": 807,
+            "end": 861,
+            "heading": "Функции: определить действие и вызвать его"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-mutable-defaults",
+            "start": 863,
+            "end": 891,
+            "heading": "Изменяемое значение по умолчанию между вызовами"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-function-arguments",
+            "start": 893,
+            "end": 915,
+            "heading": "Передача объекта: новое имя и изменение содержимого"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-scope",
+            "start": 917,
+            "end": 986,
+            "heading": "Локальные и глобальные имена"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-functions",
+            "start": 1934,
+            "end": 1988,
+            "heading": "Functions: define an action and call it"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-mutable-defaults",
+            "start": 1990,
+            "end": 2018,
+            "heading": "A mutable default across calls"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-function-arguments",
+            "start": 2020,
+            "end": 2042,
+            "heading": "Passing an object: rebinding and mutation"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-scope",
+            "start": 2044,
+            "end": 2113,
+            "heading": "Local and global names"
+          }
+        ]
+      },
+      "qa": "Проверить два последовательных вызова с общими данными.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html",
+        "https://docs.python.org/3.14/reference/simple_stmts.html"
+      ]
+    },
+    {
+      "id": "F18",
+      "section": "P3",
+      "title": "Возврат, None, предикаты и композиция",
+      "before": "covered",
+      "baseline": "Разобраны возврат и границы выхода из вызова.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-return",
+            "start": 964,
+            "end": 1033,
+            "heading": "return: один результат и завершение текущего вызова"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-boolean-functions",
+            "start": 1035,
+            "end": 1060,
+            "heading": "Булева функция и return в цикле"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "ru-function-composition",
+            "start": 1062,
+            "end": 1104,
+            "heading": "Композиция: результат одной функции как вход другой"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-return",
+            "start": 2067,
+            "end": 2136,
+            "heading": "return: one result and termination of the current call"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-boolean-functions",
+            "start": 2138,
+            "end": 2163,
+            "heading": "Boolean functions and return in a loop"
+          },
+          {
+            "file": "../../python1/editorial/P3.md",
+            "anchor": "en-function-composition",
+            "start": 2165,
+            "end": 2207,
+            "heading": "Composition: one function's result as another's input"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S03.md",
+            "anchor": "ru-return",
+            "start": 988,
+            "end": 1057,
+            "heading": "return: один результат и завершение текущего вызова"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-boolean-functions",
+            "start": 1059,
+            "end": 1084,
+            "heading": "Булева функция и return в цикле"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "ru-function-composition",
+            "start": 1086,
+            "end": 1128,
+            "heading": "Композиция: результат одной функции как вход другой"
+          }
+        ],
+        "en": [
+          {
+            "file": "S03.md",
+            "anchor": "en-return",
+            "start": 2115,
+            "end": 2184,
+            "heading": "return: one result and termination of the current call"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-boolean-functions",
+            "start": 2186,
+            "end": 2211,
+            "heading": "Boolean functions and return in a loop"
+          },
+          {
+            "file": "S03.md",
+            "anchor": "en-function-composition",
+            "start": 2213,
+            "end": 2255,
+            "heading": "Composition: one function's result as another's input"
+          }
+        ]
+      },
+      "qa": "Выявить слишком ранний возврат из цикла проверки.",
+      "sources": [
+        "https://docs.python.org/3.14/reference/simple_stmts.html"
+      ]
+    },
+    {
+      "id": "F19",
+      "section": "P4",
+      "title": "Отсутствующее значение и независимость матрицы",
+      "before": "covered",
+      "baseline": "Показано повторение ссылок и глубина копирования.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-presence",
+            "start": 7,
+            "end": 28,
+            "heading": "bool, None и отсутствие значения"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-nested-lists",
+            "start": 30,
+            "end": 53,
+            "heading": "Вложенный список как таблица проверок"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-independent-rows",
+            "start": 55,
+            "end": 77,
+            "heading": "Повторение ссылок и независимые строки"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-copying",
+            "start": 79,
+            "end": 104,
+            "heading": "Граница поверхностной копии"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-presence",
+            "start": 426,
+            "end": 447,
+            "heading": "bool, None and absence"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-nested-lists",
+            "start": 449,
+            "end": 472,
+            "heading": "A nested list as a table of checks"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-independent-rows",
+            "start": 474,
+            "end": 496,
+            "heading": "Repeated references and independent rows"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-copying",
+            "start": 498,
+            "end": 523,
+            "heading": "The boundary of a shallow copy"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S04.md",
+            "anchor": "ru-presence",
+            "start": 7,
+            "end": 28,
+            "heading": "bool, None и отсутствие значения"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-nested-lists",
+            "start": 30,
+            "end": 53,
+            "heading": "Вложенный список как таблица проверок"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-independent-rows",
+            "start": 55,
+            "end": 77,
+            "heading": "Повторение ссылок и независимые строки"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-copying",
+            "start": 79,
+            "end": 104,
+            "heading": "Граница поверхностной копии"
+          }
+        ],
+        "en": [
+          {
+            "file": "S04.md",
+            "anchor": "en-presence",
+            "start": 452,
+            "end": 473,
+            "heading": "bool, None and absence"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-nested-lists",
+            "start": 475,
+            "end": 498,
+            "heading": "A nested list as a table of checks"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-independent-rows",
+            "start": 500,
+            "end": 522,
+            "heading": "Repeated references and independent rows"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-copying",
+            "start": 524,
+            "end": 549,
+            "heading": "The boundary of a shallow copy"
+          }
+        ]
+      },
+      "qa": "Проверить независимость строк изменением одной ячейки.",
+      "sources": [
+        "https://docs.python.org/3.14/library/copy.html",
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F20",
+      "section": "P4",
+      "title": "Кортеж, распаковка и хешируемость",
+      "before": "covered",
+      "baseline": "Есть критерий допустимого ключа.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-tuple-shape",
+            "start": 106,
+            "end": 127,
+            "heading": "Кортеж: фиксированная структура и запятая"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-unpacking",
+            "start": 129,
+            "end": 155,
+            "heading": "Распаковка и точное число полей"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-hashability",
+            "start": 157,
+            "end": 181,
+            "heading": "Вложенная изменяемость и хешируемость"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-tuple-shape",
+            "start": 525,
+            "end": 546,
+            "heading": "Tuple: fixed structure and the comma"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-unpacking",
+            "start": 548,
+            "end": 574,
+            "heading": "Unpacking and the exact field count"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-hashability",
+            "start": 576,
+            "end": 600,
+            "heading": "Nested mutability and hashability"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S04.md",
+            "anchor": "ru-tuple-shape",
+            "start": 106,
+            "end": 127,
+            "heading": "Кортеж: фиксированная структура и запятая"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-unpacking",
+            "start": 129,
+            "end": 155,
+            "heading": "Распаковка и точное число полей"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-hashability",
+            "start": 157,
+            "end": 181,
+            "heading": "Вложенная изменяемость и хешируемость"
+          }
+        ],
+        "en": [
+          {
+            "file": "S04.md",
+            "anchor": "en-tuple-shape",
+            "start": 551,
+            "end": 572,
+            "heading": "Tuple: fixed structure and the comma"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-unpacking",
+            "start": 574,
+            "end": 600,
+            "heading": "Unpacking and the exact field count"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-hashability",
+            "start": 602,
+            "end": 626,
+            "heading": "Nested mutability and hashability"
+          }
+        ]
+      },
+      "qa": "Проверить составной ключ с вложенным объектом.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F21",
+      "section": "P4",
+      "title": "Множества и frozenset",
+      "before": "covered",
+      "baseline": "Разобраны операции и потери при дедупликации.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-sets",
+            "start": 183,
+            "end": 208,
+            "heading": "Множество: уникальность без позиций"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-set-operations",
+            "start": 210,
+            "end": 234,
+            "heading": "Операции над наборами ожидаемых и фактических ID"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-set-methods",
+            "start": 236,
+            "end": 264,
+            "heading": "Изменение set и роль frozenset"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-sets",
+            "start": 602,
+            "end": 627,
+            "heading": "Set: uniqueness without positions"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-set-operations",
+            "start": 629,
+            "end": 653,
+            "heading": "Operations on expected and actual ID sets"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-set-methods",
+            "start": 655,
+            "end": 683,
+            "heading": "Mutating set and the role of frozenset"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S04.md",
+            "anchor": "ru-sets",
+            "start": 183,
+            "end": 208,
+            "heading": "Множество: уникальность без позиций"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-set-operations",
+            "start": 210,
+            "end": 234,
+            "heading": "Операции над наборами ожидаемых и фактических ID"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-set-methods",
+            "start": 236,
+            "end": 264,
+            "heading": "Изменение set и роль frozenset"
+          }
+        ],
+        "en": [
+          {
+            "file": "S04.md",
+            "anchor": "en-sets",
+            "start": 628,
+            "end": 653,
+            "heading": "Set: uniqueness without positions"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-set-operations",
+            "start": 655,
+            "end": 679,
+            "heading": "Operations on expected and actual ID sets"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-set-methods",
+            "start": 681,
+            "end": 709,
+            "heading": "Mutating set and the role of frozenset"
+          }
+        ]
+      },
+      "qa": "Получить недостающие и лишние ID.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F22",
+      "section": "P4",
+      "title": "Словари, присутствие поля, порядок, группировка и включения",
+      "before": "covered",
+      "baseline": "Есть get, setdefault, вложенные значения и перезапись.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-dict-keys",
+            "start": 266,
+            "end": 288,
+            "heading": "Словарь: ключ и связанное значение"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-missing",
+            "start": 290,
+            "end": 316,
+            "heading": "get, индекс и None вместо отсутствия"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-defaults-counts",
+            "start": 318,
+            "end": 342,
+            "heading": "setdefault и накопление значений"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-dict-order",
+            "start": 344,
+            "end": 371,
+            "heading": "Обновление, порядок и представления словаря"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-nested-dicts",
+            "start": 373,
+            "end": 395,
+            "heading": "Вложенный payload и копирование"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-comprehensions",
+            "start": 397,
+            "end": 420,
+            "heading": "Включения set и dict без скрытой смены смысла"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-dict-keys",
+            "start": 685,
+            "end": 707,
+            "heading": "Dictionary: a key and its associated value"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-missing",
+            "start": 709,
+            "end": 735,
+            "heading": "get, indexing and None versus absence"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-defaults-counts",
+            "start": 737,
+            "end": 761,
+            "heading": "setdefault and accumulating values"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-dict-order",
+            "start": 763,
+            "end": 790,
+            "heading": "Updates, order and dictionary views"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-nested-dicts",
+            "start": 792,
+            "end": 814,
+            "heading": "A nested payload and copying"
+          },
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-comprehensions",
+            "start": 816,
+            "end": 839,
+            "heading": "Set and dict comprehensions without changing meaning"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S04.md",
+            "anchor": "ru-dict-keys",
+            "start": 266,
+            "end": 288,
+            "heading": "Словарь: ключ и связанное значение"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-missing",
+            "start": 290,
+            "end": 316,
+            "heading": "get, индекс и None вместо отсутствия"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-defaults-counts",
+            "start": 318,
+            "end": 342,
+            "heading": "setdefault и накопление значений"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-dict-order",
+            "start": 344,
+            "end": 371,
+            "heading": "Обновление, порядок и представления словаря"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-nested-dicts",
+            "start": 373,
+            "end": 395,
+            "heading": "Вложенный payload и копирование"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-comprehensions",
+            "start": 423,
+            "end": 446,
+            "heading": "Включения set и dict без скрытой смены смысла"
+          }
+        ],
+        "en": [
+          {
+            "file": "S04.md",
+            "anchor": "en-dict-keys",
+            "start": 711,
+            "end": 733,
+            "heading": "Dictionary: a key and its associated value"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-missing",
+            "start": 735,
+            "end": 761,
+            "heading": "get, indexing and None versus absence"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-defaults-counts",
+            "start": 763,
+            "end": 787,
+            "heading": "setdefault and accumulating values"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-dict-order",
+            "start": 789,
+            "end": 816,
+            "heading": "Updates, order and dictionary views"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-nested-dicts",
+            "start": 818,
+            "end": 840,
+            "heading": "A nested payload and copying"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-comprehensions",
+            "start": 868,
+            "end": 891,
+            "heading": "Set and dict comprehensions without changing meaning"
+          }
+        ]
+      },
+      "qa": "Различить отсутствие поля и явно переданный None.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/tutorial/datastructures.html"
+      ]
+    },
+    {
+      "id": "F23",
+      "section": "P4",
+      "title": "Выбор структуры по контракту сравнения",
+      "before": "partial",
+      "baseline": "Были отдельные приёмы, не хватало контрпримера для равного состава и размера с разной кратностью.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "ru-defaults-counts",
+            "start": 318,
+            "end": 342,
+            "heading": "setdefault и накопление значений"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P1.md",
+            "anchor": "en-defaults-counts",
+            "start": 737,
+            "end": 761,
+            "heading": "setdefault and accumulating values"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S04.md",
+            "anchor": "ru-data-choice",
+            "start": 397,
+            "end": 421,
+            "heading": "Как выбрать структуру для сравнения отчётов"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "ru-defaults-counts",
+            "start": 318,
+            "end": 342,
+            "heading": "setdefault и накопление значений"
+          }
+        ],
+        "en": [
+          {
+            "file": "S04.md",
+            "anchor": "en-data-choice",
+            "start": 842,
+            "end": 866,
+            "heading": "Choosing a representation for report comparison"
+          },
+          {
+            "file": "S04.md",
+            "anchor": "en-defaults-counts",
+            "start": 763,
+            "end": 787,
+            "heading": "setdefault and accumulating values"
+          }
+        ]
+      },
+      "qa": "Сопоставить две выгрузки со свободным порядком попыток.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html"
+      ]
+    },
+    {
+      "id": "F24",
+      "section": "P5",
+      "title": "Сигнатуры, связывание, сбор и распаковка",
+      "before": "covered",
+      "baseline": "Есть positional-only, keyword-only и ошибки дублирования.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-parameters",
+            "start": 7,
+            "end": 31,
+            "heading": "Параметр, аргумент и сигнатура"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-binding",
+            "start": 33,
+            "end": 60,
+            "heading": "Позиционный и именованный вызов"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-markers",
+            "start": 62,
+            "end": 91,
+            "heading": "Маркеры / и * в сигнатуре"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-default-state",
+            "start": 93,
+            "end": 116,
+            "heading": "Default и состояние между вызовами"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-args",
+            "start": 118,
+            "end": 139,
+            "heading": "*args собирает позиционные аргументы"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-kwargs",
+            "start": 141,
+            "end": 177,
+            "heading": "**kwargs собирает дополнительные именованные аргументы"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-call-unpacking",
+            "start": 179,
+            "end": 210,
+            "heading": "* и ** при вызове распаковывают данные"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-parameters",
+            "start": 471,
+            "end": 495,
+            "heading": "Parameter, argument and signature"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-binding",
+            "start": 497,
+            "end": 524,
+            "heading": "Positional and keyword calls"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-markers",
+            "start": 526,
+            "end": 555,
+            "heading": "The / and * signature markers"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-default-state",
+            "start": 557,
+            "end": 580,
+            "heading": "Defaults and state between calls"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-args",
+            "start": 582,
+            "end": 603,
+            "heading": "*args collects positional arguments"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-kwargs",
+            "start": 605,
+            "end": 641,
+            "heading": "**kwargs collects additional keyword arguments"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-call-unpacking",
+            "start": 643,
+            "end": 674,
+            "heading": "Call-side * and ** unpack data"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S05.md",
+            "anchor": "ru-parameters",
+            "start": 7,
+            "end": 31,
+            "heading": "Параметр, аргумент и сигнатура"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-binding",
+            "start": 33,
+            "end": 60,
+            "heading": "Позиционный и именованный вызов"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-markers",
+            "start": 62,
+            "end": 91,
+            "heading": "Маркеры / и * в сигнатуре"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-default-state",
+            "start": 93,
+            "end": 116,
+            "heading": "Default и состояние между вызовами"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-args",
+            "start": 118,
+            "end": 139,
+            "heading": "*args собирает позиционные аргументы"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-kwargs",
+            "start": 141,
+            "end": 177,
+            "heading": "**kwargs собирает дополнительные именованные аргументы"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-call-unpacking",
+            "start": 179,
+            "end": 210,
+            "heading": "* и ** при вызове распаковывают данные"
+          }
+        ],
+        "en": [
+          {
+            "file": "S05.md",
+            "anchor": "en-parameters",
+            "start": 546,
+            "end": 570,
+            "heading": "Parameter, argument and signature"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-binding",
+            "start": 572,
+            "end": 599,
+            "heading": "Positional and keyword calls"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-markers",
+            "start": 601,
+            "end": 630,
+            "heading": "The / and * signature markers"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-default-state",
+            "start": 632,
+            "end": 655,
+            "heading": "Defaults and state between calls"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-args",
+            "start": 657,
+            "end": 678,
+            "heading": "*args collects positional arguments"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-kwargs",
+            "start": 680,
+            "end": 716,
+            "heading": "**kwargs collects additional keyword arguments"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-call-unpacking",
+            "start": 718,
+            "end": 749,
+            "heading": "Call-side * and ** unpack data"
+          }
+        ]
+      },
+      "qa": "Объяснить конфликт позиционного аргумента и распакованного поля.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html"
+      ]
+    },
+    {
+      "id": "F25",
+      "section": "P5",
+      "title": "Базовый случай, прогресс и возврат при рекурсии",
+      "before": "absent",
+      "baseline": "Вложенные вызовы были без разбора самовызова.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S05.md",
+            "anchor": "ru-recursion",
+            "start": 212,
+            "end": 231,
+            "heading": "Рекурсия и возврат к вызывающей функции"
+          }
+        ],
+        "en": [
+          {
+            "file": "S05.md",
+            "anchor": "en-recursion",
+            "start": 751,
+            "end": 770,
+            "heading": "Recursion and returning to the caller"
+          }
+        ]
+      },
+      "qa": "Проследить глубину на небольшом входе и выбрать цикл для длинной серии.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html",
+        "https://docs.python.org/3.14/library/sys.html",
+        "https://docs.python.org/3.14/library/exceptions.html"
+      ]
+    },
+    {
+      "id": "F26",
+      "section": "P5",
+      "title": "Функция как объект, callback и стабильный key",
+      "before": "covered",
+      "baseline": "Разобраны вызов и передача функции.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-callables",
+            "start": 212,
+            "end": 237,
+            "heading": "Функция как объект и callback"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-sorting-key",
+            "start": 239,
+            "end": 262,
+            "heading": "key= задаёт извлекаемое значение"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-lambda",
+            "start": 264,
+            "end": 284,
+            "heading": "lambda и обычная def"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-callables",
+            "start": 676,
+            "end": 701,
+            "heading": "Function objects and callbacks"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-sorting-key",
+            "start": 703,
+            "end": 726,
+            "heading": "key= defines the extracted value"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-lambda",
+            "start": 728,
+            "end": 748,
+            "heading": "lambda and ordinary def"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S05.md",
+            "anchor": "ru-callables",
+            "start": 233,
+            "end": 258,
+            "heading": "Функция как объект и callback"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-sorting-key",
+            "start": 260,
+            "end": 283,
+            "heading": "key= задаёт извлекаемое значение"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-lambda",
+            "start": 285,
+            "end": 305,
+            "heading": "lambda и обычная def"
+          }
+        ],
+        "en": [
+          {
+            "file": "S05.md",
+            "anchor": "en-callables",
+            "start": 772,
+            "end": 797,
+            "heading": "Function objects and callbacks"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-sorting-key",
+            "start": 799,
+            "end": 822,
+            "heading": "key= defines the extracted value"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-lambda",
+            "start": 824,
+            "end": 844,
+            "heading": "lambda and ordinary def"
+          }
+        ]
+      },
+      "qa": "Сохранить относительный порядок равных длительностей.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/controlflow.html",
+        "https://docs.python.org/3.14/library/functions.html"
+      ]
+    },
+    {
+      "id": "F27",
+      "section": "P5",
+      "title": "Ленивость, выражение и функция с yield",
+      "before": "partial",
+      "baseline": "Уже были map, filter и выражение. Не было приостановки тела генераторной функции.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-lazy-map-filter",
+            "start": 286,
+            "end": 313,
+            "heading": "map, filter и одноразовый ленивый обход"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-refactoring",
+            "start": 445,
+            "end": 465,
+            "heading": "Сохранять контракт при сокращении кода"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-lazy-map-filter",
+            "start": 750,
+            "end": 777,
+            "heading": "map, filter and one-pass lazy traversal"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-refactoring",
+            "start": 909,
+            "end": 929,
+            "heading": "Preserve the contract when shortening code"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S05.md",
+            "anchor": "ru-lazy-map-filter",
+            "start": 307,
+            "end": 334,
+            "heading": "map, filter и одноразовый ленивый обход"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-generator-function",
+            "start": 336,
+            "end": 364,
+            "heading": "Когда начинает работать функция с yield"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-refactoring",
+            "start": 520,
+            "end": 540,
+            "heading": "Сохранять контракт при сокращении кода"
+          }
+        ],
+        "en": [
+          {
+            "file": "S05.md",
+            "anchor": "en-lazy-map-filter",
+            "start": 846,
+            "end": 873,
+            "heading": "map, filter and one-pass lazy traversal"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-generator-function",
+            "start": 875,
+            "end": 903,
+            "heading": "When a function containing yield starts running"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-refactoring",
+            "start": 1059,
+            "end": 1079,
+            "heading": "Preserve the contract when shortening code"
+          }
+        ]
+      },
+      "qa": "Установить, был ли обработан хвост отчёта после первого совпадения.",
+      "sources": [
+        "https://docs.python.org/3.14/reference/expressions.html",
+        "https://docs.python.org/3.14/tutorial/classes.html"
+      ]
+    },
+    {
+      "id": "F28",
+      "section": "P5",
+      "title": "Свёртка, короткий обход и попарные проверки",
+      "before": "covered",
+      "baseline": "Есть пустые входы и strict.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-reduce",
+            "start": 315,
+            "end": 341,
+            "heading": "reduce сворачивает данные слева направо"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-any-all",
+            "start": 343,
+            "end": 365,
+            "heading": "any/all, пустой вход и короткий обход"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-zip",
+            "start": 367,
+            "end": 391,
+            "heading": "zip соединяет позиции, strict проверяет длины"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-enumerate",
+            "start": 393,
+            "end": 414,
+            "heading": "enumerate: номер рядом с элементом"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-reduce",
+            "start": 779,
+            "end": 805,
+            "heading": "reduce folds data from left to right"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-any-all",
+            "start": 807,
+            "end": 829,
+            "heading": "any/all, empty input and early termination"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-zip",
+            "start": 831,
+            "end": 855,
+            "heading": "zip pairs positions; strict checks lengths"
+          },
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-enumerate",
+            "start": 857,
+            "end": 878,
+            "heading": "enumerate: a counter beside each element"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S05.md",
+            "anchor": "ru-reduce",
+            "start": 366,
+            "end": 392,
+            "heading": "reduce сворачивает данные слева направо"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-any-all",
+            "start": 394,
+            "end": 416,
+            "heading": "any/all, пустой вход и короткий обход"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-zip",
+            "start": 418,
+            "end": 442,
+            "heading": "zip соединяет позиции, strict проверяет длины"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-enumerate",
+            "start": 444,
+            "end": 465,
+            "heading": "enumerate: номер рядом с элементом"
+          }
+        ],
+        "en": [
+          {
+            "file": "S05.md",
+            "anchor": "en-reduce",
+            "start": 905,
+            "end": 931,
+            "heading": "reduce folds data from left to right"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-any-all",
+            "start": 933,
+            "end": 955,
+            "heading": "any/all, empty input and early termination"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-zip",
+            "start": 957,
+            "end": 981,
+            "heading": "zip pairs positions; strict checks lengths"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-enumerate",
+            "start": 983,
+            "end": 1004,
+            "heading": "enumerate: a counter beside each element"
+          }
+        ]
+      },
+      "qa": "Обнаружить пропущенный хвост списка.",
+      "sources": [
+        "https://docs.python.org/3.14/library/functions.html",
+        "https://docs.python.org/3.14/library/functools.html"
+      ]
+    },
+    {
+      "id": "F29",
+      "section": "P5",
+      "title": "Поиск имён, замыкание и nonlocal",
+      "before": "partial",
+      "baseline": "Было чтение общей привязки без разбора её переназначения.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "ru-scope-closures",
+            "start": 416,
+            "end": 443,
+            "heading": "LEGB, замыкание и позднее чтение имени"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P2.md",
+            "anchor": "en-scope-closures",
+            "start": 880,
+            "end": 907,
+            "heading": "LEGB, closures and late name lookup"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S05.md",
+            "anchor": "ru-scope-closures",
+            "start": 467,
+            "end": 494,
+            "heading": "LEGB, замыкание и позднее чтение имени"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "ru-nonlocal-binding",
+            "start": 496,
+            "end": 518,
+            "heading": "Как замыкание меняет состояние"
+          }
+        ],
+        "en": [
+          {
+            "file": "S05.md",
+            "anchor": "en-scope-closures",
+            "start": 1006,
+            "end": 1033,
+            "heading": "LEGB, closures and late name lookup"
+          },
+          {
+            "file": "S05.md",
+            "anchor": "en-nonlocal-binding",
+            "start": 1035,
+            "end": 1057,
+            "heading": "How a closure updates state"
+          }
+        ]
+      },
+      "qa": "Объяснить независимость двух счётчиков.",
+      "sources": [
+        "https://docs.python.org/3.14/reference/simple_stmts.html"
+      ]
+    },
+    {
+      "id": "F30",
+      "section": "P6",
+      "title": "Импорт своего модуля, кэш, поиск и __main__",
+      "before": "partial",
+      "baseline": "Было предупреждение о конфликте имён без диагностики и точки входа.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-modules",
+            "start": 7,
+            "end": 28,
+            "heading": "Модуль, import и пространство имён"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-modules",
+            "start": 458,
+            "end": 479,
+            "heading": "Modules, import and namespaces"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-modules",
+            "start": 7,
+            "end": 28,
+            "heading": "Модуль, import и пространство имён"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-entry-point",
+            "start": 30,
+            "end": 48,
+            "heading": "Свой модуль и точка входа"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-modules",
+            "start": 632,
+            "end": 653,
+            "heading": "Modules, import and namespaces"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-entry-point",
+            "start": 655,
+            "end": 673,
+            "heading": "A local module and its entry point"
+          }
+        ]
+      },
+      "qa": "Найти происхождение неожиданного модуля и исключить печать при импорте.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/modules.html",
+        "https://docs.python.org/3.14/reference/import.html",
+        "https://docs.python.org/3.14/library/importlib.html"
+      ]
+    },
+    {
+      "id": "F31",
+      "section": "P6",
+      "title": "Пакет, python -m, venv и pip",
+      "before": "absent",
+      "baseline": "Не было диагностики расхождения окружений.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-environment",
+            "start": 50,
+            "end": 59,
+            "heading": "Пакет, интерпретатор и окружение проекта"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-environment",
+            "start": 675,
+            "end": 684,
+            "heading": "Packages, interpreters and project environments"
+          }
+        ]
+      },
+      "qa": "Сопоставить интерпретаторы редактора и терминала без установки пакетов.",
+      "sources": [
+        "https://docs.python.org/3.14/using/cmdline.html",
+        "https://docs.python.org/3.14/tutorial/venv.html",
+        "https://docs.python.org/3.14/library/venv.html"
+      ]
+    },
+    {
+      "id": "F32",
+      "section": "P6",
+      "title": "Воспроизводимые наборы данных и границы выбора",
+      "before": "covered",
+      "baseline": "Есть seed и ограничения генерации.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-random-state",
+            "start": 30,
+            "end": 52,
+            "heading": "Собственный Random и повторяемое состояние"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-random-selection",
+            "start": 54,
+            "end": 86,
+            "heading": "Границы и выборка без возврата"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-string-constants",
+            "start": 88,
+            "end": 110,
+            "heading": "ASCII-константы string и правила алфавита"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-random-state",
+            "start": 481,
+            "end": 503,
+            "heading": "A private Random and reproducible state"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-random-selection",
+            "start": 505,
+            "end": 537,
+            "heading": "Bounds and sampling without replacement"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-string-constants",
+            "start": 539,
+            "end": 561,
+            "heading": "string ASCII constants and alphabet rules"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-random-state",
+            "start": 61,
+            "end": 83,
+            "heading": "Собственный Random и повторяемое состояние"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-random-selection",
+            "start": 85,
+            "end": 117,
+            "heading": "Границы и выборка без возврата"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-string-constants",
+            "start": 119,
+            "end": 141,
+            "heading": "ASCII-константы string и правила алфавита"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-random-state",
+            "start": 686,
+            "end": 708,
+            "heading": "A private Random and reproducible state"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-random-selection",
+            "start": 710,
+            "end": 742,
+            "heading": "Bounds and sampling without replacement"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-string-constants",
+            "start": 744,
+            "end": 766,
+            "heading": "string ASCII constants and alphabet rules"
+          }
+        ]
+      },
+      "qa": "Воспроизвести порядок выборок в заданной среде.",
+      "sources": [
+        "https://docs.python.org/3.14/library/random.html",
+        "https://docs.python.org/3.14/library/string.html"
+      ]
+    },
+    {
+      "id": "F33",
+      "section": "P6",
+      "title": "Представления чисел и контекст",
+      "before": "covered",
+      "baseline": "Объяснены ограничения и округление.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-decimal-input",
+            "start": 112,
+            "end": 134,
+            "heading": "Decimal: точная запись начинается на входе"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-decimal-context",
+            "start": 136,
+            "end": 162,
+            "heading": "Контекст и явно выбранное округление"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-fractions",
+            "start": 164,
+            "end": 186,
+            "heading": "Fraction и точное рациональное значение"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-complex",
+            "start": 188,
+            "end": 212,
+            "heading": "complex: две компоненты, а не порядок величин"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-decimal-input",
+            "start": 563,
+            "end": 585,
+            "heading": "Decimal: exact representation starts at input"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-decimal-context",
+            "start": 587,
+            "end": 613,
+            "heading": "Context and explicitly selected rounding"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-fractions",
+            "start": 615,
+            "end": 637,
+            "heading": "Fraction and exact rational values"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-complex",
+            "start": 639,
+            "end": 663,
+            "heading": "complex: two components rather than an ordering"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-decimal-input",
+            "start": 143,
+            "end": 165,
+            "heading": "Decimal: точная запись начинается на входе"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-decimal-context",
+            "start": 167,
+            "end": 193,
+            "heading": "Контекст и явно выбранное округление"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-fractions",
+            "start": 195,
+            "end": 217,
+            "heading": "Fraction и точное рациональное значение"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-complex",
+            "start": 219,
+            "end": 243,
+            "heading": "complex: две компоненты, а не порядок величин"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-decimal-input",
+            "start": 768,
+            "end": 790,
+            "heading": "Decimal: exact representation starts at input"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-decimal-context",
+            "start": 792,
+            "end": 818,
+            "heading": "Context and explicitly selected rounding"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-fractions",
+            "start": 820,
+            "end": 842,
+            "heading": "Fraction and exact rational values"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-complex",
+            "start": 844,
+            "end": 868,
+            "heading": "complex: two components rather than an ordering"
+          }
+        ]
+      },
+      "qa": "Разобрать отличие десятичной записи от входа float.",
+      "sources": [
+        "https://docs.python.org/3.14/library/decimal.html",
+        "https://docs.python.org/3.14/library/fractions.html"
+      ]
+    },
+    {
+      "id": "F34",
+      "section": "P6",
+      "title": "Байты, декодирование и нормализация",
+      "before": "covered",
+      "baseline": "Есть границы символов и разница видов проверок.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-text-bytes",
+            "start": 214,
+            "end": 237,
+            "heading": "str, bytes и явная кодировка UTF-8"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-normalization",
+            "start": 372,
+            "end": 394,
+            "heading": "Нормализация без потери значимых пробелов"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-text-bytes",
+            "start": 665,
+            "end": 688,
+            "heading": "str, bytes and explicit UTF-8"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-normalization",
+            "start": 823,
+            "end": 845,
+            "heading": "Normalisation without losing meaningful spaces"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-text-bytes",
+            "start": 245,
+            "end": 268,
+            "heading": "str, bytes и явная кодировка UTF-8"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-normalization",
+            "start": 482,
+            "end": 504,
+            "heading": "Нормализация без потери значимых пробелов"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-text-bytes",
+            "start": 870,
+            "end": 893,
+            "heading": "str, bytes and explicit UTF-8"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-normalization",
+            "start": 1107,
+            "end": 1129,
+            "heading": "Normalisation without losing meaningful spaces"
+          }
+        ]
+      },
+      "qa": "Не потерять пробелы и исходные байты отчёта.",
+      "sources": [
+        "https://docs.python.org/3.14/library/stdtypes.html",
+        "https://docs.python.org/3.14/library/io.html"
+      ]
+    },
+    {
+      "id": "F35",
+      "section": "P6",
+      "title": "Типы исключений, traceback, try, except, else, finally",
+      "before": "partial",
+      "baseline": "Были примеры перехвата и закрытия без полной последовательности ветвей.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-resource-lifetime",
+            "start": 266,
+            "end": 294,
+            "heading": "with и время жизни ресурса"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-resource-lifetime",
+            "start": 717,
+            "end": 745,
+            "heading": "with and resource lifetime"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-error-flow",
+            "start": 270,
+            "end": 297,
+            "heading": "Поток управления при ошибке"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-resource-lifetime",
+            "start": 355,
+            "end": 383,
+            "heading": "with и время жизни ресурса"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-error-flow",
+            "start": 895,
+            "end": 922,
+            "heading": "Control flow on failure"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-resource-lifetime",
+            "start": 980,
+            "end": 1008,
+            "heading": "with and resource lifetime"
+          }
+        ]
+      },
+      "qa": "Сравнить успех, сбой формата и неподходящий тип.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/errors.html",
+        "https://docs.python.org/3.14/library/exceptions.html"
+      ]
+    },
+    {
+      "id": "F36",
+      "section": "P6",
+      "title": "Явная ошибка, повторный выброс и причина",
+      "before": "absent",
+      "baseline": "Не объяснялся выбор между raise и raise from.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-raise-errors",
+            "start": 299,
+            "end": 326,
+            "heading": "Где отклонить данные и как сохранить причину"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-raise-errors",
+            "start": 924,
+            "end": 951,
+            "heading": "Where to reject data and preserve the cause"
+          }
+        ]
+      },
+      "qa": "Сохранить отличие неверной записи числа от нарушения диапазона.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/errors.html"
+      ]
+    },
+    {
+      "id": "F37",
+      "section": "P6",
+      "title": "Режимы файлов, with и буферы",
+      "before": "covered",
+      "baseline": "Описаны закрытие потока и ошибки открытия.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-open-modes",
+            "start": 239,
+            "end": 264,
+            "heading": "open и режимы r, w, a, x"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-resource-lifetime",
+            "start": 266,
+            "end": 294,
+            "heading": "with и время жизни ресурса"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-memory-streams",
+            "start": 296,
+            "end": 319,
+            "heading": "StringIO, BytesIO и явный newline"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-open-modes",
+            "start": 690,
+            "end": 715,
+            "heading": "open and modes r, w, a, x"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-resource-lifetime",
+            "start": 717,
+            "end": 745,
+            "heading": "with and resource lifetime"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-memory-streams",
+            "start": 747,
+            "end": 770,
+            "heading": "StringIO, BytesIO and explicit newline"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-open-modes",
+            "start": 328,
+            "end": 353,
+            "heading": "open и режимы r, w, a, x"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-resource-lifetime",
+            "start": 355,
+            "end": 383,
+            "heading": "with и время жизни ресурса"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-memory-streams",
+            "start": 406,
+            "end": 429,
+            "heading": "StringIO, BytesIO и явный newline"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-open-modes",
+            "start": 953,
+            "end": 978,
+            "heading": "open and modes r, w, a, x"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-resource-lifetime",
+            "start": 980,
+            "end": 1008,
+            "heading": "with and resource lifetime"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-memory-streams",
+            "start": 1031,
+            "end": 1054,
+            "heading": "StringIO, BytesIO and explicit newline"
+          }
+        ]
+      },
+      "qa": "Защитить существующий отчёт от перезаписи.",
+      "sources": [
+        "https://docs.python.org/3.14/tutorial/inputoutput.html",
+        "https://docs.python.org/3.14/library/io.html"
+      ]
+    },
+    {
+      "id": "F38",
+      "section": "P6",
+      "title": "pathlib и относительные пути",
+      "before": "absent",
+      "baseline": "Файловый ввод был без разбора объектов пути.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-paths",
+            "start": 385,
+            "end": 404,
+            "heading": "Путь к отчёту и содержимое файла"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-paths",
+            "start": 1010,
+            "end": 1029,
+            "heading": "Report paths and file contents"
+          }
+        ]
+      },
+      "qa": "Объяснить расхождение рабочих каталогов и риск перезаписи.",
+      "sources": [
+        "https://docs.python.org/3.14/library/pathlib.html"
+      ]
+    },
+    {
+      "id": "F39",
+      "section": "P6",
+      "title": "Чтение, запись, конец потока, позиция и отчёт",
+      "before": "covered",
+      "baseline": "Показаны пустая строка и восстановление позиции.",
+      "before_evidence": {
+        "ru": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-reading-eof",
+            "start": 321,
+            "end": 346,
+            "heading": "read, readline, readlines и конец потока"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-writing",
+            "start": 348,
+            "end": 370,
+            "heading": "write, writelines и print(file=...)"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-position",
+            "start": 396,
+            "end": 426,
+            "heading": "seek(0), tell и непрозрачная позиция"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "ru-report-pipeline",
+            "start": 428,
+            "end": 452,
+            "heading": "Небольшой отчёт по фиксированному текстовому формату"
+          }
+        ],
+        "en": [
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-reading-eof",
+            "start": 772,
+            "end": 797,
+            "heading": "read, readline, readlines and end of stream"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-writing",
+            "start": 799,
+            "end": 821,
+            "heading": "write, writelines and print(file=...)"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-position",
+            "start": 847,
+            "end": 877,
+            "heading": "seek(0), tell and an opaque position"
+          },
+          {
+            "file": "../../python2/editorial/P3.md",
+            "anchor": "en-report-pipeline",
+            "start": 879,
+            "end": 903,
+            "heading": "A small report from a fixed text format"
+          }
+        ]
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-reading-eof",
+            "start": 431,
+            "end": 456,
+            "heading": "read, readline, readlines и конец потока"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-writing",
+            "start": 458,
+            "end": 480,
+            "heading": "write, writelines и print(file=...)"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-position",
+            "start": 506,
+            "end": 536,
+            "heading": "seek(0), tell и непрозрачная позиция"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "ru-report-pipeline",
+            "start": 602,
+            "end": 626,
+            "heading": "Небольшой отчёт по фиксированному текстовому формату"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-reading-eof",
+            "start": 1056,
+            "end": 1081,
+            "heading": "read, readline, readlines and end of stream"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-writing",
+            "start": 1083,
+            "end": 1105,
+            "heading": "write, writelines and print(file=...)"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-position",
+            "start": 1131,
+            "end": 1161,
+            "heading": "seek(0), tell and an opaque position"
+          },
+          {
+            "file": "S06.md",
+            "anchor": "en-report-pipeline",
+            "start": 1227,
+            "end": 1251,
+            "heading": "A small report from a fixed text format"
+          }
+        ]
+      },
+      "qa": "Повторно прочитать запись и сохранить окончания строк.",
+      "sources": [
+        "https://docs.python.org/3.14/library/io.html",
+        "https://docs.python.org/3.14/tutorial/inputoutput.html"
+      ]
+    },
+    {
+      "id": "F40",
+      "section": "P6",
+      "title": "Сериализация, файлы и преобразование типов JSON",
+      "before": "absent",
+      "baseline": "Не объяснялись преобразования между объектами Python и текстом JSON.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-json-values",
+            "start": 538,
+            "end": 561,
+            "heading": "JSON и объекты Python"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-json-values",
+            "start": 1163,
+            "end": 1186,
+            "heading": "JSON and Python objects"
+          }
+        ]
+      },
+      "qa": "Проверить потерю типа ключа при обратном преобразовании.",
+      "sources": [
+        "https://docs.python.org/3.14/library/json.html"
+      ]
+    },
+    {
+      "id": "F41",
+      "section": "P6",
+      "title": "Ошибки синтаксиса JSON, форма и контракт",
+      "before": "absent",
+      "baseline": "Обход вложенного словаря в P4 не объяснял декодирование JSON.",
+      "before_evidence": {
+        "ru": [],
+        "en": []
+      },
+      "after": "covered",
+      "evidence": {
+        "ru": [
+          {
+            "file": "S06.md",
+            "anchor": "ru-json-contract",
+            "start": 563,
+            "end": 600,
+            "heading": "Как отличить ошибку документа от ошибки поля"
+          }
+        ],
+        "en": [
+          {
+            "file": "S06.md",
+            "anchor": "en-json-contract",
+            "start": 1188,
+            "end": 1225,
+            "heading": "Distinguishing document errors from field errors"
+          }
+        ]
+      },
+      "qa": "Отделить ошибку документа от отсутствия, null, bool и нуля.",
+      "sources": [
+        "https://docs.python.org/3.14/library/json.html",
+        "https://docs.python.org/3.14/library/exceptions.html"
+      ]
+    }
+  ],
+  "discussion": [
+    {
+      "section": "P1",
+      "ru": {
+        "general": "Как CPython исполняет скрипт?",
+        "follow_up": "Почему один и тот же фрагмент работает в REPL и падает при отдельном запуске?"
+      },
+      "en": {
+        "general": "How does CPython run a script?",
+        "follow_up": "Why might a snippet work in the REPL but fail as a standalone script?"
+      }
+    },
+    {
+      "section": "P2",
+      "ru": {
+        "general": "Как for получает очередную запись?",
+        "follow_up": "Что потеряет отчёт, если его заголовок проверили вызовом next на источнике без заголовка?"
+      },
+      "en": {
+        "general": "How does for obtain the next record?",
+        "follow_up": "What would a report lose if next was used to inspect a header on a headerless source?"
+      }
+    },
+    {
+      "section": "P3",
+      "ru": {
+        "general": "Как отличить изменение объекта от изменения привязки?",
+        "follow_up": "Что увидит сохранённая ссылка после замены полного среза?"
+      },
+      "en": {
+        "general": "How do mutation and rebinding differ?",
+        "follow_up": "What does an earlier reference see after a full slice assignment?"
+      }
+    },
+    {
+      "section": "P4",
+      "ru": {
+        "general": "Как выбрать структуру для сравнения отчётов?",
+        "follow_up": "Какая пара входов обнаружит потерю кратности при сравнении множеств?"
+      },
+      "en": {
+        "general": "How would you choose a representation for report comparison?",
+        "follow_up": "Which pair of inputs reveals lost multiplicity when comparing sets?"
+      }
+    },
+    {
+      "section": "P5",
+      "ru": {
+        "general": "Когда выполняется тело генераторной функции?",
+        "follow_up": "Как ранняя остановка может скрыть ошибку последней строки?"
+      },
+      "en": {
+        "general": "When does a generator function run its body?",
+        "follow_up": "How can early termination hide a bad final row?"
+      }
+    },
+    {
+      "section": "P6",
+      "ru": {
+        "general": "Как проверить импорт отчёта из JSON?",
+        "follow_up": "Чем различаются сбой чтения, неверный документ и недопустимое поле?"
+      },
+      "en": {
+        "general": "How would you check importing a JSON report?",
+        "follow_up": "How do read failure, malformed input and a field contract violation differ?"
+      }
+    }
+  ],
+  "assessment": "ASSESSMENT_EVIDENCE.json",
+  "counts": {
+    "before": {
+      "covered": 23,
+      "partial": 10,
+      "absent": 8
+    },
+    "after": {
+      "covered": 41
+    }
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "status": "READY_FOR_LOCAL_IMPORT",
+  "code": "PYTHON2",
+  "titles": {
+    "ru": "Python 2: коллекции, функции и файлы",
+    "en": "Python 2: collections, functions and files"
+  },
+  "source": "https://stepik.org/course/68343/promo",
+  "purpose": "Второй курс Python 3 для QA: самостоятельные RU/EN объяснения, примеры и выборочный банк; без приписывания чтения закрытых шагов курса.",
+  "parts": [
+    {
+      "id": "P1",
+      "title": "Коллекции и тестовые данные",
+      "title_en": "Collections and test data",
+      "topics": [
+        {
+          "id": "C01",
+          "title": "bool, None и отсутствие значения",
+          "title_en": "bool, None and absence",
+          "article_anchors": [
+            "presence"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C02",
+          "title": "Вложенный список как таблица проверок",
+          "title_en": "A nested list as a table of checks",
+          "article_anchors": [
+            "nested-lists"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C03",
+          "title": "Повторение ссылок и независимые строки",
+          "title_en": "Repeated references and independent rows",
+          "article_anchors": [
+            "independent-rows"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C04",
+          "title": "Граница поверхностной копии",
+          "title_en": "The boundary of a shallow copy",
+          "article_anchors": [
+            "copying"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C05",
+          "title": "Кортеж: фиксированная структура и запятая",
+          "title_en": "Tuple: fixed structure and the comma",
+          "article_anchors": [
+            "tuple-shape"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C06",
+          "title": "Распаковка и точное число полей",
+          "title_en": "Unpacking and the exact field count",
+          "article_anchors": [
+            "unpacking"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C07",
+          "title": "Вложенная изменяемость и хешируемость",
+          "title_en": "Nested mutability and hashability",
+          "article_anchors": [
+            "hashability"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C08",
+          "title": "Множество: уникальность без позиций",
+          "title_en": "Set: uniqueness without positions",
+          "article_anchors": [
+            "sets"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C09",
+          "title": "Операции над наборами ожидаемых и фактических ID",
+          "title_en": "Operations on expected and actual ID sets",
+          "article_anchors": [
+            "set-operations"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C10",
+          "title": "Изменение set и роль frozenset",
+          "title_en": "Mutating set and the role of frozenset",
+          "article_anchors": [
+            "set-methods"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C11",
+          "title": "Словарь: ключ и связанное значение",
+          "title_en": "Dictionary: a key and its associated value",
+          "article_anchors": [
+            "dict-keys"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C12",
+          "title": "get, индекс и None вместо отсутствия",
+          "title_en": "get, indexing and None versus absence",
+          "article_anchors": [
+            "missing"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C13",
+          "title": "setdefault и накопление значений",
+          "title_en": "setdefault and accumulating values",
+          "article_anchors": [
+            "defaults-counts"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C14",
+          "title": "Обновление, порядок и представления словаря",
+          "title_en": "Updates, order and dictionary views",
+          "article_anchors": [
+            "dict-order"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C15",
+          "title": "Вложенный payload и копирование",
+          "title_en": "A nested payload and copying",
+          "article_anchors": [
+            "nested-dicts"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "C16",
+          "title": "Включения set и dict без скрытой смены смысла",
+          "title_en": "Set and dict comprehensions without changing meaning",
+          "article_anchors": [
+            "comprehensions"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        }
+      ],
+      "questions": 15,
+      "tasks": 5
+    },
+    {
+      "id": "P2",
+      "title": "Расширенные возможности функций",
+      "title_en": "Advanced functions",
+      "topics": [
+        {
+          "id": "F01",
+          "title": "Параметр, аргумент и сигнатура",
+          "title_en": "Parameter, argument and signature",
+          "article_anchors": [
+            "parameters"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F02",
+          "title": "Позиционный и именованный вызов",
+          "title_en": "Positional and keyword calls",
+          "article_anchors": [
+            "binding"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F03",
+          "title": "Маркеры / и * в сигнатуре",
+          "title_en": "The / and * signature markers",
+          "article_anchors": [
+            "markers"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F04",
+          "title": "Default и состояние между вызовами",
+          "title_en": "Defaults and state between calls",
+          "article_anchors": [
+            "default-state"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F05",
+          "title": "*args собирает позиционные аргументы",
+          "title_en": "*args collects positional arguments",
+          "article_anchors": [
+            "args"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F06",
+          "title": "**kwargs собирает дополнительные именованные аргументы",
+          "title_en": "**kwargs collects additional keyword arguments",
+          "article_anchors": [
+            "kwargs"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F07",
+          "title": "* и ** при вызове распаковывают данные",
+          "title_en": "Call-side * and ** unpack data",
+          "article_anchors": [
+            "call-unpacking"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F08",
+          "title": "Функция как объект и callback",
+          "title_en": "Function objects and callbacks",
+          "article_anchors": [
+            "callables"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F09",
+          "title": "key= задаёт извлекаемое значение",
+          "title_en": "key= defines the extracted value",
+          "article_anchors": [
+            "sorting-key"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F10",
+          "title": "lambda и обычная def",
+          "title_en": "lambda and ordinary def",
+          "article_anchors": [
+            "lambda"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F11",
+          "title": "map, filter и одноразовый ленивый обход",
+          "title_en": "map, filter and one-pass lazy traversal",
+          "article_anchors": [
+            "lazy-map-filter"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F12",
+          "title": "reduce сворачивает данные слева направо",
+          "title_en": "reduce folds data from left to right",
+          "article_anchors": [
+            "reduce"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F13",
+          "title": "any/all, пустой вход и короткий обход",
+          "title_en": "any/all, empty input and early termination",
+          "article_anchors": [
+            "any-all"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F14",
+          "title": "zip соединяет позиции, strict проверяет длины",
+          "title_en": "zip pairs positions; strict checks lengths",
+          "article_anchors": [
+            "zip"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F15",
+          "title": "enumerate: номер рядом с элементом",
+          "title_en": "enumerate: a counter beside each element",
+          "article_anchors": [
+            "enumerate"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F16",
+          "title": "LEGB, замыкание и позднее чтение имени",
+          "title_en": "LEGB, closures and late name lookup",
+          "article_anchors": [
+            "scope-closures"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "F17",
+          "title": "Сохранять контракт при сокращении кода",
+          "title_en": "Preserve the contract when shortening code",
+          "article_anchors": [
+            "refactoring"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        }
+      ],
+      "questions": 15,
+      "tasks": 5
+    },
+    {
+      "id": "P3",
+      "title": "Стандартная библиотека и файлы",
+      "title_en": "Standard library and files",
+      "topics": [
+        {
+          "id": "S01",
+          "title": "Модуль, import и пространство имён",
+          "title_en": "Modules, import and namespaces",
+          "article_anchors": [
+            "modules"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S02",
+          "title": "Собственный Random и повторяемое состояние",
+          "title_en": "A private Random and reproducible state",
+          "article_anchors": [
+            "random-state"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S03",
+          "title": "Границы и выборка без возврата",
+          "title_en": "Bounds and sampling without replacement",
+          "article_anchors": [
+            "random-selection"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S04",
+          "title": "ASCII-константы string и правила алфавита",
+          "title_en": "string ASCII constants and alphabet rules",
+          "article_anchors": [
+            "string-constants"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S05",
+          "title": "Decimal: точная запись начинается на входе",
+          "title_en": "Decimal: exact representation starts at input",
+          "article_anchors": [
+            "decimal-input"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S06",
+          "title": "Контекст и явно выбранное округление",
+          "title_en": "Context and explicitly selected rounding",
+          "article_anchors": [
+            "decimal-context"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S07",
+          "title": "Fraction и точное рациональное значение",
+          "title_en": "Fraction and exact rational values",
+          "article_anchors": [
+            "fractions"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S08",
+          "title": "complex: две компоненты, а не порядок величин",
+          "title_en": "complex: two components rather than an ordering",
+          "article_anchors": [
+            "complex"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S09",
+          "title": "str, bytes и явная кодировка UTF-8",
+          "title_en": "str, bytes and explicit UTF-8",
+          "article_anchors": [
+            "text-bytes"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S10",
+          "title": "open и режимы r, w, a, x",
+          "title_en": "open and modes r, w, a, x",
+          "article_anchors": [
+            "open-modes"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S11",
+          "title": "with и время жизни ресурса",
+          "title_en": "with and resource lifetime",
+          "article_anchors": [
+            "resource-lifetime"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S12",
+          "title": "StringIO, BytesIO и явный newline",
+          "title_en": "StringIO, BytesIO and explicit newline",
+          "article_anchors": [
+            "memory-streams"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S13",
+          "title": "read, readline, readlines и конец потока",
+          "title_en": "read, readline, readlines and end of stream",
+          "article_anchors": [
+            "reading-eof"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S14",
+          "title": "write, writelines и print(file=...)",
+          "title_en": "write, writelines and print(file=...)",
+          "article_anchors": [
+            "writing"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S15",
+          "title": "Нормализация без потери значимых пробелов",
+          "title_en": "Normalisation without losing meaningful spaces",
+          "article_anchors": [
+            "normalization"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S16",
+          "title": "seek(0), tell и непрозрачная позиция",
+          "title_en": "seek(0), tell and an opaque position",
+          "article_anchors": [
+            "position"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        },
+        {
+          "id": "S17",
+          "title": "Небольшой отчёт по фиксированному текстовому формату",
+          "title_en": "A small report from a fixed text format",
+          "article_anchors": [
+            "report-pipeline"
+          ],
+          "source_url": "https://stepik.org/course/68343/promo"
+        }
+      ],
+      "questions": 15,
+      "tasks": 5
+    }
+  ],
+  "source_reading": {
+    "accessed_on": "2026-12-14",
+    "scope": "Открытая программа; сведения переданы координатором после просмотра пользовательского браузера. Web-извлечение редактора вернуло страницу без читаемых строк.",
+    "lesson_steps_read": 0,
+    "programme_ledger": "COURSE_READING.md",
+    "identifier_note": "C/F/S — локальные редакторские темы, не номера уроков или шагов Stepik.",
+    "excluded": [
+      "Итоговые работы",
+      "Минипроекты",
+      "turtle",
+      "Monte Carlo",
+      "Bogosort",
+      "HTTP-проект",
+      "OOP",
+      "pytest",
+      "Playwright",
+      "Особенности Python 3.15"
+    ]
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "target": "3.14",
+    "verified_patch": "3.14.2"
+  },
+  "editorial_review": {
+    "author_semantic_review": "PASS",
+    "coordinator_editorial_review": "PASS",
+    "human_acceptance": "NOT_RUN",
+    "technical_import": "NOT_RUN",
+    "external_sources": "INTERVIEW_SOURCES.md",
+    "review": "REVIEW.md",
+    "verification": "verification.json",
+    "completed_on": "2026-12-15",
+    "readiness_note": "Готовность редактора при полном PASS и совпадающих SHA; не означает человеческую приёмку или выполненный импорт."
+  }
+}
+

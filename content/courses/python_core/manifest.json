@@ -1,0 +1,22 @@
+{
+  "schema": "qil-python-core-v1",
+  "base_sha256": "82d3d3d63b9d329e55c448da63f5cdb658ac7f71b26ce78427c54be60cb4a3fe",
+  "release": {
+    "revision": "core-fundamentals-2026-12-23-v1",
+    "ready_sha256": "cb311504dc4dd51d7ba4b87024ce621ebb2ab02af03314143b5538f38ce8f8c3",
+    "runtime_sha256": "32c967461519f4653593f5b4044d835f60aa43ac0b89d7a1a1c2dd7018eb7341",
+    "sizes": {
+      "questions": [18, 16, 16, 16, 17, 20],
+      "tasks": [6, 6, 5, 5, 6, 7],
+      "terms": 22
+    }
+  },
+  "titles": {
+    "ru": "Python Core: основы языка, коллекции, функции и файлы",
+    "en": "Python Core: language foundations, collections, functions and files"
+  },
+  "sources": [
+    {"course": "python1", "sha256": "74544ed9789c37b3babbcbbf5a43cba72788bbfb5ba334fbc41a9b79d08b3028"},
+    {"course": "python2", "sha256": "6668527d315f7f6c1affc6e0aac415a8216bb6e1859262b803d815f9b802bd36"}
+  ]
+}

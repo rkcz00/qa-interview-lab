@@ -72,6 +72,8 @@ class Topic(models.Model):
 
     def validate_for_publication(self):
         self._require_saved_topic()
+        if self.curriculum_code == "PYTHON2_MERGED":
+            raise ValidationError("Архив объединённой темы нельзя публиковать.", code="merged_topic")
         require_translations(self.translations.all(), fields=("title",), label="Тема")
         sections = list(self.sections.filter(status=TopicStatus.PUBLISHED).prefetch_related("translations"))
         if not sections:

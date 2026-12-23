@@ -1,0 +1,738 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P3",
+  "questions": [
+    {
+      "id": "P3-Q01",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S01"
+      ],
+      "stem": {
+        "ru": "Что верно об import и пространстве имён?",
+        "en": "What is true about import and namespaces?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "import string as symbols меняет алгоритмы модуля.",
+          "en": "import string as symbols changes the module's algorithms."
+        },
+        {
+          "id": "B",
+          "ru": "from fractions import Fraction связывает конкретное имя Fraction.",
+          "en": "from fractions import Fraction binds the particular name Fraction."
+        },
+        {
+          "id": "C",
+          "ru": "Стандартные модули этой части требуют установки через pip.",
+          "en": "The standard-library modules in this part require pip installation."
+        },
+        {
+          "id": "D",
+          "ru": "Явный модульный префикс помогает видеть происхождение функции.",
+          "en": "An explicit module prefix helps show a function's origin."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "B описывает импорт имени, D — прозрачность происхождения. A неверен: alias меняет локальное имя, не алгоритм. C неверен: рассматривается стандартная библиотека.",
+        "en": "B describes importing a name; D describes visible origin. A is wrong because an alias changes the local name, not the algorithm. C is wrong because these modules are standard-library modules."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-modules"
+        ],
+        "en": [
+          "P3.md#en-modules"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q02",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "S02"
+      ],
+      "stem": {
+        "ru": "Что нужно для повторения последовательности Random в учебном сценарии?",
+        "en": "What is needed to reproduce a Random sequence in an educational scenario?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Одинаковые seed, входы, порядок вызовов и версия среды.",
+          "en": "Matching seed, inputs, call order and environment version."
+        },
+        {
+          "id": "B",
+          "ru": "Только одинаковое число напечатанных результатов, независимо от вызовов.",
+          "en": "Only equal counts of printed results regardless of calls."
+        },
+        {
+          "id": "C",
+          "ru": "Новый seed на каждом шаге гарантирует независимые разные значения.",
+          "en": "Reseeding on every step guarantees independent distinct values."
+        },
+        {
+          "id": "D",
+          "ru": "Seed гарантирует одинаковые выборки всех алгоритмов при любой будущей версии.",
+          "en": "A seed guarantees identical samples from every algorithm in every future version."
+        }
+      ],
+      "correct_option_ids": [
+        "A"
+      ],
+      "rationale": {
+        "ru": "A фиксирует состояние и ход вычислений. B игнорирует продвижение состояния, C может повторять первый выбор, D обещает неподтверждённую межверсионную стабильность.",
+        "en": "A specifies state and execution path. B ignores state advancement; C may repeat the first draw; D promises unsupported cross-version stability."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-random-state"
+        ],
+        "en": [
+          "P3.md#en-random-state"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q03",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S03"
+      ],
+      "stem": {
+        "ru": "Какие правила случайного выбора верны?",
+        "en": "Which random-selection rules are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "randrange(2, 5) может вернуть 5.",
+          "en": "randrange(2, 5) can return 5."
+        },
+        {
+          "id": "B",
+          "ru": "randint(2, 5) включает оба конца.",
+          "en": "randint(2, 5) includes both endpoints."
+        },
+        {
+          "id": "C",
+          "ru": "sample выбирает позиции без возврата; повторные значения исходной population могут остаться.",
+          "en": "sample selects positions without replacement; repeated population values may remain."
+        },
+        {
+          "id": "D",
+          "ru": "choice([]) возвращает None.",
+          "en": "choice([]) returns None."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "B включает 2 и 5; C различает позиции и значения. A неверен: stop исключён. D неверен: пустой choice вызывает IndexError.",
+        "en": "B includes 2 and 5; C distinguishes positions from values. A is wrong because stop is excluded. D is wrong because empty choice raises IndexError."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-random-selection"
+        ],
+        "en": [
+          "P3.md#en-random-selection"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q04",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S04"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о string-константах верны?",
+        "en": "Which statements about string constants are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "string.digits — строка символов, а не список целых.",
+          "en": "string.digits is a string of characters rather than integer values."
+        },
+        {
+          "id": "B",
+          "ru": "string.ascii_letters включает все Unicode-буквы.",
+          "en": "string.ascii_letters includes all Unicode letters."
+        },
+        {
+          "id": "C",
+          "ru": "string.printable гарантирует отсутствие переводов строки.",
+          "en": "string.printable guarantees no line terminators."
+        },
+        {
+          "id": "D",
+          "ru": "string.whitespace включает табуляцию и переводы строки.",
+          "en": "string.whitespace includes tabs and line terminators."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A описывает тип digits, D — состав whitespace. B неверен: набор ограничен ASCII. C неверен: printable включает whitespace.",
+        "en": "A describes digits' type; D describes whitespace. B is wrong because the alphabet is ASCII-limited. C is wrong because printable includes whitespace."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-string-constants"
+        ],
+        "en": [
+          "P3.md#en-string-constants"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q05",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "S05"
+      ],
+      "stem": {
+        "ru": "Почему Decimal('0.1') и Decimal(0.1) могут различаться?",
+        "en": "Why can Decimal('0.1') and Decimal(0.1) differ?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Decimal всегда округляет любую строку до целого.",
+          "en": "Decimal always rounds every string to an integer."
+        },
+        {
+          "id": "B",
+          "ru": "Строка передаёт точную десятичную запись, float уже содержит двоичное приближение.",
+          "en": "The string supplies an exact decimal representation; the float already contains a binary approximation."
+        },
+        {
+          "id": "C",
+          "ru": "Decimal(0.1) сначала автоматически восстанавливает исходную строку '0.1'.",
+          "en": "Decimal(0.1) automatically reconstructs the original string '0.1' first."
+        },
+        {
+          "id": "D",
+          "ru": "Различие означает, что строковые числа нельзя складывать через Decimal.",
+          "en": "The difference means string-supplied Decimal values cannot be added."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B указывает источник точности. A неверен: конструктор не округляет произвольно до целого. C неверен: намерение пользователя не восстанавливается. D неверен: арифметика Decimal из строк поддерживается.",
+        "en": "B identifies the source of precision. A is wrong because construction does not arbitrarily round to integers. C is wrong because intent is not reconstructed. D is wrong because arithmetic on string-supplied Decimals is supported."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-decimal-input"
+        ],
+        "en": [
+          "P3.md#en-decimal-input"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q06",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S06"
+      ],
+      "stem": {
+        "ru": "Что верно о Decimal-контексте и округлении?",
+        "en": "What is true about Decimal context and rounding?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "prec=4 означает ровно четыре знака после точки во всех значениях.",
+          "en": "prec=4 means exactly four fractional places in every value."
+        },
+        {
+          "id": "B",
+          "ru": "Конструктор из строки при prec=4 обязан обрезать '12.3456' до 12.35.",
+          "en": "String construction with prec=4 must truncate '12.3456' to 12.35."
+        },
+        {
+          "id": "C",
+          "ru": "localcontext восстанавливает прежний контекст после блока.",
+          "en": "localcontext restores the previous context after its block."
+        },
+        {
+          "id": "D",
+          "ru": "ROUND_HALF_UP и ROUND_HALF_EVEN могут различаться на середине.",
+          "en": "ROUND_HALF_UP and ROUND_HALF_EVEN can differ at halfway values."
+        }
+      ],
+      "correct_option_ids": [
+        "C",
+        "D"
+      ],
+      "rationale": {
+        "ru": "C описывает область временного контекста, D — необходимость выбранной политики. A неверен: prec считает значащие цифры. B неверен: строковый конструктор сохраняет цифры, контекст ограничивает арифметику.",
+        "en": "C describes temporary context scope; D motivates an explicit policy. A is wrong because prec counts significant digits. B is wrong because string construction retains digits while context limits arithmetic."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-decimal-context"
+        ],
+        "en": [
+          "P3.md#en-decimal-context"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q07",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S07"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о Fraction верны?",
+        "en": "Which statements about Fraction are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Fraction(6, 8) нормализуется к 3/4.",
+          "en": "Fraction(6, 8) normalises to 3/4."
+        },
+        {
+          "id": "B",
+          "ru": "Fraction(0.1) обязан быть ровно Fraction(1, 10).",
+          "en": "Fraction(0.1) must equal Fraction(1, 10) exactly."
+        },
+        {
+          "id": "C",
+          "ru": "Нулевой знаменатель допустим и означает отсутствие результата.",
+          "en": "A zero denominator is valid and means no result."
+        },
+        {
+          "id": "D",
+          "ru": "limit_denominator выбирает приближение с ограничением знаменателя.",
+          "en": "limit_denominator chooses an approximation with a bounded denominator."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A — сокращение дроби, D — явная аппроксимация. B неверен: float уже приближён. C неверен: нулевой знаменатель вызывает ZeroDivisionError.",
+        "en": "A is fraction reduction; D is deliberate approximation. B is wrong because the float is already approximate. C is wrong because a zero denominator raises ZeroDivisionError."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-fractions"
+        ],
+        "en": [
+          "P3.md#en-fractions"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q08",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S08"
+      ],
+      "stem": {
+        "ru": "Что верно для value = complex(3, 4)?",
+        "en": "What is true for value = complex(3, 4)?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "value.real равно 4, value.imag равно 3.",
+          "en": "value.real is 4 and value.imag is 3."
+        },
+        {
+          "id": "B",
+          "ru": "abs(value) равно 5.0.",
+          "en": "abs(value) is 5.0."
+        },
+        {
+          "id": "C",
+          "ru": "value < complex(4, 3) даёт обычный bool порядка.",
+          "en": "value < complex(4, 3) produces an ordinary ordering bool."
+        },
+        {
+          "id": "D",
+          "ru": "value.conjugate() меняет знак мнимой части.",
+          "en": "value.conjugate() changes the imaginary component's sign."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "B использует модуль 3+4j, D — сопряжение. A переставляет компоненты. C неверен: обычного порядка complex нет, возникает TypeError.",
+        "en": "B uses the magnitude of 3+4j; D describes conjugation. A swaps components. C is wrong because complex has no ordinary ordering and raises TypeError."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-complex"
+        ],
+        "en": [
+          "P3.md#en-complex"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q09",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S09"
+      ],
+      "stem": {
+        "ru": "Какие правила текста и bytes корректны?",
+        "en": "Which rules about text and bytes are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "encode('utf-8') превращает str в bytes.",
+          "en": "encode('utf-8') converts str to bytes."
+        },
+        {
+          "id": "B",
+          "ru": "str(data) всегда эквивалентен data.decode('utf-8').",
+          "en": "str(data) is always equivalent to data.decode('utf-8')."
+        },
+        {
+          "id": "C",
+          "ru": "Часть многобайтового символа может вызвать UnicodeDecodeError при отдельном decode.",
+          "en": "Part of a multibyte character may raise UnicodeDecodeError when decoded separately."
+        },
+        {
+          "id": "D",
+          "ru": "len(str) всегда совпадает с длиной его UTF-8 bytes.",
+          "en": "len(str) always equals its UTF-8 byte length."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A задаёт кодирование, C — требование полной последовательности. B неверен: str(bytes) создаёт представление. D неверен: кодовая точка может занимать несколько байтов.",
+        "en": "A describes encoding; C requires a complete sequence. B is wrong because str(bytes) creates a representation. D is wrong because a code point may occupy multiple bytes."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-text-bytes"
+        ],
+        "en": [
+          "P3.md#en-text-bytes"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q10",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S10"
+      ],
+      "stem": {
+        "ru": "Какие правила режимов open верны?",
+        "en": "Which open-mode rules are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "w обрезает существующий файл при открытии.",
+          "en": "w truncates an existing file when opened."
+        },
+        {
+          "id": "B",
+          "ru": "x обрезает существующий файл так же, как w.",
+          "en": "x truncates an existing file just like w."
+        },
+        {
+          "id": "C",
+          "ru": "a сохраняет содержимое и добавляет в конец.",
+          "en": "a preserves contents and appends at the end."
+        },
+        {
+          "id": "D",
+          "ru": "rb читает str и требует encoding='utf-8'.",
+          "en": "rb reads str and requires encoding='utf-8'."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A описывает w, C — append. B неверен: x вызывает FileExistsError при существующем имени. D неверен: rb читает bytes и не принимает encoding.",
+        "en": "A describes w; C describes append. B is wrong because x raises FileExistsError for an existing name. D is wrong because rb reads bytes and does not take encoding."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-open-modes"
+        ],
+        "en": [
+          "P3.md#en-open-modes"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q11",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "S11"
+      ],
+      "stem": {
+        "ru": "Какое утверждение о with и файловом ресурсе верно?",
+        "en": "Which statement about with and a file resource is correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "with всегда подавляет исключение внутри блока.",
+          "en": "with always suppresses an exception inside its block."
+        },
+        {
+          "id": "B",
+          "ru": "Файл закрывается при выходе, включая путь с исключением; само исключение не обязано подавляться.",
+          "en": "The file closes on exit, including an exception path; the exception need not be suppressed."
+        },
+        {
+          "id": "C",
+          "ru": "После закрытия StringIO getvalue гарантированно возвращает сохранённый буфер.",
+          "en": "After StringIO closes, getvalue is guaranteed to return its buffer."
+        },
+        {
+          "id": "D",
+          "ru": "with автоматически читает всё содержимое.",
+          "en": "with automatically reads all contents."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B разделяет cleanup и обработку ошибки. A/D приписывают with лишнее действие. C неверен: буфер закрытого StringIO уже недоступен через getvalue.",
+        "en": "B separates cleanup from exception handling. A/D assign unrelated behavior to with. C is wrong because closed StringIO no longer exposes its buffer through getvalue."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-resource-lifetime"
+        ],
+        "en": [
+          "P3.md#en-resource-lifetime"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q12",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S12"
+      ],
+      "stem": {
+        "ru": "Какие свойства StringIO/BytesIO верны?",
+        "en": "Which StringIO/BytesIO properties are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "StringIO принимает текст, BytesIO — bytes.",
+          "en": "StringIO accepts text; BytesIO accepts bytes."
+        },
+        {
+          "id": "B",
+          "ru": "У StringIO и текстового open одинаковый default newline=None.",
+          "en": "StringIO and text open share default newline=None."
+        },
+        {
+          "id": "C",
+          "ru": "Начальное содержимое StringIO автоматически ставит позицию в конец.",
+          "en": "Initial StringIO contents automatically place position at the end."
+        },
+        {
+          "id": "D",
+          "ru": "getvalue возвращает содержимое без изменения позиции.",
+          "en": "getvalue returns contents without changing position."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A различает виды потока, D — получение буфера. B неверен: у StringIO default newline='\\n', у open None. C неверен: начальная позиция 0.",
+        "en": "A distinguishes stream types; D describes buffer retrieval. B is wrong because StringIO defaults newline to '\\n', while open uses None. C is wrong because initial position is 0."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-memory-streams"
+        ],
+        "en": [
+          "P3.md#en-memory-streams"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q13",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "S13"
+      ],
+      "stem": {
+        "ru": "Что отличает пустую строку данных от EOF при вызове readline() без ограничения размера?",
+        "en": "What distinguishes a blank data line from EOF when readline() is called without a size limit?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Пустая строка данных всегда даёт None, EOF даёт 0.",
+          "en": "A blank data line always gives None; EOF gives 0."
+        },
+        {
+          "id": "B",
+          "ru": "При окончании LF пустая строка даёт '\\n', EOF — ''.",
+          "en": "With LF endings, a blank line gives '\\n'; EOF gives ''."
+        },
+        {
+          "id": "C",
+          "ru": "Оба случая всегда дают один и тот же ''.",
+          "en": "Both cases always give the same ''."
+        },
+        {
+          "id": "D",
+          "ru": "EOF автоматически возвращает позицию в начало.",
+          "en": "EOF automatically rewinds to the beginning."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B сохраняет перевод строки у пустой записи и отличает отсутствие данных. A/C неверно описывают результат, D неверен: чтение не перезапускается.",
+        "en": "B retains a blank record's terminator and distinguishes no remaining data. A/C misdescribe the results; D is wrong because reading does not restart."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-reading-eof"
+        ],
+        "en": [
+          "P3.md#en-reading-eof"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q14",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S14"
+      ],
+      "stem": {
+        "ru": "Какие правила записи текста верны?",
+        "en": "Which text-writing rules are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "write всегда добавляет перевод строки.",
+          "en": "write always adds a line terminator."
+        },
+        {
+          "id": "B",
+          "ru": "writelines записывает строки подряд без автоматических разделителей.",
+          "en": "writelines writes strings consecutively without automatic separators."
+        },
+        {
+          "id": "C",
+          "ru": "print(file=...) использует sep/end.",
+          "en": "print(file=...) uses sep/end."
+        },
+        {
+          "id": "D",
+          "ru": "Текстовый write всегда возвращает количество UTF-8 байтов.",
+          "en": "Text write always returns the number of UTF-8 bytes."
+        }
+      ],
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "rationale": {
+        "ru": "B описывает writelines, C — обычный print с другим потоком. A неверен: окончание нужно передать. D неверен: текстовый write считает символы, двоичный — байты.",
+        "en": "B describes writelines; C is ordinary print targeting another stream. A is wrong because terminators must be supplied. D is wrong because text write counts characters, while binary write counts bytes."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-writing"
+        ],
+        "en": [
+          "P3.md#en-writing"
+        ]
+      }
+    },
+    {
+      "id": "P3-Q15",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "S15"
+      ],
+      "stem": {
+        "ru": "Что верно о нормализации строк отчёта?",
+        "en": "What is true about normalising report lines?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "После разрешённой нормализации окончаний removesuffix('\\n') сохраняет значимые пробелы.",
+          "en": "After permitted newline normalisation, removesuffix('\\n') preserves meaningful spaces."
+        },
+        {
+          "id": "B",
+          "ru": "strip всегда эквивалентен удалению одного LF.",
+          "en": "strip is always equivalent to removing one LF."
+        },
+        {
+          "id": "C",
+          "ru": "Для точной проверки bytes даже замена CRLF на LF меняет данные.",
+          "en": "For exact byte checks, replacing CRLF with LF changes data."
+        },
+        {
+          "id": "D",
+          "ru": "removesuffix добавляет LF, если его не было.",
+          "en": "removesuffix adds LF when absent."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A удаляет только заданный суффикс, C различает текстовую и побайтовую проверку. B неверен: strip удаляет пробелы с обоих краёв. D неверен: без суффикса строка сохраняется.",
+        "en": "A removes only the specified suffix; C distinguishes text from byte checking. B is wrong because strip removes edge whitespace. D is wrong because an absent suffix leaves the string unchanged."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-normalization"
+        ],
+        "en": [
+          "P3.md#en-normalization"
+        ]
+      }
+    }
+  ]
+}
+

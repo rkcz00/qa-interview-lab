@@ -1,0 +1,183 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P3",
+  "python_version": "3.14",
+  "tasks": [
+    {
+      "id": "P3-T01",
+      "coverage_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "prompt": {
+        "ru": "Определите единственный вывод. Два генератора начинают с одинаковым seed; угадывать случайные ID не требуется.",
+        "en": "Determine the exact output. Both generators start with the same seed; no random ID needs to be guessed."
+      },
+      "code": "import random\nimport string\n\nleft = random.Random(27)\nright = random.Random(27)\nprint(left.sample([\"A\", \"B\", \"C\"], 2) == right.sample([\"A\", \"B\", \"C\"], 2))\nprint(left.randint(5, 5), right.randrange(4, 5))\nprint(\"é\" in string.ascii_letters, string.digits[-1])\n",
+      "expected_stdout": "True\n5 4\nFalse 9\n",
+      "expected_answer": "True\n5 4\nFalse 9",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Одинаковые генераторы делают одинаковый первый sample. Два диапазона одноэлементны и дают 5 и 4. é не входит в ASCII-буквы, последний символ digits — 9.",
+        "en": "Matching generators make matching first samples. Singleton ranges return 5 and 4. é is outside ASCII letters; the last digits character is 9."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-modules",
+          "P3.md#ru-random-state",
+          "P3.md#ru-random-selection",
+          "P3.md#ru-string-constants"
+        ],
+        "en": [
+          "P3.md#en-modules",
+          "P3.md#en-random-state",
+          "P3.md#en-random-selection",
+          "P3.md#en-string-constants"
+        ]
+      }
+    },
+    {
+      "id": "P3-T02",
+      "coverage_ids": [
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "prompt": {
+        "ru": "Что напечатает десятичная арифметика и рациональная сумма?",
+        "en": "What do decimal arithmetic and the rational sum print?"
+      },
+      "code": "from decimal import Decimal, localcontext\nfrom fractions import Fraction\n\nwith localcontext() as context:\n    context.prec = 4\n    total = Decimal(\"1.20\") + Decimal(\"2.30\")\n    print(total, Fraction(2, 4) + Fraction(1, 4))\nprint(Decimal(0.1) == Decimal(\"0.1\"))\n",
+      "expected_stdout": "3.50 3/4\nFalse\n",
+      "expected_answer": "3.50 3/4\nFalse",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Строковые Decimal дают 3.50, сумма сокращённых рациональных значений — 3/4. Decimal из float 0.1 отличается от точной десятичной записи.",
+        "en": "String-supplied Decimals give 3.50; the rational sum reduces to 3/4. Decimal constructed from float 0.1 differs from the exact decimal string."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-decimal-input",
+          "P3.md#ru-decimal-context",
+          "P3.md#ru-fractions"
+        ],
+        "en": [
+          "P3.md#en-decimal-input",
+          "P3.md#en-decimal-context",
+          "P3.md#en-fractions"
+        ]
+      }
+    },
+    {
+      "id": "P3-T03",
+      "coverage_ids": [
+        "S09",
+        "S12",
+        "S13",
+        "S16"
+      ],
+      "prompt": {
+        "ru": "Определите вывод двоичного буфера. В UTF-8 é занимает два байта.",
+        "en": "Determine the binary-buffer output. In UTF-8, é occupies two bytes."
+      },
+      "code": "from io import BytesIO\n\ndata = \"é\\n\".encode(\"utf-8\")\nwith BytesIO(data) as stream:\n    print(stream.read(2).decode(\"utf-8\"))\n    print(stream.tell())\n    stream.seek(0)\n    print(len(stream.read()))\n",
+      "expected_stdout": "é\n2\n3\n",
+      "expected_answer": "é\n2\n3",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Первое чтение берёт полную двухбайтовую é и декодирует её. Позиция двоичного потока равна 2. После seek(0) читаются все три байта, включая LF.",
+        "en": "The first read obtains the complete two-byte é and decodes it. Binary position is 2. After seek(0), all three bytes including LF are read."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-text-bytes",
+          "P3.md#ru-memory-streams",
+          "P3.md#ru-reading-eof",
+          "P3.md#ru-position"
+        ],
+        "en": [
+          "P3.md#en-text-bytes",
+          "P3.md#en-memory-streams",
+          "P3.md#en-reading-eof",
+          "P3.md#en-position"
+        ]
+      }
+    },
+    {
+      "id": "P3-T04",
+      "coverage_ids": [
+        "S12",
+        "S13",
+        "S16"
+      ],
+      "prompt": {
+        "ru": "Что напечатает чтение с сохранением CRLF и повторный обход?",
+        "en": "What do CRLF-preserving reads and a second traversal print?"
+      },
+      "code": "import io\n\nwith io.StringIO(\"X\\r\\n\\r\\n\", newline=\"\") as stream:\n    print(repr(stream.readline()))\n    print(repr(stream.readline()))\n    print(repr(stream.readline()))\n    stream.seek(0)\n    print(len(stream.readlines()))\n",
+      "expected_stdout": "'X\\r\\n'\n'\\r\\n'\n''\n2\n",
+      "expected_answer": "'X\\r\\n'\n'\\r\\n'\n''\n2",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "newline='' сохраняет CRLF в обеих строках. Третье чтение даёт EOF ''. После перемещения в начало readlines собирает две строки.",
+        "en": "newline='' retains CRLF in both lines. The third read returns EOF ''. Rewinding lets readlines collect two lines."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-memory-streams",
+          "P3.md#ru-reading-eof",
+          "P3.md#ru-position"
+        ],
+        "en": [
+          "P3.md#en-memory-streams",
+          "P3.md#en-reading-eof",
+          "P3.md#en-position"
+        ]
+      }
+    },
+    {
+      "id": "P3-T05",
+      "coverage_ids": [
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "prompt": {
+        "ru": "Определите вывод отчёта и последующей записи. Вход имеет ровно два поля на строку, как в статье.",
+        "en": "Determine the report output and subsequent write. Each input line has exactly two fields, as in the article."
+      },
+      "code": "import io\n\nwith io.StringIO(\"A,201\\nB,503\\n\", newline=\"\\n\") as source, io.StringIO(newline=\"\\n\") as report:\n    for line in source:\n        name, raw = line.removesuffix(\"\\n\").split(\",\")\n        if 200 <= int(raw) < 300:\n            report.write(f\"{name}:ok\\n\")\n    print(repr(report.getvalue()))\n    print(report.write(\"end\\n\"))\n    report.seek(0)\n    print(repr(report.read()))\n",
+      "expected_stdout": "'A:ok\\n'\n4\n'A:ok\\nend\\n'\n",
+      "expected_answer": "'A:ok\\n'\n4\n'A:ok\\nend\\n'",
+      "answer_mode": "lf_exact_v1",
+      "rationale": {
+        "ru": "Отбор записывает только A. getvalue не меняет текущую конечную позицию, поэтому следующая write добавляет end и возвращает 4 символа. seek(0) позволяет прочитать весь итоговый отчёт.",
+        "en": "The filter writes only A. getvalue leaves the current end position unchanged, so the next write adds end and returns 4 characters. seek(0) permits reading the complete report."
+      },
+      "evidence": {
+        "ru": [
+          "P3.md#ru-memory-streams",
+          "P3.md#ru-reading-eof",
+          "P3.md#ru-writing",
+          "P3.md#ru-normalization",
+          "P3.md#ru-position",
+          "P3.md#ru-report-pipeline"
+        ],
+        "en": [
+          "P3.md#en-memory-streams",
+          "P3.md#en-reading-eof",
+          "P3.md#en-writing",
+          "P3.md#en-normalization",
+          "P3.md#en-position",
+          "P3.md#en-report-pipeline"
+        ]
+      }
+    }
+  ]
+}
+

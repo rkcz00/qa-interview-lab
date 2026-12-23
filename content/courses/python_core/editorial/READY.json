@@ -1,0 +1,19 @@
+{
+  "schema": "qil-python-core-ready-v1",
+  "status": "READY_FOR_INTEGRATION",
+  "revision": "core-fundamentals-2026-12-23-v1",
+  "files": {
+    "ADDITIONS.json": "715a508372d5ba6da014970a1496fdc141f0a39b33ccf5e738cc61f8c1b8bb00",
+    "ASSESSMENT_EVIDENCE.json": "131fac81fd1fd28d06e4531b5fda759033d7ae4fb5ce64efbf377cb9be014e85",
+    "readiness.json": "4f48e82fac8d692bbda6283669549f1f39559b21a269b41ca7009569842e0f6f",
+    "READINESS.md": "e89f0eaedfa85c49c0111357efb54c8eb008f380d72466b703c800d2f0e4d879",
+    "S01.md": "c67b70b0ec9d0334a02949b3d398eee7ee40b7c15aaa2bc1322749aa0cedfbb1",
+    "S02.md": "b576c2d881debe1fe6d7f5411c3e4ba8e9b9fd2eeda3613594874f50682ae88a",
+    "S03.md": "389780caea1e508ebe209b91af8804667669db42cab6c5ae46bd3d8f1a091d01",
+    "S04.md": "30179a7d6c7d217e94bdf6d11425b8fa789e0c96fc5e18601352160db43144d6",
+    "S05.md": "b9913af71490e1f39fb21428c7df151b9b6b97221820cd5be9ccbd46207bf9ef",
+    "S06.md": "553c19bf71877695cc9b7e40d47442995251e2167634c225702eb8331b53cf82",
+    "verification.json": "d17cac3299ff190c6921d4315738cb0169b0cfaeafacff8073c5e0c67e1439e9",
+    "verify_content.py": "344dd9ec51c3df5ef06aac61c3e1ba9fc0c03a1b815be3fb25f6ef24292dffb6"
+  }
+}

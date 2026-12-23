@@ -23,7 +23,16 @@ def main():
         cursor.execute("SELECT current_database()")
         if cursor.fetchone()[0] != database:
             raise RuntimeError("Wrong actual fixture database")
-    if action in {"create", "course"} and not ids:
+    if action == "core" and not ids:
+        from tools.python_core import consolidate
+        state, pk, sections = consolidate(database, confirmed=True, create=True)
+        if state != "created":
+            raise RuntimeError("Fixture must own both roots")
+        archive = Topic.objects.get(curriculum_code="PYTHON2_MERGED")
+        task = PracticeTask.objects.filter(section_id=sections[3]).first()
+        result = {"id": str(pk), "archive": str(archive.pk), "task": str(task.pk),
+                  "sections": [str(key) for key in sections]}
+    elif action in {"create", "course"} and not ids:
         if action == "course":
             from tools.import_sectioned_course import import_course
             result = import_course(database, confirmed=True)

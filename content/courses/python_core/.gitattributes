@@ -1,0 +1,3 @@
+# Release checks authenticate the exact bytes listed by READY.json.
+editorial/** -text
+manifest.json text eol=lf

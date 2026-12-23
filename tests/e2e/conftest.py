@@ -143,6 +143,8 @@ def auth_app():
             payload = json.loads(result.stdout)
             if action in {"create", "course"}:
                 owned_sectioned_topics.add(payload["id"])
+            if action == "core":
+                owned_sectioned_topics.update((payload["id"], payload["archive"]))
             if action == "cleanup":
                 owned_sectioned_topics.remove(topic_id)
             return payload

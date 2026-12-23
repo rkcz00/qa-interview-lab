@@ -57,6 +57,8 @@ class SectionSubmissionSerializer(serializers.Serializer):
         snapshot = instance.task_snapshot
         if "section_id" in snapshot:
             language = self.context.get("language") or instance.submitted_language
+            # Navigation follows the current section. The grading snapshot stays historical.
+            payload["topic_id"] = str(instance.task.section.topic_id)
             payload.update(section_id=snapshot["section_id"], section_title=snapshot["section_titles"][language])
         return payload
 

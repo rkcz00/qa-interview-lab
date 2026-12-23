@@ -27,6 +27,7 @@ export interface ApiClientOptions {
   timeoutMs?: number
   onProgressReset?: (reason: 'reset' | 'session') => void
   onProgressScopeInvalidated?: () => void
+  onTopicMoved?: (previousId: string, currentId: string) => void
 }
 
 function configurationError(): never {
@@ -136,6 +137,13 @@ export function createApiClient(options: ApiClientOptions) {
     try {
       if (!response.ok) {
         const { error } = decode.errorEnvelope(payload)
+        if (body === undefined && response.status === 404 && error.code === 'not_found') {
+          const previous = /^topics\/([1-9]\d*)\//u.exec(path)?.[1]
+          const current = response.headers.get('X-QIL-Canonical-Topic')
+          if (previous && current && /^[1-9]\d{0,18}$/u.test(current) && previous !== current) {
+            options.onTopicMoved?.(previous, current)
+          }
+        }
         if (error.code === 'progress_reset') signalReset()
         throw new ApiError({ ...error, status: response.status, kind: 'http' })
       }

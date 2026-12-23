@@ -1,0 +1,314 @@
+{
+  "schema": "qil-python-core-verification-v1",
+  "status": "PASS",
+  "implementation": "cpython",
+  "version": "3.14.2",
+  "sections": [
+    {
+      "section": "P1",
+      "original_example_pairs": 15,
+      "new_example_pairs": 4,
+      "new_questions": 3,
+      "new_tasks": 1,
+      "anchor_pairs": 17
+    },
+    {
+      "section": "P2",
+      "original_example_pairs": 19,
+      "new_example_pairs": 1,
+      "new_questions": 1,
+      "new_tasks": 1,
+      "anchor_pairs": 18
+    },
+    {
+      "section": "P3",
+      "original_example_pairs": 42,
+      "new_example_pairs": 1,
+      "new_questions": 1,
+      "new_tasks": 0,
+      "anchor_pairs": 28
+    },
+    {
+      "section": "P4",
+      "original_example_pairs": 16,
+      "new_example_pairs": 1,
+      "new_questions": 1,
+      "new_tasks": 0,
+      "anchor_pairs": 17
+    },
+    {
+      "section": "P5",
+      "original_example_pairs": 18,
+      "new_example_pairs": 3,
+      "new_questions": 2,
+      "new_tasks": 1,
+      "anchor_pairs": 20
+    },
+    {
+      "section": "P6",
+      "original_example_pairs": 17,
+      "new_example_pairs": 6,
+      "new_questions": 5,
+      "new_tasks": 2,
+      "anchor_pairs": 24
+    }
+  ],
+  "reviewed_source_pins": [
+    "4b03d486a3d63f553d0fdf96b2295cbeb42cb66e5a3aa28b81cd7010bc6fee97",
+    "84b026a3b76a22f581d0a19f6f4acd1c6f3f073d2d1fe351f7016efb09d01107",
+    "cf653493789ca851ea9e84afebf8fd3271df428b1ac397bc07ebeeeb1b261c1e",
+    "6dc580402fa695b9aeb69d1b71564078d0ea1ce1f23bedb7bfbb4b40a549325c",
+    "21590d4aaed7c92b4a45186dbed4102fdeb968a13d465f1737fed42f8a8c7886",
+    "5ddc175db9c5ffece7418886d32a9cffcc47c80cbcf298a096fc58df46569318",
+    "74544ed9789c37b3babbcbbf5a43cba72788bbfb5ba334fbc41a9b79d08b3028",
+    "6668527d315f7f6c1affc6e0aac415a8216bb6e1859262b803d815f9b802bd36"
+  ],
+  "original_articles_matched": 12,
+  "original_mcq": 90,
+  "original_tasks": 30,
+  "original_terms": 16,
+  "added_mcq": 13,
+  "added_tasks": 5,
+  "added_terms": 6,
+  "assessment_evidence": 24,
+  "hash_seeds": [
+    "11",
+    "2053"
+  ],
+  "timeout_seconds": 5,
+  "processes": 74,
+  "stdout_policy": "exact including final LF after platform CRLF conversion",
+  "checks": "Local Markdown links to inputs, RU/EN evidence, lines, keys, shapes, original code and outputs, UTF-8 LF",
+  "manual_review": "Author review of bilingual explanations, distractors and task outcomes",
+  "not_run": [
+    "learner code",
+    "package management",
+    "integration",
+    "human acceptance",
+    "external URL sweep"
+  ],
+  "runs": [
+    {
+      "label": "P1/ru/example-1",
+      "sha256": "f784fb7a93e6276ee3a4e7c5c6592da16046237f855bc4759469897cf5e54ab6",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/ru/example-2",
+      "sha256": "c6a617c585914b40eeec554e69f911b2e42f1f2b9793028c46a80e670356683f",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/ru/example-3",
+      "sha256": "c4139dde12a9a867022eea9387e4348f52b13d9ac263d0ab1bd35f6d34b81d9e",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/ru/example-13",
+      "sha256": "e9bceb9295a0a178eb67048b5cb24fe0fd9bf8679259a3c11e40bb74c46c13b4",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/en/example-1",
+      "sha256": "f784fb7a93e6276ee3a4e7c5c6592da16046237f855bc4759469897cf5e54ab6",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/en/example-2",
+      "sha256": "c6a617c585914b40eeec554e69f911b2e42f1f2b9793028c46a80e670356683f",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/en/example-3",
+      "sha256": "c4139dde12a9a867022eea9387e4348f52b13d9ac263d0ab1bd35f6d34b81d9e",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/en/example-13",
+      "sha256": "e9bceb9295a0a178eb67048b5cb24fe0fd9bf8679259a3c11e40bb74c46c13b4",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P1/task-60",
+      "sha256": "04f167a8f587dbe9c047e23c71030d63ea13de8e8d77c93e7c43e4ceacb7b88c",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P2/ru/example-2",
+      "sha256": "9b2204f556f20c47831b51ff80ff0a6142d1ed2fb566c15b005b340c8f1f6d7b",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P2/en/example-2",
+      "sha256": "9b2204f556f20c47831b51ff80ff0a6142d1ed2fb566c15b005b340c8f1f6d7b",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P2/task-60",
+      "sha256": "52532b2cec3d722c3da0ea4f656c1d921f64ea13cedda604352a7f35b5bd5658",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P3/ru/example-28",
+      "sha256": "cc37fe25fd9714b6bdfdd07472e1da26bce4fa8308aced680043de1e43bd0fe8",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P3/en/example-28",
+      "sha256": "cc37fe25fd9714b6bdfdd07472e1da26bce4fa8308aced680043de1e43bd0fe8",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P4/ru/example-16",
+      "sha256": "6fcbbcb91006e316d1f8db7745a9127ceac7af985073819d1f647ea250cb9e03",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P4/en/example-16",
+      "sha256": "6fcbbcb91006e316d1f8db7745a9127ceac7af985073819d1f647ea250cb9e03",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/ru/example-9",
+      "sha256": "65b00512174542d4842d0b67b7a7b6d009bcb78b210f5a92db5c7f5068332f51",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/ru/example-14",
+      "sha256": "c84d251f1068d3c14faeda771edcb86cd374b5e62159c8e77ee186a1749cb2b7",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/ru/example-20",
+      "sha256": "d5c83a6d80958c2f70dbed83ab6bf496c79b3d9bbdded759ff18f7743b995c14",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/en/example-9",
+      "sha256": "65b00512174542d4842d0b67b7a7b6d009bcb78b210f5a92db5c7f5068332f51",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/en/example-14",
+      "sha256": "c84d251f1068d3c14faeda771edcb86cd374b5e62159c8e77ee186a1749cb2b7",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/en/example-20",
+      "sha256": "d5c83a6d80958c2f70dbed83ab6bf496c79b3d9bbdded759ff18f7743b995c14",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P5/task-60",
+      "sha256": "77ae1f74b273ac99cb4e2c5fc4f0addfbad90529afe5066ddf246e4cac586f70",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/ru/example-2",
+      "sha256": "7c22291ffc203a59788ff1bc938714e8e360a8f6ed64165da935e597ece516e3",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/ru/example-11",
+      "sha256": "183d3aa82512984a289f189089ada31196b2748ad7b8732ae2651a5e08abf6e2",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/ru/example-12",
+      "sha256": "c6f5e75b1efd7636546aac2b81d3bf3e73e53873ffc37068675d6d24409d0fdb",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/ru/example-15",
+      "sha256": "5e06ab114ec18f8d753f12a44749cc699c4de72e669dc138db389fcd188c83f2",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/ru/example-21",
+      "sha256": "f3271e35feedd6ec0aeac3003cf224d0c07a532e50709be98c23ce66eb200732",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/ru/example-22",
+      "sha256": "01e2f724413e61a268a5c3c10df5336fd6acfedfec50504fbf41c0d62a24507f",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/en/example-2",
+      "sha256": "7c22291ffc203a59788ff1bc938714e8e360a8f6ed64165da935e597ece516e3",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/en/example-11",
+      "sha256": "183d3aa82512984a289f189089ada31196b2748ad7b8732ae2651a5e08abf6e2",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/en/example-12",
+      "sha256": "c6f5e75b1efd7636546aac2b81d3bf3e73e53873ffc37068675d6d24409d0fdb",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/en/example-15",
+      "sha256": "5e06ab114ec18f8d753f12a44749cc699c4de72e669dc138db389fcd188c83f2",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/en/example-21",
+      "sha256": "f3271e35feedd6ec0aeac3003cf224d0c07a532e50709be98c23ce66eb200732",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/en/example-22",
+      "sha256": "01e2f724413e61a268a5c3c10df5336fd6acfedfec50504fbf41c0d62a24507f",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/task-60",
+      "sha256": "6a3130c20369aab178809ae4c13fe3ec466d4b0d93200b8d99ac247bf4d9ca1b",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    },
+    {
+      "label": "P6/task-70",
+      "sha256": "c81e2595c8c8a3f1d07977a7c572a80a46e91048adef59735315d9d69144f633",
+      "stdout_exact_lf": true,
+      "stderr_empty": true
+    }
+  ]
+}

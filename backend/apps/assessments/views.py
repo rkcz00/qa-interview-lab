@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from rest_framework.exceptions import UnsupportedMediaType, ValidationError
 
+from apps.learning.merged_links import topic_not_found
 from apps.learning.models import AssessmentMode, Topic, TopicSection, TopicStatus
 from apps.learning.serializers import language_from_query
 from config.api import authentication_required, error_response, method_not_allowed, parse_json_payload, pk_from_path
@@ -49,7 +50,7 @@ def _learner_endpoint(method, *, resource="Attempt"):
                     return authentication_required()
                 return view(request, *args, **kwargs)
             except Http404:
-                return error_response("not_found", "Requested resource not found.", 404)
+                return topic_not_found(method, kwargs.get("topic_id"))
             except UnsupportedMediaType:
                 return error_response("unsupported_media_type", "Expected application/json.", 415)
             except ProgressWriteError as exc:
@@ -160,7 +161,8 @@ def attempt_history(request):
     _require_no_query(request)
     attempts = (
         Attempt.objects.filter(user_id=request.user.pk, status=AttemptStatus.SUBMITTED)
-        .only("topic_id", "status", "submitted_language", "submitted_at", "content_snapshot", "correct_count", "total_count")
+        .select_related("section")
+        .only("topic_id", "section__topic_id", "status", "submitted_language", "submitted_at", "content_snapshot", "correct_count", "total_count")
         .order_by("-submitted_at", "-pk")
     )
     return JsonResponse({"data": SubmittedAttemptSerializer(attempts, many=True).data})

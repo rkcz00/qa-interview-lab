@@ -1,0 +1,1031 @@
+{
+  "schema": "qil-python-core-additions-v1",
+  "sections": [
+    {
+      "code": "P1",
+      "questions": [
+        {
+          "position": 160,
+          "question_type": "multiple_choice",
+          "translations": {
+            "ru": {
+              "text": "Что верно для запуска исходного скрипта в CPython 3.14? Выберите все верные утверждения."
+            },
+            "en": {
+              "text": "Which statements apply when CPython 3.14 runs a source script? Select all that apply."
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Выражение 2 + 3 на отдельной строке автоматически печатает 5, как в REPL."
+                },
+                "en": {
+                  "text": "A standalone 2 + 3 prints 5 automatically as in the REPL."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Перед выполнением CPython компилирует исходный текст в байткод."
+                },
+                "en": {
+                  "text": "CPython compiles source to bytecode before execution."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Если синтаксическая ошибка только в последней строке, все предыдущие строки файла обязательно выполнятся."
+                },
+                "en": {
+                  "text": "If only the last line contains a syntax error, every earlier line in the file must run."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Новый процесс не получает автоматически имена, присвоенные в отдельном интерактивном сеансе."
+                },
+                "en": {
+                  "text": "A fresh process does not automatically inherit names assigned in a separate interactive session."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 170,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Пользователь набрал 0 и нажал Enter. Что вернёт input() без преобразований?"
+            },
+            "en": {
+              "text": "A user types 0 and presses Enter. What does input() return without conversions?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Целое число 0."
+                },
+                "en": {
+                  "text": "The integer 0."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Пустую строку."
+                },
+                "en": {
+                  "text": "An empty string."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Строку \"0\" без перевода строки."
+                },
+                "en": {
+                  "text": "The string \"0\" without a newline."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Строку \"0\" с завершающим переводом строки."
+                },
+                "en": {
+                  "text": "The string \"0\" with a trailing newline."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 180,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Почему проверку обязательного входного поля нельзя поручить только assert?"
+            },
+            "en": {
+              "text": "Why must a mandatory input check not rely solely on assert?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "При ложном условии assert всегда продолжает выполнение без исключения."
+                },
+                "en": {
+                  "text": "A false assertion always continues without raising."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "При запуске с -O проверка может исчезнуть."
+                },
+                "en": {
+                  "text": "Running with -O can omit the check."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "assert проверяет только числовые равенства."
+                },
+                "en": {
+                  "text": "assert only checks numeric equality."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Сообщение assert всегда вычисляется до условия."
+                },
+                "en": {
+                  "text": "The assertion message is always evaluated before the condition."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "position": 60,
+          "source_type": "python",
+          "source_text": "a = [\"A\"]\nb = a\na[0] = \"B\"\na = [\"C\"]\nprint(a[0], b[0], sep=\"/\")\n",
+          "input_data": "",
+          "environment": "CPython 3.14; stdin is empty. The application never executes the submitted answer.",
+          "output_spec": "stdout: omit only the final LF; preserve internal spaces, line endings and order. stderr is empty.",
+          "expected_answer": "C/B",
+          "normalization_mode": "lf_exact_v1",
+          "translations": {
+            "ru": {
+              "title": "Задача 6. Общая ссылка",
+              "prompt": "Что напечатает код? Сохраните порядок строк и пробелы."
+            },
+            "en": {
+              "title": "Task 6. Shared reference",
+              "prompt": "What does the code print? Preserve line order and spaces."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "P2",
+      "questions": [
+        {
+          "position": 160,
+          "question_type": "multiple_choice",
+          "translations": {
+            "ru": {
+              "text": "После it = iter([7, 8]) уже вызвали next(it) один раз. Что верно в этот момент? Выберите все подходящие варианты."
+            },
+            "en": {
+              "text": "After it = iter([7, 8]), next(it) has been called once. Which statements hold now? Select all that apply."
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "iter(it) вернёт тот же итератор."
+                },
+                "en": {
+                  "text": "iter(it) returns the same iterator."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Новый for по it начнёт с 7."
+                },
+                "en": {
+                  "text": "A new for over it starts with 7."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Следующий next(it, 0) вернёт 8."
+                },
+                "en": {
+                  "text": "The next call to next(it, 0) returns 8."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "На исчерпанном it вызов next(it, 0) обязательно вызовет StopIteration."
+                },
+                "en": {
+                  "text": "On exhausted it, next(it, 0) must raise StopIteration."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "position": 60,
+          "source_type": "python",
+          "source_text": "values = [0, 7]\nit = iter(values)\nprint(next(it, 9))\nfor item in it:\n    print(item)\nprint(next(it, 9))\n",
+          "input_data": "",
+          "environment": "CPython 3.14; stdin is empty. The application never executes the submitted answer.",
+          "output_spec": "stdout: omit only the final LF; preserve internal spaces, line endings and order. stderr is empty.",
+          "expected_answer": "0\n7\n9",
+          "normalization_mode": "lf_exact_v1",
+          "translations": {
+            "ru": {
+              "title": "Задача 6. Остаток обхода",
+              "prompt": "Что напечатает код? Сохраните порядок строк и пробелы."
+            },
+            "en": {
+              "title": "Task 6. Remaining traversal",
+              "prompt": "What does the code print? Preserve line order and spaces."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "P3",
+      "questions": [
+        {
+          "position": 160,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Прямой обход списка удаляет текущую запись. Почему соседняя запись справа может остаться непроверенной?"
+            },
+            "en": {
+              "text": "A forward list traversal removes the current record. Why might the next record go unchecked?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Любое удаление завершает for."
+                },
+                "en": {
+                  "text": "Any removal terminates the for loop."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Итератор переключается на неизменяемую копию списка."
+                },
+                "en": {
+                  "text": "The iterator switches to an immutable copy of the list."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Удаление из списка всегда вызывает RuntimeError."
+                },
+                "en": {
+                  "text": "List removal always raises RuntimeError."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Сосед сдвинулся влево, а итератор продолжил со следующего индекса."
+                },
+                "en": {
+                  "text": "The neighbor shifted left while the iterator advanced to the next index."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "code": "P4",
+      "questions": [
+        {
+          "position": 160,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Для строковых ID важна кратность каждого ID, но порядок свободный. Что само по себе проверяет это требование для двух списков?"
+            },
+            "en": {
+              "text": "Each string ID must occur the right number of times, in any order. Which check alone verifies this for two lists?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Сравнить множества и общее количество записей."
+                },
+                "en": {
+                  "text": "Compare the sets and the total record counts."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Сравнить словари количества вхождений по каждому ID."
+                },
+                "en": {
+                  "text": "Compare dictionaries of occurrence counts by ID."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Сравнить исходные списки на равенство с учётом порядка."
+                },
+                "en": {
+                  "text": "Compare the original lists for order-sensitive equality."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Сравнить только число разных ID."
+                },
+                "en": {
+                  "text": "Compare only the numbers of distinct IDs."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "code": "P5",
+      "questions": [
+        {
+          "position": 160,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Функция def scan() содержит print перед первым yield. Когда при обычном обходе впервые выполняется этот print?"
+            },
+            "en": {
+              "text": "A function defined as def scan() has a print before its first yield. During ordinary traversal, when does this print first run?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "При определении scan."
+                },
+                "en": {
+                  "text": "When scan is defined."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "При присваивании g = scan()."
+                },
+                "en": {
+                  "text": "When g = scan() is assigned."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "При первом next(g)."
+                },
+                "en": {
+                  "text": "On the first next(g)."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Только после исчерпания g."
+                },
+                "en": {
+                  "text": "Only after g is exhausted."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 170,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Внешняя функция задаёт count = 0. Как внутренней функции переназначить именно эту переменную через count += 1?"
+            },
+            "en": {
+              "text": "An outer function sets count = 0. How can an inner function use count += 1 to rebind that very variable?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Объявить nonlocal count до обращения к имени."
+                },
+                "en": {
+                  "text": "Declare nonlocal count before using the name."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Объявить global count."
+                },
+                "en": {
+                  "text": "Declare global count."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Снова присвоить локальному count значение 0 при каждом вызове."
+                },
+                "en": {
+                  "text": "Set a local count to 0 on every call."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Просто написать count += 1 без объявления и без локальной инициализации."
+                },
+                "en": {
+                  "text": "Just write count += 1 without a declaration or local initialization."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "position": 60,
+          "source_type": "python",
+          "source_text": "def steps():\n    print(\"start\")\n    yield 4\n    print(\"resume\")\n    yield 8\n\nit = steps()\nprint(\"ready\")\nprint(next(it))\nprint(list(it))\n",
+          "input_data": "",
+          "environment": "CPython 3.14; stdin is empty. The application never executes the submitted answer.",
+          "output_spec": "stdout: omit only the final LF; preserve internal spaces, line endings and order. stderr is empty.",
+          "expected_answer": "ready\nstart\n4\nresume\n[8]",
+          "normalization_mode": "lf_exact_v1",
+          "translations": {
+            "ru": {
+              "title": "Задача 6. Пауза на yield",
+              "prompt": "Что напечатает код? Сохраните порядок строк и пробелы."
+            },
+            "en": {
+              "title": "Task 6. Pause at yield",
+              "prompt": "What does the code print? Preserve line order and spaces."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "P6",
+      "questions": [
+        {
+          "position": 160,
+          "question_type": "multiple_choice",
+          "translations": {
+            "ru": {
+              "text": "Что верно для доступного модуля qa_tools.checks в обычном пакете? Выберите все подходящие варианты."
+            },
+            "en": {
+              "text": "Which statements apply to an importable module qa_tools.checks in a regular package? Select all that apply."
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "python -m qa_tools.checks запускает модуль как основную программу."
+                },
+                "en": {
+                  "text": "python -m qa_tools.checks runs the module as the main program."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "При обычном импорте qa_tools.checks его __name__ равно \"__main__\"."
+                },
+                "en": {
+                  "text": "An ordinary import of qa_tools.checks sets its __name__ to \"__main__\"."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Первый импорт пропускает все инструкции верхнего уровня."
+                },
+                "en": {
+                  "text": "The first import skips all top-level statements."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Для запуска через -m указывают имя модуля без .py."
+                },
+                "en": {
+                  "text": "Launching via -m takes the module name without .py."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 170,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "В терминале и редакторе доступны разные зависимости. Что выражает python -m pip при наличии pip?"
+            },
+            "en": {
+              "text": "A terminal and editor see different dependencies. What does python -m pip mean when pip is available?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Создание нового окружения для каждой команды."
+                },
+                "en": {
+                  "text": "Creating a new environment per command."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Выбор пакетов всех установленных версий Python."
+                },
+                "en": {
+                  "text": "Selecting packages from every installed Python version."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Обращение к pip через интерпретатор, выбранный командой python."
+                },
+                "en": {
+                  "text": "Invoking pip through the interpreter selected by the python command."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Активацию окружения по имени текущей папки."
+                },
+                "en": {
+                  "text": "Activating an environment based on the current directory name."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 180,
+          "question_type": "multiple_choice",
+          "translations": {
+            "ru": {
+              "text": "В try только преобразование int(raw), есть except ValueError, else и finally. Все три ветви только печатают метки. Что верно? Выберите все подходящие варианты."
+            },
+            "en": {
+              "text": "A try block only evaluates int(raw), with except ValueError, else and finally clauses that only print markers. Which statements hold? Select all that apply."
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Для \"bad\" после except выполнится else."
+                },
+                "en": {
+                  "text": "For \"bad\", else runs after except."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Для \"2\" выполнятся else и finally."
+                },
+                "en": {
+                  "text": "For \"2\", else and finally run."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Для None обработчик ValueError перехватит ошибку типа."
+                },
+                "en": {
+                  "text": "For None, ValueError handles the type error."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Для None выполнится finally, затем TypeError выйдет наружу."
+                },
+                "en": {
+                  "text": "For None, finally runs and TypeError then propagates."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 190,
+          "question_type": "single_choice",
+          "translations": {
+            "ru": {
+              "text": "Что произойдёт при построении Path(\"reports\") / \"run.v2.txt\" без вызовов чтения и записи?"
+            },
+            "en": {
+              "text": "What happens when building Path(\"reports\") / \"run.v2.txt\" without reading or writing?"
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Создаётся папка reports."
+                },
+                "en": {
+                  "text": "The reports directory is created."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Получается путь со stem равным \"run.v2\" и suffix равным \".txt\"."
+                },
+                "en": {
+                  "text": "The path has stem \"run.v2\" and suffix \".txt\"."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Сразу проверяется доступность отчёта для чтения."
+                },
+                "en": {
+                  "text": "Read permission for the report is checked immediately."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Существующий файл очищается."
+                },
+                "en": {
+                  "text": "An existing file is truncated."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "position": 200,
+          "question_type": "multiple_choice",
+          "translations": {
+            "ru": {
+              "text": "Что учитывают при проверке JSON со стандартным декодером? Выберите все подходящие варианты."
+            },
+            "en": {
+              "text": "What should be considered when checking JSON with the default decoder? Select all that apply."
+            }
+          },
+          "choices": [
+            {
+              "position": 10,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "Синтаксически верный документ может не иметь обязательного поля."
+                },
+                "en": {
+                  "text": "A syntactically valid document can lack a required field."
+                }
+              }
+            },
+            {
+              "position": 20,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "JSON null автоматически удаляет ключ из объекта."
+                },
+                "en": {
+                  "text": "JSON null automatically removes the key from the object."
+                }
+              }
+            },
+            {
+              "position": 30,
+              "is_correct": true,
+              "translations": {
+                "ru": {
+                  "text": "JSON true даёт значение типа bool и не проходит проверку type(value) is int."
+                },
+                "en": {
+                  "text": "JSON true produces a bool and fails type(value) is int."
+                }
+              }
+            },
+            {
+              "position": 40,
+              "is_correct": false,
+              "translations": {
+                "ru": {
+                  "text": "Массив после декодирования становится кортежем."
+                },
+                "en": {
+                  "text": "An array decodes to a tuple."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "position": 60,
+          "source_type": "python",
+          "source_text": "for n in [0, 2]:\n    try:\n        if n == 0:\n            raise ValueError(\"zero\")\n    except ValueError:\n        print(\"skip\")\n    else:\n        print(n)\n    finally:\n        print(\"end\")\n",
+          "input_data": "",
+          "environment": "CPython 3.14; stdin is empty. The application never executes the submitted answer.",
+          "output_spec": "stdout: omit only the final LF; preserve internal spaces, line endings and order. stderr is empty.",
+          "expected_answer": "skip\nend\n2\nend",
+          "normalization_mode": "lf_exact_v1",
+          "translations": {
+            "ru": {
+              "title": "Задача 6. Два пути обработки",
+              "prompt": "Что напечатает код? Сохраните порядок строк и пробелы."
+            },
+            "en": {
+              "title": "Task 6. Two execution paths",
+              "prompt": "What does the code print? Preserve line order and spaces."
+            }
+          }
+        },
+        {
+          "position": 70,
+          "source_type": "python",
+          "source_text": "import json\n\ndata = json.loads('{\"7\": [false, null, 0]}')\nprint(7 in data, \"7\" in data)\nfor value in data[\"7\"]:\n    print(value is None, type(value) is int)\n",
+          "input_data": "",
+          "environment": "CPython 3.14; stdin is empty. The application never executes the submitted answer.",
+          "output_spec": "stdout: omit only the final LF; preserve internal spaces, line endings and order. stderr is empty.",
+          "expected_answer": "False True\nFalse False\nTrue False\nFalse True",
+          "normalization_mode": "lf_exact_v1",
+          "translations": {
+            "ru": {
+              "title": "Задача 7. Типы после разбора",
+              "prompt": "Что напечатает код? Сохраните порядок строк и пробелы."
+            },
+            "en": {
+              "title": "Task 7. Types after parsing",
+              "prompt": "What does the code print? Preserve line order and spaces."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "position": 170,
+      "translations": {
+        "ru": {
+          "name": "Байткод",
+          "definition": "Внутренние инструкции, в которые CPython компилирует исходный код для выполнения. Формат может зависеть от версии."
+        },
+        "en": {
+          "name": "Bytecode",
+          "definition": "Internal instructions compiled from source by CPython for execution. Their format can depend on the version."
+        }
+      }
+    },
+    {
+      "position": 180,
+      "translations": {
+        "ru": {
+          "name": "Итерируемый объект",
+          "definition": "Источник, из которого iter получает итератор. Возможность начать независимый повторный обход зависит от источника."
+        },
+        "en": {
+          "name": "Iterable",
+          "definition": "A source from which iter obtains an iterator. The source determines whether independent repeated traversal is possible."
+        }
+      }
+    },
+    {
+      "position": 190,
+      "translations": {
+        "ru": {
+          "name": "Генераторная функция",
+          "definition": "Функция def с yield в собственном теле. Вызов возвращает генератор, тело начинает работать при запросе значения."
+        },
+        "en": {
+          "name": "Generator function",
+          "definition": "A function defined with def containing yield in its own body. A call returns a generator whose body starts on demand."
+        }
+      }
+    },
+    {
+      "position": 200,
+      "translations": {
+        "ru": {
+          "name": "Виртуальное окружение",
+          "definition": "Окружение проекта с выбранным Python и отдельным набором установленных пакетов."
+        },
+        "en": {
+          "name": "Virtual environment",
+          "definition": "A project environment with a selected Python interpreter and a separate set of installed packages."
+        }
+      }
+    },
+    {
+      "position": 210,
+      "translations": {
+        "ru": {
+          "name": "Исключение",
+          "definition": "Сигнал об отклонении от обычного пути выполнения. Подходящий обработчик может перехватить исключение, иначе оно распространяется дальше."
+        },
+        "en": {
+          "name": "Exception",
+          "definition": "A signal that interrupts normal control flow. A matching handler can catch it, otherwise it propagates."
+        }
+      }
+    },
+    {
+      "position": 220,
+      "translations": {
+        "ru": {
+          "name": "Сериализация",
+          "definition": "Преобразование данных в представление для хранения или передачи, например в текст JSON."
+        },
+        "en": {
+          "name": "Serialization",
+          "definition": "Converting data to a representation for storage or transfer, such as JSON text."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,744 @@
+{
+  "schema": "qil-python1-review-v1",
+  "part_id": "P1",
+  "questions": [
+    {
+      "id": "P1-Q01",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C01"
+      ],
+      "stem": {
+        "ru": "Какие различия между None, False и 0 важны для поля результата?",
+        "en": "Which distinctions between None, False, and 0 matter for a result field?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "value is None выделяет отсутствие, если так определён контракт.",
+          "en": "value is None identifies absence when the contract defines it that way."
+        },
+        {
+          "id": "B",
+          "ru": "not value выделяет только None.",
+          "en": "not value identifies only None."
+        },
+        {
+          "id": "C",
+          "ru": "True == 1 не доказывает, что точный тип True — int.",
+          "en": "True == 1 does not prove that True has exact type int."
+        },
+        {
+          "id": "D",
+          "ru": "Непустая строка \"0\" истинна.",
+          "en": "The nonempty string \"0\" is true."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A проверяет именно None; C отделяет равенство от точного типа; D следует из истинности непустой строки. B неверен: not объединяет также False, ноль и пустые контейнеры.",
+        "en": "A specifically tests None; C separates equality from exact type; D follows from nonempty-string truth. B is wrong: not also combines False, zero and empty containers."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-presence"
+        ],
+        "en": [
+          "P1.md#en-presence"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q02",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C02"
+      ],
+      "stem": {
+        "ru": "table = [[201, True], [404, False]]. Что означает len(table[1])?",
+        "en": "For table = [[201, True], [404, False]], what does len(table[1]) mean?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Число строк таблицы.",
+          "en": "The number of table rows."
+        },
+        {
+          "id": "B",
+          "ru": "Число элементов второй строки: 2.",
+          "en": "The number of elements in the second row: 2."
+        },
+        {
+          "id": "C",
+          "ru": "Число истинных полей второй строки: 1.",
+          "en": "The number of true fields in the second row: 1."
+        },
+        {
+          "id": "D",
+          "ru": "Первый статус второй строки: 404.",
+          "en": "The first status in the second row: 404."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: table[1] сначала выбирает вторую строку, len считает её два элемента. A относится к len(table), C к проверке истинности элементов, D к table[1][0].",
+        "en": "B: table[1] first selects the second row; len counts its two elements. A describes len(table), C would require truth checks, and D describes table[1][0]."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-nested-lists"
+        ],
+        "en": [
+          "P1.md#en-nested-lists"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q03",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C03"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о создании строк таблицы верны?",
+        "en": "Which statements about constructing table rows are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "[[0] * 2] * 3 содержит три ссылки на одну строку.",
+          "en": "[[0] * 2] * 3 contains three references to one row."
+        },
+        {
+          "id": "B",
+          "ru": "Одинаковый исходный вывод гарантирует независимость строк.",
+          "en": "Identical initial output guarantees independent rows."
+        },
+        {
+          "id": "C",
+          "ru": "[[0] * 2 for _ in range(3)] создаёт отдельную строку на каждом шаге.",
+          "en": "[[0] * 2 for _ in range(3)] creates a separate row on each iteration."
+        },
+        {
+          "id": "D",
+          "ru": "Повторение списка рекурсивно копирует его элементы.",
+          "en": "List repetition recursively copies its elements."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A объясняет общие изменения; C создаёт новый внутренний список каждый раз. B неверен: изменение одной ячейки может обнаружить скрытое разделение ссылок. D неверен: повторяются ссылки.",
+        "en": "A explains shared changes; C creates a new inner list each time. B is wrong: changing one cell can reveal shared references. D is wrong because references are repeated."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-independent-rows"
+        ],
+        "en": [
+          "P1.md#en-independent-rows"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q04",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C04"
+      ],
+      "stem": {
+        "ru": "Какие свойства копирования вложенных списков описаны верно?",
+        "en": "Which properties of copying nested lists are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "copy() создаёт новый внешний список.",
+          "en": "copy() creates a new outer list."
+        },
+        {
+          "id": "B",
+          "ru": "Изменение общей внутренней строки может быть видно через обе поверхностные копии.",
+          "en": "Mutating a shared inner row can be visible through both shallow copies."
+        },
+        {
+          "id": "C",
+          "ru": "deepcopy автоматически делает повторённые ссылки на одну строку независимыми строками.",
+          "en": "deepcopy automatically turns repeated references to one row into independent rows."
+        },
+        {
+          "id": "D",
+          "ru": "Замена строки во внешней копии и изменение ячейки общей строки — разные операции.",
+          "en": "Replacing a row in the outer copy differs from mutating a cell in a shared row."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A и B задают границу поверхностной копии; D отличает замену ссылки от мутации. C неверен: deepcopy отделяет структуру от исходника, но сохраняет общие ссылки внутри копируемой структуры.",
+        "en": "A and B describe the shallow-copy boundary; D distinguishes reference replacement from mutation. C is wrong: deepcopy separates the structure from its source but preserves sharing within the copied structure."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-copying"
+        ],
+        "en": [
+          "P1.md#en-copying"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q05",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C05"
+      ],
+      "stem": {
+        "ru": "Как создать одноэлементный кортеж со строкой C1?",
+        "en": "How do you create a singleton tuple containing the string C1?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "(\"C1\")",
+          "en": "(\"C1\")"
+        },
+        {
+          "id": "B",
+          "ru": "tuple(\"C1\")",
+          "en": "tuple(\"C1\")"
+        },
+        {
+          "id": "C",
+          "ru": "(\"C1\",)",
+          "en": "(\"C1\",)"
+        },
+        {
+          "id": "D",
+          "ru": "[\"C1\"]",
+          "en": "[\"C1\"]"
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C содержит определяющую запятую. A — строка в скобках, B собирает два символа строки, D создаёт list.",
+        "en": "C includes the defining comma. A is a parenthesised string, B collects its two characters, and D creates a list."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-tuple-shape"
+        ],
+        "en": [
+          "P1.md#en-tuple-shape"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q06",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C06"
+      ],
+      "stem": {
+        "ru": "Что верно о распаковке последовательности?",
+        "en": "What is true about sequence unpacking?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Обычная распаковка a, b требует ровно два элемента.",
+          "en": "Ordinary a, b unpacking requires exactly two elements."
+        },
+        {
+          "id": "B",
+          "ru": "Лишние элементы обычной распаковки молча отбрасываются.",
+          "en": "Extra elements in ordinary unpacking are silently discarded."
+        },
+        {
+          "id": "C",
+          "ru": "Звёздочная цель получает список, который может быть пустым.",
+          "en": "A starred target receives a list that may be empty."
+        },
+        {
+          "id": "D",
+          "ru": "Распаковка автоматически преобразует строковое число в int.",
+          "en": "Unpacking automatically converts a numeric string to int."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A проверяет число элементов, C описывает сбор остатка. B неверен: лишние элементы дают ValueError. D неверен: типы не преобразуются распаковкой.",
+        "en": "A states the element-count rule; C describes collecting the remainder. B is wrong because extra elements raise ValueError. D is wrong because unpacking does not convert types."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-unpacking"
+        ],
+        "en": [
+          "P1.md#en-unpacking"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q07",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C07"
+      ],
+      "stem": {
+        "ru": "Какой из этих кортежей НЕ подходит как ключ dict уже при создании?",
+        "en": "Which tuple is unsuitable as a dict key as soon as it is created?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "(\"C1\", 201)",
+          "en": "(\"C1\", 201)"
+        },
+        {
+          "id": "B",
+          "ru": "(201, [\"ok\"])",
+          "en": "(201, [\"ok\"])"
+        },
+        {
+          "id": "C",
+          "ru": "(201, frozenset([\"ok\"]))",
+          "en": "(201, frozenset([\"ok\"]))"
+        },
+        {
+          "id": "D",
+          "ru": "(201,)",
+          "en": "(201,)"
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B содержит нехешируемый list, поэтому уже нехешируем до любой мутации. В A и D все элементы хешируемы; в C frozenset со строками также хешируем.",
+        "en": "B contains an unhashable list, so it is unhashable before any mutation. A and D contain only hashable elements; C's frozenset of strings is also hashable."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-hashability"
+        ],
+        "en": [
+          "P1.md#en-hashability"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q08",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C08"
+      ],
+      "stem": {
+        "ru": "Какая проверка действительно выявляет повторы в списке строковых ID?",
+        "en": "Which check actually detects duplicate string IDs in a list?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Сравнить сырой вывод set(ids) с отсортированным эталоном.",
+          "en": "Compare raw set(ids) output with sorted expected text."
+        },
+        {
+          "id": "B",
+          "ru": "Проверить, что ids[0] существует.",
+          "en": "Check that ids[0] exists."
+        },
+        {
+          "id": "C",
+          "ru": "Проверить type({}).__name__ == 'set'.",
+          "en": "Check type({}).__name__ == 'set'."
+        },
+        {
+          "id": "D",
+          "ru": "Сравнить len(ids) и len(set(ids)); различие означает повторы.",
+          "en": "Compare len(ids) and len(set(ids)); a difference means duplicates."
+        }
+      ],
+      "correct_option_ids": [
+        "D"
+      ],
+      "rationale": {
+        "ru": "D использует потерю повторных значений при создании set. A ненадёжен из-за порядка, B не проверяет уникальность, C ложен: {} создаёт dict.",
+        "en": "D uses the collapse of duplicates when constructing a set. A depends on unordered output, B does not check uniqueness, and C is false because {} creates a dict."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-sets"
+        ],
+        "en": [
+          "P1.md#en-sets"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q09",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C09"
+      ],
+      "stem": {
+        "ru": "expected содержит нужные ID, actual — полученные. Что даёт только отсутствующие ID?",
+        "en": "expected contains required IDs and actual contains received IDs. Which expression gives only missing IDs?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "expected | actual",
+          "en": "expected | actual"
+        },
+        {
+          "id": "B",
+          "ru": "actual - expected",
+          "en": "actual - expected"
+        },
+        {
+          "id": "C",
+          "ru": "expected - actual",
+          "en": "expected - actual"
+        },
+        {
+          "id": "D",
+          "ru": "expected & actual",
+          "en": "expected & actual"
+        }
+      ],
+      "correct_option_ids": [
+        "C"
+      ],
+      "rationale": {
+        "ru": "C оставляет требуемые элементы, которых нет в actual. A объединяет оба набора, B находит лишние, D — совпадения.",
+        "en": "C retains required elements absent from actual. A is union, B finds unexpected IDs, and D finds matches."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-set-operations"
+        ],
+        "en": [
+          "P1.md#en-set-operations"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q10",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C10"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о set и frozenset верны?",
+        "en": "Which statements about set and frozenset are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "add(\"qa\") добавляет одну строку целиком.",
+          "en": "add(\"qa\") inserts one whole string."
+        },
+        {
+          "id": "B",
+          "ru": "update(\"qa\") добавляет только одну строку целиком.",
+          "en": "update(\"qa\") inserts only one whole string."
+        },
+        {
+          "id": "C",
+          "ru": "remove отсутствующего значения вызывает KeyError, discard — нет.",
+          "en": "remove on an absent value raises KeyError; discard does not."
+        },
+        {
+          "id": "D",
+          "ru": "frozenset.add возвращает новую изменённую копию.",
+          "en": "frozenset.add returns a modified new copy."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A отличает один объект от перебора, C различает строгий и допускающий отсутствие методы. B неверен: update перебирает символы. D неверен: метода add у frozenset нет.",
+        "en": "A distinguishes one object from traversal; C distinguishes strict removal from tolerated absence. B is wrong because update traverses characters. D is wrong because frozenset has no add method."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-set-methods"
+        ],
+        "en": [
+          "P1.md#en-set-methods"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q11",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C11",
+        "C01"
+      ],
+      "stem": {
+        "ru": "d = {True: 'first', 1: 'second'}. Каков результат len(d), d[True]?",
+        "en": "For d = {True: 'first', 1: 'second'}, what are len(d) and d[True]?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "2 и first.",
+          "en": "2 and first."
+        },
+        {
+          "id": "B",
+          "ru": "1 и second.",
+          "en": "1 and second."
+        },
+        {
+          "id": "C",
+          "ru": "2 и second.",
+          "en": "2 and second."
+        },
+        {
+          "id": "D",
+          "ru": "Создание dict вызывает TypeError.",
+          "en": "Creating the dict raises TypeError."
+        }
+      ],
+      "correct_option_ids": [
+        "B"
+      ],
+      "rationale": {
+        "ru": "B: True и 1 равны и обозначают одну запись, последнее значение second заменяет first. A/C ошибочно считают ключи разными. D неверен: оба значения допустимы как ключи.",
+        "en": "B: True and 1 compare equal and identify one entry; final value second replaces first. A/C incorrectly treat the keys as different. D is wrong because both are valid keys."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-dict-keys",
+          "P1.md#ru-presence"
+        ],
+        "en": [
+          "P1.md#en-dict-keys",
+          "P1.md#en-presence"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q12",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C12"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о get и доступе по ключу верны?",
+        "en": "Which statements about get and keyed access are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "get(key, fallback) не заменяет явно сохранённое None.",
+          "en": "get(key, fallback) does not replace an explicitly stored None."
+        },
+        {
+          "id": "B",
+          "ru": "get автоматически добавляет отсутствующий ключ.",
+          "en": "get automatically inserts a missing key."
+        },
+        {
+          "id": "C",
+          "ru": "data[key] возвращает None для любого отсутствующего ключа.",
+          "en": "data[key] returns None for every missing key."
+        },
+        {
+          "id": "D",
+          "ru": "Для различения None и отсутствия полезна проверка key in data.",
+          "en": "key in data helps distinguish None from absence."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A возвращает существующее значение, D проверяет само наличие ключа. B неверен: get не меняет dict. C неверен: индексирование отсутствующего ключа вызывает KeyError.",
+        "en": "A returns the existing value; D checks key presence itself. B is wrong because get does not mutate dict. C is wrong because missing keyed access raises KeyError."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-missing"
+        ],
+        "en": [
+          "P1.md#en-missing"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q13",
+      "kind": "single_choice",
+      "coverage_ids": [
+        "C13"
+      ],
+      "stem": {
+        "ru": "d = {'note': None}. Что делает d.setdefault('note', [])?",
+        "en": "For d = {'note': None}, what does d.setdefault('note', []) do?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Заменяет None пустым списком и возвращает его.",
+          "en": "Replaces None with an empty list and returns it."
+        },
+        {
+          "id": "B",
+          "ru": "Удаляет note.",
+          "en": "Deletes note."
+        },
+        {
+          "id": "C",
+          "ru": "Вызывает KeyError из-за значения None.",
+          "en": "Raises KeyError because the value is None."
+        },
+        {
+          "id": "D",
+          "ru": "Возвращает None, сохраняя существующую запись.",
+          "en": "Returns None and preserves the existing entry."
+        }
+      ],
+      "correct_option_ids": [
+        "D"
+      ],
+      "rationale": {
+        "ru": "D: ключ существует, поэтому setdefault возвращает сохранённое None. A путает существующий ключ с отсутствующим; B не соответствует методу, C неверен: None допустим как значение.",
+        "en": "D: the key exists, so setdefault returns stored None. A confuses presence with absence; B is not this method's behavior; C is wrong because None is a valid value."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-defaults-counts"
+        ],
+        "en": [
+          "P1.md#en-defaults-counts"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q14",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C14"
+      ],
+      "stem": {
+        "ru": "Что верно о порядке dict и его представлениях?",
+        "en": "What is true about dictionary order and views?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "Замена значения существующего ключа не переносит его в конец.",
+          "en": "Replacing an existing value does not move its key to the end."
+        },
+        {
+          "id": "B",
+          "ru": "dict всегда выдаёт ключи по алфавиту.",
+          "en": "dict always yields keys alphabetically."
+        },
+        {
+          "id": "C",
+          "ru": "Представление keys отражает последующее добавление ключа.",
+          "en": "A keys view reflects a later key insertion."
+        },
+        {
+          "id": "D",
+          "ru": "list(d.items()) является глубокой копией любых вложенных значений.",
+          "en": "list(d.items()) deeply copies all nested values."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "rationale": {
+        "ru": "A описывает порядок вставки; C — живое представление. B неверен: порядок не является сортировкой. D неверен: список пар не изолирует вложенные объекты.",
+        "en": "A describes insertion order; C describes a live view. B is wrong because this order is not sorting. D is wrong because a list of pairs does not isolate nested objects."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-dict-order"
+        ],
+        "en": [
+          "P1.md#en-dict-order"
+        ]
+      }
+    },
+    {
+      "id": "P1-Q15",
+      "kind": "multiple_choice",
+      "coverage_ids": [
+        "C15",
+        "C16"
+      ],
+      "stem": {
+        "ru": "Какие утверждения о вложенных словарях и включениях верны?",
+        "en": "Which statements about nested dictionaries and comprehensions are correct?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "ru": "{x for x in values} создаёт set и объединяет равные результаты.",
+          "en": "{x for x in values} creates a set and collapses equal results."
+        },
+        {
+          "id": "B",
+          "ru": "payload.copy() всегда изолирует вложенный словарь.",
+          "en": "payload.copy() always isolates an inner dictionary."
+        },
+        {
+          "id": "C",
+          "ru": "При повторном ключе dict-включения сохраняется последнее значение.",
+          "en": "A repeated key in a dict comprehension retains the final value."
+        },
+        {
+          "id": "D",
+          "ru": "Фильтр после for определяет, для каких элементов вычислять результат.",
+          "en": "A filter after for determines which elements have a result computed."
+        }
+      ],
+      "correct_option_ids": [
+        "A",
+        "C",
+        "D"
+      ],
+      "rationale": {
+        "ru": "A описывает set-включение, C — перезапись ключа, D — порядок работы фильтра. B неверен: dict.copy() поверхностный, вложенный dict может оставаться общим.",
+        "en": "A describes set comprehensions, C key overwrite, and D filter evaluation order. B is wrong because dict.copy() is shallow and an inner dict can remain shared."
+      },
+      "evidence": {
+        "ru": [
+          "P1.md#ru-nested-dicts",
+          "P1.md#ru-comprehensions"
+        ],
+        "en": [
+          "P1.md#en-nested-dicts",
+          "P1.md#en-comprehensions"
+        ]
+      }
+    }
+  ]
+}
+
