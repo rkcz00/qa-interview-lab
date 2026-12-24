@@ -81,6 +81,7 @@ def test_material_and_start_selector_keep_focus_in_both_directions(auth_page, au
     expect(page.locator(".article-body")).to_have_attribute("lang", "en")
     page.evaluate("window.qilHeadingFocusCount = 0")
     page.get_by_role("link", name="Пройти тест", exact=True).click()
+    expect(page).to_have_url(re.compile(fr"/topics/{topic_id}/test$"))
     expect(page.get_by_role("heading", name="Начало теста", exact=True)).to_be_focused()
     expect(ru).to_be_checked()
     ru.focus()
@@ -93,6 +94,39 @@ def test_material_and_start_selector_keep_focus_in_both_directions(auth_page, au
     check(page.evaluate("window.qilHeadingFocusCount === 1"), "Start language changes must not focus its heading again")
     check(auth_app.learning_data("info", [topic_id])["attempt_count"] == 0, "Choosing a test language must not create an attempt")
     visual(page, "language-focus", size)
+
+
+@pytest.mark.cross_browser
+def test_mobile_test_link_stays_under_pointer_while_read_is_saving(auth_page, auth_app, learning_topics):
+    page = auth_page
+    page.set_viewport_size({"width": 390, "height": 844})
+    signed_in(page)
+    topic_id = learning_topics["first"]
+    auth_app.learning_data("long_article", [topic_id])
+    topic_page(page, topic_id, "en")
+    # Exercise wider fallback glyphs without relying on the runner's installed fonts.
+    page.add_style_tag(content=".reading-status { font-family: monospace }")
+    page.evaluate("document.fonts.ready")
+    link = page.get_by_role("link", name="Пройти тест", exact=True)
+    pattern = f"**/api/v1/topics/{topic_id}/sections/*/read/"
+    held = []
+    page.route(pattern, lambda route: held.append(route))
+    # Save the original hit point before IntersectionObserver initiates the real POST.
+    with page.expect_request(pattern):
+        x, y = link.evaluate("""link => {
+            link.scrollIntoView({block: 'center', behavior: 'instant'})
+            const box = link.getBoundingClientRect()
+            return [box.x + box.width / 2, box.y + box.height / 2]
+        }""")
+    expect(page.locator(".reading-status .ui-loading")).to_be_visible()
+    assert len(held) == 1 and held[0].request.method == "POST"
+    page.mouse.click(x, y)
+    with page.expect_response(pattern) as saved:
+        held[0].continue_()
+    assert saved.value.status == 200
+    expect(page).to_have_url(re.compile(fr"/topics/{topic_id}/test$"))
+    expect(page.get_by_role("heading", name="Начало теста", exact=True)).to_be_focused()
+    assert len(held) == 1
 
 
 @pytest.mark.parametrize("size", SIZES, ids=["desktop", "mobile"])
